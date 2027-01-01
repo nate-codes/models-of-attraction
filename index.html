@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence-Based Attraction &amp; Hypergamy Model</title>
+  <meta name="description" content="Single-file, 100% local offline relationship assessment for evidence-based attraction, erotic chemistry, economic viability guardrails, and diagnostic residuals." />
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-subtle: #fafaf8;
+      --border: #e5e4de;
+      --border-strong: #d2d0c8;
+      --ink: #141517;
+      --ink-secondary: #4e535c;
+      --ink-muted: #7a808a;
+      --accent: #141517;
+      --accent-hover: #2c2f36;
+      --focus-ring: rgba(20, 21, 23, 0.14);
+
+      /* Unified 3-zone semantic dial palette */
+      --zone-green: #1f7a4c;
+      --zone-green-bg: #eaf5ee;
+      --zone-green-ink: #145333;
+
+      --zone-yellow: #c88914;
+      --zone-yellow-bg: #fcf4e1;
+      --zone-yellow-ink: #7d5307;
+
+      --zone-red: #c43c35;
+      --zone-red-bg: #fbeceb;
+      --zone-red-ink: #8b231e;
+
+      --zone-neutral: #c8ccd3;
+      --zone-neutral-bg: #f1f2f4;
+      --zone-neutral-ink: #5a606a;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 1px 2px rgba(20, 21, 23, 0.04), 0 10px 28px rgba(20, 21, 23, 0.035);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+
+    /* Step progress navigation */
+    .stepper-wrap {
+      margin-bottom: 22px;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .step-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 7px 8px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .step-tab:hover {
+      background: rgba(20, 21, 23, 0.04);
+      color: var(--ink);
+    }
+
+    .step-tab.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(20, 21, 23, 0.04);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: var(--border);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .step-tab.active .step-num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-tab-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Form card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-card {
+      padding: 28px 30px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .field-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid #eeede8;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .field-row.is-answered {
+      background: #ffffff;
+      border-color: var(--border);
+    }
+
+    .field-label-wrap {
+      min-width: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .field-control {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Numeric input */
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: 192px;
+      max-width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .num-prefix, .num-suffix {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 0 9px;
+      user-select: none;
+    }
+
+    .num-input {
+      border: 0;
+      outline: none;
+      width: 100%;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .num-input::placeholder {
+      color: #a1a6af;
+      font-size: 12.5px;
+    }
+
+    /* Rating 1-10 slider */
+    .rating-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .rating-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 142px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .rating-slider.is-blank {
+      opacity: 0.45;
+    }
+
+    .rating-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .rating-slider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .rating-readout {
+      width: 44px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .rating-readout.is-blank {
+      color: var(--ink-muted);
+      font-weight: 400;
+      background: transparent;
+    }
+
+    /* Segmented controls & select */
+    .seg-group {
+      display: inline-flex;
+      background: #ecebe6;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.selected {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(20, 21, 23, 0.08);
+    }
+
+    .choice-select {
+      appearance: none;
+      background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23525660' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 30px 8px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      max-width: 310px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .choice-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .skip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .skip-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .skip-btn.is-skipped {
+      background: #ecebe6;
+      border-color: #d9d7cf;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* Footer nav */
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #b7b5ac;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      border-color: transparent;
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(20, 21, 23, 0.05);
+      color: var(--ink);
+    }
+
+    .btn[disabled] {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* ================================================================
+       FINAL RESULTS SCREEN (ULTRA-MINIMAL THREE-DIAL LAYOUT)
+       ================================================================ */
+    .hidden {
+      display: none !important;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .results-title {
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 3px;
+    }
+
+    .results-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Three side-by-side semi-circular SVG dials */
+    .dials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .dial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .dial-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 2px;
+    }
+
+    .dial-heading {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .dial-svg-box {
+      width: 100%;
+      max-width: 248px;
+      margin: 2px auto 6px;
+    }
+
+    .dial-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .dial-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 650;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .dial-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .zone-green {
+      background: var(--zone-green-bg);
+      color: var(--zone-green-ink);
+    }
+    .zone-green .dial-status-dot { background: var(--zone-green); }
+
+    .zone-yellow {
+      background: var(--zone-yellow-bg);
+      color: var(--zone-yellow-ink);
+    }
+    .zone-yellow .dial-status-dot { background: var(--zone-yellow); }
+
+    .zone-red {
+      background: var(--zone-red-bg);
+      color: var(--zone-red-ink);
+    }
+    .zone-red .dial-status-dot { background: var(--zone-red); }
+
+    .zone-neutral {
+      background: var(--zone-neutral-bg);
+      color: var(--zone-neutral-ink);
+    }
+    .zone-neutral .dial-status-dot { background: var(--zone-neutral); }
+
+    .dial-primary-stat {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 0 0 4px;
+    }
+
+    .dial-primary-stat.is-na {
+      font-size: 16px;
+    }
+
+    .dial-pair-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dial-pair-stats span {
+      white-space: nowrap;
+    }
+
+    .dial-pair-stats em {
+      font-style: normal;
+      font-weight: 450;
+      color: var(--ink-muted);
+      margin-right: 3px;
+    }
+
+    .dial-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0 0;
+      line-height: 1.45;
+    }
+
+    .dial-legend-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .provisional-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--zone-yellow-ink);
+      background: var(--zone-yellow-bg);
+      border: 1px solid #eed9a4;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Unified 3-zone scale key */
+    .zone-key-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .zone-key-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Results Action Toolbar */
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .toolbar-export-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .save-feedback {
+      font-size: 12px;
+      color: var(--zone-green-ink);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    /* Collapsible Full Breakdown Drawer */
+    .breakdown-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .bd-block {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .bd-block.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .bd-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv-label {
+      color: var(--ink-secondary);
+    }
+
+    .kv-val {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .guardrail-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-met {
+      background: var(--zone-green-bg);
+      color: var(--zone-green-ink);
+    }
+
+    .tag-missing {
+      background: var(--zone-red-bg);
+      color: var(--zone-red-ink);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .scenarios-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scenarios-table th,
+    .scenarios-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .scenarios-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .scenarios-table td:not(:first-child),
+    .scenarios-table th:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .sensitivity-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Responsive Tablet & Mobile */
+    @media (max-width: 820px) {
+      .dials-grid {
+        grid-template-columns: 1fr;
+      }
+      .bd-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .field-control,
+      .rating-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 18px 14px 48px;
+      }
+      .brand-title {
+        font-size: 19px;
+      }
+      .section-card {
+        padding: 20px 16px 18px;
+      }
+      .step-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .results-toolbar {
+        padding: 12px 14px;
+      }
+      .toolbar-export-group {
+        width: 100%;
+      }
+      .toolbar-export-group .btn,
+      #toggleBreakdownBtn {
+        flex: 1 1 auto;
+      }
+      .breakdown-drawer {
+        padding: 18px 16px;
+      }
+      .kv-item {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .kv-val {
+        text-align: left;
+      }
+    }
+
+    /* ================================================================
+       MONOCHROME INK-SAVING PRINT / PDF STYLESHEET
+       ================================================================ */
+    @media print {
+      @page {
+        margin: 0.5in;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .topbar,
+      .stepper-wrap,
+      #questionnaireView,
+      .results-header-actions,
+      .results-toolbar {
+        display: none !important;
+      }
+
+      #resultsView {
+        display: block !important;
+      }
+
+      .dial-card,
+      .breakdown-drawer {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1px solid #888888 !important;
+        break-inside: avoid;
+      }
+
+      .dials-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .dial-card {
+        padding: 12px 10px !important;
+      }
+
+      /* High-contrast monochrome ink-saving gauge styling */
+      .dial-svg .arc-green { stroke: #222222 !important; }
+      .dial-svg .arc-yellow { stroke: #767676 !important; }
+      .dial-svg .arc-red { stroke: #bdbdbd !important; }
+      .dial-svg .arc-neutral { stroke: #d8d8d8 !important; }
+
+      .dial-status-pill,
+      .provisional-badge,
+      .guardrail-tag {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #444444 !important;
+      }
+
+      .dial-status-dot,
+      .zone-swatch {
+        border: 1px solid #000000 !important;
+      }
+      .zone-green .dial-status-dot, .swatch-green { background: #222222 !important; }
+      .zone-yellow .dial-status-dot, .swatch-yellow { background: #767676 !important; }
+      .zone-red .dial-status-dot, .swatch-red { background: #bdbdbd !important; }
+
+      .breakdown-drawer.print-visible {
+        display: block !important;
+        margin-top: 12px;
+        padding: 14px 16px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="brand-eyebrow">100% Local &amp; Offline</p>
+        <h1 class="brand-title">Attraction &amp; Hypergamy Model</h1>
+      </div>
+      <div class="topbar-meta">
+        <span class="meta-pill" id="completenessPill">0 / 40 answered</span>
+        <button type="button" class="btn btn-secondary" id="quickCalcBtn" title="Compute immediately using answers entered so far">
+          Calculate Now
+        </button>
+      </div>
+    </header>
+
+    <!-- QUESTIONNAIRE VIEW -->
+    <main id="questionnaireView">
+      <div class="stepper-wrap" aria-label="Assessment sections">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-tabs" id="stepTabs"></div>
+      </div>
+
+      <section class="card section-card" id="sectionCard" aria-live="polite"></section>
+    </main>
+
+    <!-- FINAL RESULTS SCREEN -->
+    <main id="resultsView" class="hidden" aria-live="polite">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Assessment Results</h2>
+          <p class="results-sub" id="resultsMeta"></p>
+        </div>
+        <div class="results-header-actions">
+          <button type="button" class="btn btn-secondary" id="editAnswersBtn">Edit Answers</button>
+          <button type="button" class="btn btn-ghost" id="startOverBtn">Start Over</button>
+        </div>
+      </div>
+
+      <!-- THREE SIDE-BY-SIDE SEMI-CIRCULAR SVG DIALS -->
+      <section class="dials-grid" aria-label="Core model summary dials">
+        <!-- DIAL 1: PREDICTED VS ACTUAL SATISFACTION -->
+        <article class="dial-card" id="dialCard1">
+          <p class="dial-kicker">Dial 1</p>
+          <h3 class="dial-heading">Predicted vs. Actual Satisfaction</h3>
+          <div class="dial-svg-box" id="dialSvg1"></div>
+          <div class="dial-status-pill" id="dialStatus1"></div>
+          <div class="dial-pair-stats" id="dialStats1"></div>
+          <div class="dial-legend-mini" id="dialLegend1"></div>
+          <div id="dialProvisional1"></div>
+        </article>
+
+        <!-- DIAL 2: ODDS OF LASTING -->
+        <article class="dial-card" id="dialCard2">
+          <p class="dial-kicker">Dial 2</p>
+          <h3 class="dial-heading">Odds of Lasting</h3>
+          <div class="dial-svg-box" id="dialSvg2"></div>
+          <div class="dial-status-pill" id="dialStatus2"></div>
+          <p class="dial-primary-stat" id="dialPrimary2"></p>
+          <p class="dial-sub" id="dialSub2"></p>
+          <p class="dial-sub" id="dialCeiling2"></p>
+        </article>
+
+        <!-- DIAL 3: MODEL ACCURACY -->
+        <article class="dial-card" id="dialCard3">
+          <p class="dial-kicker">Dial 3</p>
+          <h3 class="dial-heading">Model Accuracy</h3>
+          <div class="dial-svg-box" id="dialSvg3"></div>
+          <div class="dial-status-pill" id="dialStatus3"></div>
+          <p class="dial-primary-stat" id="dialPrimary3"></p>
+          <p class="dial-sub" id="dialSub3"></p>
+          <p class="dial-sub" id="dialDetail3"></p>
+        </article>
+      </section>
+
+      <!-- UNIFIED THREE-ZONE LEGEND -->
+      <div class="zone-key-bar" aria-label="Color scale legend">
+        <span class="zone-key-item">
+          <span class="zone-swatch swatch-green" style="background: var(--zone-green);"></span>
+          Green = Good
+        </span>
+        <span class="zone-key-item">
+          <span class="zone-swatch swatch-yellow" style="background: var(--zone-yellow);"></span>
+          Yellow = Medium Good
+        </span>
+        <span class="zone-key-item">
+          <span class="zone-swatch swatch-red" style="background: var(--zone-red);"></span>
+          Red = Mismatch
+        </span>
+      </div>
+
+      <!-- EXPORT & BREAKDOWN CONTROLS -->
+      <div class="results-toolbar">
+        <button type="button" class="btn btn-secondary" id="toggleBreakdownBtn" aria-expanded="false" aria-controls="breakdownDrawer">
+          Show Full Breakdown
+        </button>
+        <div class="toolbar-export-group">
+          <span class="save-feedback" id="saveFeedback" role="status"></span>
+          <button type="button" class="btn btn-secondary" id="downloadOfflineBtn">Download Offline Copy (.html)</button>
+          <button type="button" class="btn btn-secondary" id="saveTxtBtn">Save Report (.txt)</button>
+          <button type="button" class="btn btn-primary" id="printPdfBtn">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE FULL BREAKDOWN DRAWER -->
+      <section class="breakdown-drawer hidden" id="breakdownDrawer"></section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. EXACT CLIENT-SIDE PORT OF evidence_based_attraction_hypergamy_model_cli.py
+         ===================================================================== */
+      const SIGMA_REF = 1.6;
+      const HALF_LIFE_MONTHS = 2.2;
+      const STATIC_WEIGHT_FLOOR = 0.25;
+      const LOOKS_GAP_GAMMA = 2.5;
+
+      const ALL_INPUT_KEYS = [
+        "user_age", "partner_age", "user_looks", "partner_looks",
+        "user_edu", "partner_edu", "partner_quant_track",
+        "meet_channel", "months_pre_dating", "months_together", "living_together",
+        "user_full_time", "user_income", "partner_income", "partner_student",
+        "local_single_floor", "local_family_floor", "partner_wants_family", "timeline_aligned",
+        "floor_kindness", "floor_reliability", "floor_stability", "floor_values",
+        "expects_male_higher", "comfortable_provider", "domestic_split",
+        "crossover_likelihood", "wants_traditional_mom", "explicit_egalitarian",
+        "cross_cultural", "esl_friction", "parental_barrier", "family_permanence_norm",
+        "rel_commitment", "rel_appreciation", "rel_conflict",
+        "chem_physical", "chem_sexual", "actual_attraction", "actual_satisfaction"
+      ];
+
+      function clamp(x, lo, hi) {
+        return Math.max(lo, Math.min(hi, x));
+      }
+
+      function pyRound(val, digits) {
+        if (!Number.isFinite(val)) return val;
+        const neg = val < 0;
+        const abs = Math.abs(val);
+        // Exact decimal expansion via IEEE-754 toPrecision(21) avoids float * 10^d ULP drift
+        const expStr = abs.toExponential(20);
+        const [mant, expPart] = expStr.split("e");
+        const exp = parseInt(expPart, 10);
+        const rawDigits = mant.replace(".", "");
+        // Decimal point position after shifting by `digits` places
+        const keep = exp + 1 + digits;
+        let intStr;
+        if (keep <= 0) {
+          const allZeros = /^0*$/.test(rawDigits);
+          const leadingZeros = -keep;
+          let roundUp = false;
+          if (!allZeros && leadingZeros === 0) {
+            const first = parseInt(rawDigits[0], 10);
+            const restNonZero = /[1-9]/.test(rawDigits.slice(1));
+            roundUp = first > 5 || (first === 5 && restNonZero);
+          }
+          intStr = roundUp ? "1" : "0";
+        } else {
+          const padded = rawDigits.padEnd(keep + 1, "0");
+          const head = padded.slice(0, keep);
+          const nextDigit = parseInt(padded[keep], 10);
+          const restNonZero = /[1-9]/.test(padded.slice(keep + 1));
+          const lastHeadDigit = parseInt(head[head.length - 1], 10);
+          const roundUp = nextDigit > 5 || (nextDigit === 5 && (restNonZero || lastHeadDigit % 2 === 1));
+          intStr = String(BigInt(head) + (roundUp ? 1n : 0n));
+        }
+        const num = Number(intStr) / Math.pow(10, digits);
+        return neg ? (num === 0 ? 0 : -num) : num;
+      }
+
+      function pyFixed(val, digits = 2) {
+        return pyRound(val, digits).toFixed(digits);
+      }
+
+      function formatSigned(val, digits = 2) {
+        const rounded = pyRound(val, digits);
+        const sign = rounded >= 0 ? "+" : "";
+        return `${sign}${rounded.toFixed(digits)}`;
+      }
+
+      function weightedMean(terms) {
+        const valid = terms.filter((t) => t[0] !== null && t[0] !== undefined && !Number.isNaN(t[0]));
+        if (!valid.length) return null;
+        const totalW = valid.reduce((acc, t) => acc + t[1], 0);
+        if (totalW <= 0) return null;
+        return valid.reduce((acc, t) => acc + t[0] * t[1], 0) / totalW;
+      }
+
+      function effectiveStaticWeight(tMonths, halfLife = HALF_LIFE_MONTHS, wMin = STATIC_WEIGHT_FLOOR) {
+        return wMin + (1.0 - wMin) * Math.pow(0.5, Math.max(0.0, tMonths) / halfLife);
+      }
+
+      function computeCoreScores(tMonths, lPartner, lUser, rCore, fOther, fVal, ePhys = null, eSex = null) {
+        const wStatic = effectiveStaticWeight(tMonths);
+        const downGap = Math.max(0.0, lUser - lPartner);
+        const upGap = Math.max(0.0, lPartner - lUser);
+        const aStatic = clamp(lPartner - 0.25 * downGap + 0.10 * upGap, 1.5, 9.5);
+
+        const intimacyPending = eSex === null || eSex === undefined;
+        let eCore = null;
+        if (ePhys !== null && eSex !== null) {
+          eCore = 0.45 * ePhys + 0.55 * eSex;
+        } else if (ePhys !== null) {
+          eCore = ePhys;
+        } else if (eSex !== null) {
+          eCore = eSex;
+        }
+
+        const aLive = weightedMean([[eCore, 0.50], [rCore, 0.35], [fVal, 0.15]]);
+        const aDyn = aLive === null
+          ? clamp(aStatic, 1.5, 9.8)
+          : clamp(wStatic * aStatic + (1.0 - wStatic) * aLive, 1.5, 9.8);
+
+        let sBase = weightedMean([
+          [rCore, 0.36],
+          [eCore, 0.24],
+          [fOther, 0.15],
+          [fVal, 0.15],
+          [aStatic, 0.10]
+        ]);
+        if (sBase === null) sBase = aStatic;
+
+        return {
+          w_static: wStatic,
+          a_static: aStatic,
+          e_core: eCore,
+          intimacy_pending: intimacyPending,
+          a_dyn: aDyn,
+          s_base: sBase,
+          a_live: aLive
+        };
+      }
+
+      function diagnoseResidual(actual, predicted, sigmaRef = SIGMA_REF) {
+        const residual = actual - predicted;
+        const z = residual / sigmaRef;
+        const absZ = Math.abs(z);
+        let status;
+        if (absZ <= 0.5) {
+          status = "Aligned (within normal rating noise)";
+        } else if (absZ <= 1.0) {
+          status = "Notable divergence (check unmodeled factors)";
+        } else {
+          const direction = residual > 0 ? "outperforming model" : "underperforming model";
+          status = `Strong signal (${direction})`;
+        }
+        return {
+          residual: pyRound(residual, 2),
+          z_score: pyRound(z, 2),
+          status
+        };
+      }
+
+      function toCoarseBand(pct, loCap = 5, hiCap = 95) {
+        const bucket = Math.floor(pct / 5.0) * 5;
+        let lo = bucket - 5;
+        let hi = bucket + 10;
+        if (hi > hiCap) {
+          hi = hiCap;
+          lo = Math.max(loCap, hi - 15);
+        }
+        if (lo < loCap) {
+          lo = loCap;
+          hi = Math.min(hiCap, lo + 15);
+        }
+        return [lo, hi];
+      }
+
+      function formatCoarseBand(band) {
+        return `${band[0]}%-${band[1]}%`;
+      }
+
+      function evaluateModel(raw) {
+        const keys = Object.keys(raw);
+        const totalFields = keys.length;
+        const answeredFields = keys.filter((k) => raw[k] !== null && raw[k] !== undefined).length;
+        const completeness = totalFields ? (answeredFields / totalFields) * 100.0 : 0.0;
+
+        const get = (k) => (raw[k] === undefined ? null : raw[k]);
+
+        const uAge = get("user_age") !== null ? get("user_age") : 30.0;
+        const pAge = get("partner_age") !== null ? get("partner_age") : 30.0;
+        const pLooksRaw = get("partner_looks");
+        const uLooksRaw = get("user_looks");
+        const pLooks = pLooksRaw !== null ? pLooksRaw : 5.5;
+        const uLooks = uLooksRaw !== null ? uLooksRaw : pLooks;
+
+        const eduRank = { hs: 1, assoc: 2, bach: 3, grad: 4 };
+        const uEduR = eduRank[get("user_edu")] || 3;
+        const pEduR = eduRank[get("partner_edu")] || 3;
+        const eduMatch = get("user_edu") !== null && get("partner_edu") !== null && uEduR === pEduR;
+
+        const channel = get("meet_channel") || "hybrid";
+        let tPre = get("months_pre_dating");
+        if (tPre === null) {
+          tPre = channel === "app" ? 0.0 : (channel === "social" ? 3.0 : 0.5);
+        }
+        const tRel = get("months_together") !== null ? get("months_together") : 6.0;
+        const tTotal = tPre + tRel;
+
+        const wStaticInit = effectiveStaticWeight(tPre);
+        const wDyadicInit = 1.0 - wStaticInit;
+
+        const ftEmployed = get("user_full_time") === null ? true : Boolean(get("user_full_time"));
+        const uInc = get("user_income") !== null ? get("user_income") : 55000.0;
+        const pInc = get("partner_income") !== null ? get("partner_income") : 40000.0;
+        const singleFloor = get("local_single_floor") !== null ? get("local_single_floor") : 50000.0;
+        const familyFloor = get("local_family_floor") !== null ? get("local_family_floor") : 85000.0;
+
+        const totalInc = uInc + pInc;
+        const partnerShare = totalInc > 0 ? pInc / totalInc : 0.0;
+        const singleFloorRatio = singleFloor > 0 ? uInc / singleFloor : 1.0;
+        const familyFloorRatio = familyFloor > 0 ? uInc / familyFloor : 1.0;
+
+        const fKindRaw = get("floor_kindness");
+        const fRelRaw = get("floor_reliability");
+        const fStabRaw = get("floor_stability");
+        const fValRaw = get("floor_values");
+        let fOtherMean = weightedMean([[fKindRaw, 1.0], [fRelRaw, 1.0], [fStabRaw, 1.0]]);
+        if (fOtherMean === null) fOtherMean = 7.0;
+        const fVal = fValRaw !== null ? fValRaw : 7.0;
+        let fAllMean = weightedMean([[fKindRaw, 1.0], [fRelRaw, 1.0], [fStabRaw, 1.0], [fValRaw, 1.0]]);
+        if (fAllMean === null) fAllMean = 7.0;
+
+        const rCommRaw = get("rel_commitment");
+        const rApprRaw = get("rel_appreciation");
+        const rConfRaw = get("rel_conflict");
+        let rCore = weightedMean([[rCommRaw, 1.0], [rApprRaw, 1.0], [rConfRaw, 1.0]]);
+        if (rCore === null) rCore = 7.0;
+        const rComm = rCommRaw !== null ? rCommRaw : rCore;
+
+        const ePhys = get("chem_physical");
+        const eSex = get("chem_sexual");
+
+        const expectsMore = get("expects_male_higher") === null ? false : Boolean(get("expects_male_higher"));
+        const comfortableProv = get("comfortable_provider") === null ? true : Boolean(get("comfortable_provider"));
+        const domSplit = get("domestic_split") || "partial";
+        const domEquityOk = domSplit === "equal" || domSplit === "majority";
+        const egalitarianOk = get("explicit_egalitarian") !== null ? Boolean(get("explicit_egalitarian")) : !expectsMore;
+
+        let crossover = get("crossover_likelihood");
+        if (crossover === null) {
+          if (get("partner_quant_track")) crossover = "high";
+          else if (partnerShare >= 0.45) crossover = "high";
+          else crossover = "medium";
+        } else if (get("partner_quant_track") && crossover === "low") {
+          crossover = "medium";
+        }
+
+        const wantsTradMom = get("wants_traditional_mom") !== null ? Boolean(get("wants_traditional_mom")) : false;
+        const timelineAligned = get("timeline_aligned") === null ? true : Boolean(get("timeline_aligned"));
+        const crossCult = get("cross_cultural") !== null ? Boolean(get("cross_cultural")) : false;
+        const parentalBar = get("parental_barrier") !== null ? Boolean(get("parental_barrier")) : false;
+        const permNorm = get("family_permanence_norm") !== null ? Boolean(get("family_permanence_norm")) : crossCult;
+
+        // A. Match score
+        let matchScore = 52.0;
+        const matchReasons = [];
+        if (eduMatch) {
+          matchScore += 12.0;
+          matchReasons.push("Educational homogamy (matched degree tier)");
+        } else if (Math.abs(uEduR - pEduR) >= 2) {
+          matchScore -= 6.0;
+        }
+
+        if (timelineAligned) {
+          matchScore += 15.0;
+          matchReasons.push("Aligned marriage & children timeline");
+        } else {
+          matchScore -= 22.0;
+          matchReasons.push("MAJOR FRICTION: Unaligned marriage/children timeline");
+        }
+
+        if (uInc > pInc && ftEmployed) {
+          matchScore += 8.0;
+          matchReasons.push("Relative male hypergamy cleared right now (M > F income)");
+        } else if (!ftEmployed) {
+          matchScore -= 14.0;
+          matchReasons.push("Below full-time employment viability floor");
+        }
+
+        if (fAllMean >= 6.5) {
+          matchScore += 7.0;
+          matchReasons.push("Baseline character floors cleared (kindness, reliability, stability)");
+        } else {
+          matchScore -= 10.0;
+        }
+
+        const looksGap = (pLooksRaw !== null && uLooksRaw !== null) ? Math.abs(pLooks - uLooks) : 0.0;
+        const looksFriction = LOOKS_GAP_GAMMA * looksGap;
+        if (looksFriction > 0.0) {
+          matchScore -= looksFriction;
+          if (looksGap >= 1.0) {
+            matchReasons.push(
+              `Reciprocal cold-market visual gap friction (-${pyFixed(looksFriction, 1)} pts for ${pyFixed(looksGap, 1)}-pt looks gap)`
+            );
+          }
+        }
+
+        const ageDiff = uAge - pAge;
+        if (ageDiff < -1.5) {
+          matchScore += 4.0;
+          matchReasons.push("Compensatory Euclidean trade-off (relaxed rigid age caps for high commitment/fit)");
+        } else if (looksGap >= 0.8 && timelineAligned && fAllMean >= 6.5) {
+          matchReasons.push("Compensatory Euclidean trade-off (strong character & timeline fit offsetting visual gap)");
+        }
+
+        if (crossCult && pAge >= 30 && uEduR >= 4) {
+          matchScore += 3.0;
+          matchReasons.push("Cross-market hypergamic arbitrage (escaping rigid home-market age/status cutoffs)");
+        }
+
+        const matchPct = clamp(matchScore, 10.0, 98.0);
+
+        // B. Core scores
+        const core = computeCoreScores(tTotal, pLooks, uLooks, rCore, fOtherMean, fVal, ePhys, eSex);
+        const wStaticNow = core.w_static;
+        const wDyadicNow = 1.0 - wStaticNow;
+        const staticAttraction = core.a_static;
+        const dynamicAttraction = core.a_dyn;
+        const satBase = core.s_base;
+
+        let eCoreStatus;
+        if (ePhys !== null && eSex !== null) eCoreStatus = "observed";
+        else if (ePhys !== null && eSex === null) eCoreStatus = "pre_intimacy_proxy";
+        else if (ePhys === null && eSex !== null) eCoreStatus = "sex_only";
+        else eCoreStatus = "skipped";
+
+        // C. Predicted satisfaction
+        const singleShortfall = Math.max(0.0, 1.0 - singleFloorRatio);
+        let econDrag = -2.2 * Math.pow(singleShortfall, 1.3);
+        if (!ftEmployed) econDrag -= 0.85;
+        const providerDrag = (expectsMore && !comfortableProv) ? -0.75 : 0.0;
+        let shareDrag = 0.0;
+        if (partnerShare >= 0.40 && !egalitarianOk) {
+          shareDrag = partnerShare < 0.50 ? -0.45 : -0.90;
+        }
+        let cultDrag = 0.0;
+        if (crossCult) {
+          cultDrag = -0.35 - 0.10 * Math.max(0.0, 8.0 - fVal);
+          if (parentalBar) cultDrag -= 0.10;
+        }
+        const timelineDrag = timelineAligned ? 0.0 : -1.40;
+        const predSatisfaction = clamp(
+          satBase + econDrag + providerDrag + shareDrag + cultDrag + timelineDrag,
+          1.0,
+          9.8
+        );
+
+        // D. Diagnostic residuals
+        const absResiduals = [];
+        let attrDiag = null;
+        let satDiag = null;
+        const actualAttr = get("actual_attraction");
+        const actualSat = get("actual_satisfaction");
+        if (actualAttr !== null) {
+          attrDiag = diagnoseResidual(actualAttr, dynamicAttraction, SIGMA_REF);
+          absResiduals.push(Math.abs(actualAttr - dynamicAttraction));
+        }
+        if (actualSat !== null) {
+          satDiag = diagnoseResidual(actualSat, predSatisfaction, SIGMA_REF);
+          absResiduals.push(Math.abs(actualSat - predSatisfaction));
+        }
+        const mae = absResiduals.length
+          ? absResiduals.reduce((a, b) => a + b, 0) / absResiduals.length
+          : null;
+
+        // E. Guardrails & scenarios
+        const guardrails = {
+          full_time_work: ftEmployed,
+          egalitarian_alignment: egalitarianOk,
+          domestic_equity: domEquityOk
+        };
+        const guardrailCount = Object.values(guardrails).filter(Boolean).length;
+
+        const baseSurv = clamp(56.0 + 2.8 * (rCore - 5.0) + 1.8 * (fVal - 5.0) + 1.2 * (rComm - 5.0), 25.0, 90.0);
+        const baseHighSat = clamp(48.0 + 4.2 * (rCore - 5.0) + 3.2 * (fVal - 5.0) + 1.5 * (dynamicAttraction - 5.0), 18.0, 88.0);
+
+        const ageSurvAdj = ageDiff < -2.0 ? -3.5 : 0.0;
+        const ageSatAdj = ageDiff < -2.0 ? -2.5 : 0.0;
+        const timelineSurvAdj = timelineAligned ? 0.0 : -22.0;
+        const timelineSatAdj = timelineAligned ? 0.0 : -28.0;
+        const cultSurvAdj = (crossCult && permNorm && rComm >= 8.0) ? 1.5 : (crossCult ? -2.5 : 0.0);
+        const cultSatAdj = (crossCult && fVal < 7.5) ? -5.5 : (crossCult ? -2.0 : 0.0);
+
+        const famShortfall = Math.max(0.0, 1.0 - familyFloorRatio);
+        const unempSurvPen = ftEmployed ? 0.0 : -22.0;
+        const unempSatPen = ftEmployed ? 0.0 : -24.0;
+
+        const scenASurv = clamp(baseSurv + ageSurvAdj + timelineSurvAdj + cultSurvAdj - 18.0 * famShortfall + unempSurvPen, 15.0, 92.0);
+        const scenASat = clamp(baseHighSat + ageSatAdj + timelineSatAdj + cultSatAdj - 52.0 * famShortfall + unempSatPen, 10.0, 90.0);
+
+        const missingBC = (egalitarianOk ? 0 : 1) + (domEquityOk ? 0 : 1);
+        const tradMomClash = wantsTradMom ? -4.0 : 0.0;
+        const scenBSurv = clamp(baseSurv + ageSurvAdj + timelineSurvAdj + cultSurvAdj - 4.5 * missingBC + unempSurvPen, 15.0, 92.0);
+        const scenBSat = clamp(baseHighSat + ageSatAdj + timelineSatAdj + cultSatAdj - 11.0 * missingBC + tradMomClash + unempSatPen, 10.0, 90.0);
+
+        const scenCSurv = clamp(baseSurv + ageSurvAdj + timelineSurvAdj + 13.0, 25.0, 94.0);
+        const scenCSat = clamp(baseHighSat + ageSatAdj + timelineSatAdj + 15.0, 20.0, 92.0);
+
+        let valBoostPreview = null;
+        if (fVal < 7.8) {
+          const bCore = computeCoreScores(tTotal, pLooks, uLooks, rCore, fOtherMean, 8.0, ePhys, eSex);
+          const bAttr = bCore.a_dyn;
+          const bCultDrag = crossCult ? (-0.35 - (parentalBar ? 0.10 : 0.0)) : 0.0;
+          const bSat = clamp(bCore.s_base + econDrag + providerDrag + shareDrag + bCultDrag + timelineDrag, 1.0, 9.8);
+          const baseSurvB = clamp(56.0 + 2.8 * (rCore - 5.0) + 1.8 * 3.0 + 1.2 * (rComm - 5.0), 25.0, 90.0);
+          const baseHighSatB = clamp(48.0 + 4.2 * (rCore - 5.0) + 3.2 * 3.0 + 1.5 * (bAttr - 5.0), 18.0, 88.0);
+          const cultSatAdjB = crossCult ? -2.0 : 0.0;
+          const newASurv = clamp(baseSurvB + ageSurvAdj + timelineSurvAdj + cultSurvAdj - 18.0 * famShortfall + unempSurvPen, 15.0, 92.0);
+          const newASat = clamp(baseHighSatB + ageSatAdj + timelineSatAdj + cultSatAdjB - 52.0 * famShortfall + unempSatPen, 10.0, 90.0);
+          const newCSurv = clamp(baseSurvB + ageSurvAdj + timelineSurvAdj + 13.0, 25.0, 94.0);
+          const newCSat = clamp(baseHighSatB + ageSatAdj + timelineSatAdj + 15.0, 20.0, 92.0);
+          valBoostPreview = {
+            from_val: fVal,
+            to_val: 8.0,
+            new_attr: bAttr,
+            new_sat: bSat,
+            new_a_surv: newASurv,
+            new_a_sat: newASat,
+            new_c_surv: newCSurv,
+            new_c_sat: newCSat,
+            new_a_surv_band: toCoarseBand(newASurv),
+            new_a_sat_band: toCoarseBand(newASat),
+            new_c_surv_band: toCoarseBand(newCSurv),
+            new_c_sat_band: toCoarseBand(newCSat)
+          };
+        }
+
+        // F. Playbook recommendations
+        const fmtUsd = (n) => pyRound(n, 0).toLocaleString("en-US");
+        const recs = [];
+        if (familyFloorRatio < 0.90) {
+          const gapUsd = Math.max(0.0, familyFloor - uInc);
+          recs.push(
+            `Close the local family viability floor: current income is ~$${fmtUsd(gapUsd)}/yr below the local 1-earner family floor ($${fmtUsd(familyFloor)}). Build a 3-5 yr income growth plan, budget dual-income, or consider a lower-COL area.`
+          );
+        }
+        if ((crossover === "medium" || crossover === "high") && (!egalitarianOk || !domEquityOk)) {
+          recs.push(
+            "Pre-50% Status-Shift Renegotiation (Prediction 4): Because partner earnings may cross 50%, explicitly equalize household labor & parental leave BEFORE income inverts and check in openly on unvoiced provider stress past the 40% share mark."
+          );
+        }
+        if (fVal < 7.5) {
+          recs.push(
+            `Lift Shared Values (${pyFixed(fVal, 1)} -> 8.0+): Prioritize open alignment on city vs. suburban lifestyle, parenting expectations, and family/cultural rituals.`
+          );
+        }
+        if (crossCult && parentalBar) {
+          recs.push(
+            "Cross-Cultural & Parental Bridge: Learn key warm greetings in your partner's parents' language and align early on in-law visits, postpartum traditions, and financial norms."
+          );
+        }
+        if ((dynamicAttraction < 7.8 || (core.e_core !== null && core.e_core < 7.5)) && rCore >= 8.0) {
+          recs.push(
+            "Differentiation & Polarity (Prediction 5): Your warmth and commitment are strong; avoid defaulting to passive agreement. Mix curiosity with playful confidence and independent personal momentum to protect erotic desire."
+          );
+        }
+        if (!timelineAligned) {
+          recs.push(
+            "Urgent Timeline Alignment: Unaligned marriage/children goals are the single steepest structural predictor of breakup; resolve this explicitly before deepening commitment."
+          );
+        }
+        if (!recs.length) {
+          recs.push(
+            "Sustain Active Responsiveness (Prediction 5): Keep investing in appreciation, constructive conflict repair, and personal autonomy so initial fit does not decay."
+          );
+        }
+
+        return {
+          answered_fields: answeredFields,
+          total_fields: totalFields,
+          completeness,
+          match_pct: matchPct,
+          match_reasons: matchReasons,
+          looks_gap: looksGap,
+          looks_friction: looksFriction,
+          w_static_init: wStaticInit * 100.0,
+          w_dyadic_init: wDyadicInit * 100.0,
+          w_static_now: wStaticNow * 100.0,
+          w_dyadic_now: wDyadicNow * 100.0,
+          t_total: tTotal,
+          e_phys: ePhys,
+          e_sex: eSex,
+          e_core: core.e_core,
+          e_core_status: eCoreStatus,
+          intimacy_pending: core.intimacy_pending,
+          a_live: core.a_live,
+          s_base: satBase,
+          static_attraction: staticAttraction,
+          dynamic_attraction: dynamicAttraction,
+          pred_satisfaction: predSatisfaction,
+          actual_attraction: actualAttr,
+          actual_satisfaction: actualSat,
+          sigma_ref: SIGMA_REF,
+          attr_diag: attrDiag,
+          sat_diag: satDiag,
+          mae,
+          user_income: uInc,
+          partner_income: pInc,
+          partner_share: partnerShare * 100.0,
+          single_floor: singleFloor,
+          family_floor: familyFloor,
+          single_floor_ratio: singleFloorRatio * 100.0,
+          family_floor_ratio: familyFloorRatio * 100.0,
+          guardrails,
+          guardrail_count: guardrailCount,
+          crossover,
+          scen_a_surv: scenASurv,
+          scen_a_sat: scenASat,
+          scen_b_surv: scenBSurv,
+          scen_b_sat: scenBSat,
+          scen_c_surv: scenCSurv,
+          scen_c_sat: scenCSat,
+          scen_a_surv_band: toCoarseBand(scenASurv),
+          scen_a_sat_band: toCoarseBand(scenASat),
+          scen_b_surv_band: toCoarseBand(scenBSurv),
+          scen_b_sat_band: toCoarseBand(scenBSat),
+          scen_c_surv_band: toCoarseBand(scenCSurv),
+          scen_c_sat_band: toCoarseBand(scenCSat),
+          val_boost_preview: valBoostPreview,
+          recommendations: recs
+        };
+      }
+
+      function computeDialMetrics(res) {
+        // Dial 1: Predicted vs. Actual Satisfaction (1.0 - 10.0)
+        const predSat = res.pred_satisfaction;
+        const actualSat = res.actual_satisfaction;
+        const satNeedle = actualSat !== null ? actualSat : predSat;
+        let satZone, satLabel;
+        if (satNeedle >= 7.5 - 1e-9) { satZone = "green"; satLabel = "Good"; }
+        else if (satNeedle >= 5.5 - 1e-9) { satZone = "yellow"; satLabel = "Medium Good"; }
+        else { satZone = "red"; satLabel = "Mismatch"; }
+
+        // Dial 2: Odds of Lasting (baseline survival pathway)
+        const isScenB = res.partner_share >= 50.0;
+        const survPoint = isScenB ? res.scen_b_surv : res.scen_a_surv;
+        const survBand = isScenB ? res.scen_b_surv_band : res.scen_a_surv_band;
+        let oddsZone, oddsLabel;
+        if (survPoint >= 75.0 - 1e-9) { oddsZone = "green"; oddsLabel = "Good"; }
+        else if (survPoint >= 60.0 - 1e-9) { oddsZone = "yellow"; oddsLabel = "Medium Good"; }
+        else { oddsZone = "red"; oddsLabel = "Mismatch"; }
+
+        // Dial 3: Model Accuracy (standardized residual |z| = |Actual - Predicted| / 1.6)
+        const signedResids = [];
+        const absZs = [];
+        let attrResid = null;
+        let satResid = null;
+        if (res.actual_attraction !== null) {
+          attrResid = res.actual_attraction - res.dynamic_attraction;
+          signedResids.push(attrResid);
+          absZs.push(Math.abs(attrResid) / res.sigma_ref);
+        }
+        if (res.actual_satisfaction !== null) {
+          satResid = res.actual_satisfaction - res.pred_satisfaction;
+          signedResids.push(satResid);
+          absZs.push(Math.abs(satResid) / res.sigma_ref);
+        }
+
+        let accuracy;
+        if (!absZs.length) {
+          accuracy = {
+            has_actuals: false,
+            count: 0,
+            mean_abs_z: null,
+            signed_residual: null,
+            attr_residual: null,
+            sat_residual: null,
+            mae: null,
+            zone: "neutral",
+            label: "N/A",
+            sublabel: "No Actuals Entered"
+          };
+        } else {
+          const meanAbsZ = absZs.reduce((a, b) => a + b, 0) / absZs.length;
+          const meanSigned = signedResids.reduce((a, b) => a + b, 0) / signedResids.length;
+          let accZone, accLabel, accSub;
+          if (meanAbsZ <= 0.5 + 1e-9) { accZone = "green"; accLabel = "Good"; accSub = "Aligned"; }
+          else if (meanAbsZ <= 1.0 + 1e-9) { accZone = "yellow"; accLabel = "Medium Good"; accSub = "Notable Divergence"; }
+          else { accZone = "red"; accLabel = "Mismatch"; accSub = "Strong Unmodeled Signal"; }
+
+          accuracy = {
+            has_actuals: true,
+            count: absZs.length,
+            mean_abs_z: pyRound(meanAbsZ, 2),
+            signed_residual: pyRound(meanSigned, 2),
+            attr_residual: attrResid !== null ? pyRound(attrResid, 2) : null,
+            sat_residual: satResid !== null ? pyRound(satResid, 2) : null,
+            mae: res.mae !== null ? pyRound(res.mae, 2) : null,
+            zone: accZone,
+            label: accLabel,
+            sublabel: accSub
+          };
+        }
+
+        return {
+          satisfaction: {
+            predicted: pyRound(predSat, 2),
+            actual: actualSat !== null ? pyRound(actualSat, 2) : null,
+            needle_value: pyRound(satNeedle, 2),
+            marker_value: pyRound(predSat, 2),
+            zone: satZone,
+            label: satLabel,
+            provisional_pre_intimacy: Boolean(res.intimacy_pending)
+          },
+          odds: {
+            pathway_key: isScenB ? "scenario_b" : "scenario_a",
+            pathway_name: isScenB ? "Scenario B (partner >50% share)" : "Scenario A (current income baseline)",
+            point_estimate: pyRound(survPoint, 1),
+            band: survBand,
+            band_text: formatCoarseBand(survBand),
+            ceiling_band: res.scen_c_surv_band,
+            ceiling_band_text: formatCoarseBand(res.scen_c_surv_band),
+            zone: oddsZone,
+            label: oddsLabel
+          },
+          accuracy
+        };
+      }
+
+      function formatPlainReport(res, timestamp) {
+        const lines = [];
+        const bar = "=".repeat(74);
+        const sep = (title) => {
+          lines.push(`\n${bar}`);
+          lines.push(`  ${title}`);
+          lines.push(bar);
+        };
+        const usd = (n) => pyRound(n, 0).toLocaleString("en-US");
+
+        sep(`MODEL REPORT  |  Generated ${timestamp}`);
+        lines.push(`  Data Completeness: ${res.answered_fields}/${res.total_fields} questions answered (${pyFixed(res.completeness, 0)}%)`);
+
+        sep("1. WHY YOU MATCHED & CONSENSUS HALF-LIFE");
+        lines.push(`  Structural Match Alignment Score:  ${pyFixed(res.match_pct, 1)}%`);
+        lines.push(`  Initial Channel Weight (at meet):  ${pyFixed(res.w_static_init, 1)}% Static Rank  |  ${pyFixed(res.w_dyadic_init, 1)}% Live Chemistry`);
+        lines.push(`  Current Weight (${pyFixed(res.t_total, 1)} mos total):   ${pyFixed(res.w_static_now, 1)}% Static Rank  |  ${pyFixed(res.w_dyadic_now, 1)}% Live Chemistry  (25% static floor)`);
+        lines.push("  Key Matching Drivers:");
+        res.match_reasons.forEach((r) => lines.push(`    * ${r}`));
+
+        sep("2. ATTRACTION, CHEMISTRY & CURRENT SATISFACTION PREDICTIONS");
+        lines.push(`  Attraction (Cold Static Filter t = 0):    ${pyFixed(res.static_attraction, 2)} / 10  (assortative reference baseline)`);
+        if (res.e_core_status === "observed") {
+          lines.push(`  Erotic & Physical Chemistry (E_core):     ${pyFixed(res.e_core, 2)} / 10  (0.45 E_phys + 0.55 E_sex)`);
+        } else if (res.e_core_status === "pre_intimacy_proxy") {
+          lines.push(`  Erotic & Physical Chemistry (E_core):     ${pyFixed(res.e_core, 2)} / 10  (E_phys proxy; intimacy pending, +/- 1.0 pt uncertainty)`);
+        } else if (res.e_core_status === "sex_only") {
+          lines.push(`  Erotic & Physical Chemistry (E_core):     ${pyFixed(res.e_core, 2)} / 10  (from E_sex; E_phys skipped)`);
+        } else {
+          lines.push("  Erotic & Physical Chemistry (E_core):     Skipped    (remaining weights smoothly re-normalized)");
+        }
+        if (res.a_live !== null) {
+          lines.push(`  Live Dyadic Pull (A_live):                ${pyFixed(res.a_live, 2)} / 10  (E_core + R_core + F_val)`);
+        }
+        const pendingFlag = res.e_core_status === "pre_intimacy_proxy" ? "  [+/- 1.0 pt pre-intimacy uncertainty]" : "";
+        lines.push(`  Attraction (Full Dynamic Model A_dyn):    ${pyFixed(res.dynamic_attraction, 2)} / 10${pendingFlag}`);
+        lines.push(`  Predicted Current Overall Satisfaction:   ${pyFixed(res.pred_satisfaction, 2)} / 10${pendingFlag}`);
+
+        sep("3. DIAGNOSTIC RESIDUALS (ACTUAL - PREDICTED, N = 1)");
+        if (res.attr_diag !== null || res.sat_diag !== null) {
+          if (res.attr_diag !== null) {
+            const ad = res.attr_diag;
+            lines.push(`  Attraction Residual:    ${formatSigned(ad.residual)} pts  (z = ${formatSigned(ad.z_score)})  ->  ${ad.status}`);
+            lines.push(`    Actual ${pyFixed(res.actual_attraction, 2)} vs. Predicted ${pyFixed(res.dynamic_attraction, 2)} (sigma_ref = ${pyFixed(res.sigma_ref, 2)})`);
+          }
+          if (res.sat_diag !== null) {
+            const sd = res.sat_diag;
+            lines.push(`  Satisfaction Residual:  ${formatSigned(sd.residual)} pts  (z = ${formatSigned(sd.z_score)})  ->  ${sd.status}`);
+            lines.push(`    Actual ${pyFixed(res.actual_satisfaction, 2)} vs. Predicted ${pyFixed(res.pred_satisfaction, 2)} (sigma_ref = ${pyFixed(res.sigma_ref, 2)})`);
+          }
+          lines.push(`  Mean |Residual|:        ${pyFixed(res.mae, 2)} pts   (<=0.5 SD Aligned | 0.5-1.0 Notable | >1.0 Strong)`);
+          lines.push("  Note: Single-case residuals flag divergence rather than model accuracy.");
+          lines.push("        Log N >= 5 cases in CSV/JSON and run '--benchmark <file>' for MAE Skill Score.");
+        } else {
+          lines.push("  (Ground-truth benchmark questions were skipped; no diagnostic residuals calculated.)");
+        }
+
+        sep("4. ECONOMIC VIABILITY FLOOR & 3-GUARDRAIL AUDIT");
+        lines.push(`  Your Income vs. Local 1-Adult Floor:  $${usd(res.user_income)} / $${usd(res.single_floor)} (${pyFixed(res.single_floor_ratio, 1)}%)`);
+        lines.push(`  Your Income vs. Local Family Floor:   $${usd(res.user_income)} / $${usd(res.family_floor)} (${pyFixed(res.family_floor_ratio, 1)}%)`);
+        lines.push(`  Partner Current Share of Income:      ${pyFixed(res.partner_share, 1)}%  |  Future >50% Crossover Risk: ${res.crossover.toUpperCase()}`);
+        const g = res.guardrails;
+        lines.push(`  Female-Breadwinner Guardrails Active: ${res.guardrail_count} / 3`);
+        lines.push(`    (a) Full-Time Male Employment:      [${g.full_time_work ? "MET" : "MISSING (+33% divorce risk)"}]`);
+        lines.push(`    (b) Explicit Egalitarian Norms:     [${g.egalitarian_alignment ? "MET" : "MISSING (distress risk)"}]`);
+        lines.push(`    (c) True 50/50 Domestic Equity:     [${g.domestic_equity ? "MET" : "MISSING (2nd-shift risk)"}]`);
+
+        sep("5. CONDITIONAL 5-10 YEAR ODDS (COARSE 5-PT BANDS)");
+        lines.push("  (Shown as coarse 15-pt bands on 5-pt increments to match Section 7's empirical limits.)");
+        lines.push(`\n  Scenario A - Traditional Single-Earner on Current Income ($${usd(res.user_income)}):`);
+        lines.push(`    Est. 10-Yr Survival: ${formatCoarseBand(res.scen_a_surv_band)}  |  Est. High Satisfaction (>=7.5/10): ${formatCoarseBand(res.scen_a_sat_band)}`);
+        lines.push("\n  Scenario B - Partner Out-Earns >50% WITHOUT Resetting Norms & Chores:");
+        lines.push(`    Est. 10-Yr Survival: ${formatCoarseBand(res.scen_b_surv_band)}  |  Est. High Satisfaction (>=7.5/10): ${formatCoarseBand(res.scen_b_sat_band)}`);
+        lines.push("\n  Scenario C - Clears Local Family Floor OR Activates All 3 Guardrails:");
+        lines.push(`    Est. 10-Yr Survival: ${formatCoarseBand(res.scen_c_surv_band)}  |  Est. High Satisfaction (>=7.5/10): ${formatCoarseBand(res.scen_c_sat_band)}`);
+
+        if (res.val_boost_preview) {
+          const vb = res.val_boost_preview;
+          lines.push(`\n  Sensitivity Check (If Shared Values lifts from ${pyFixed(vb.from_val, 1)} -> ${pyFixed(vb.to_val, 1)}):`);
+          lines.push(`    Dynamic Attraction -> ${pyFixed(vb.new_attr, 2)}/10  |  Current Satisfaction -> ${pyFixed(vb.new_sat, 2)}/10`);
+          lines.push(`    Scenario A Odds -> ${formatCoarseBand(vb.new_a_surv_band)} surv / ${formatCoarseBand(vb.new_a_sat_band)} high sat`);
+          lines.push(`    Scenario C Odds -> ${formatCoarseBand(vb.new_c_surv_band)} surv / ${formatCoarseBand(vb.new_c_sat_band)} high sat`);
+        }
+
+        sep("6. TAILORED ACTION PLAYBOOK");
+        res.recommendations.forEach((rec, i) => lines.push(`  ${i + 1}. ${rec}`));
+
+        sep("7. WHERE QUANTITATIVE MODELING ENDS (EMPIRICAL CEILINGS)");
+        lines.push("  * Pre-Date Chemistry Ceiling:  ~0% variance (>100 ML vars); trait-match avg beta = 0.04.");
+        lines.push("  * Baseline Trajectory Ceiling: <=18% follow-up variance across 43 studies (N = 11,196).");
+        lines.push("  * Active Relationship Lever:   <=45% quality explained by ongoing responsiveness & repair.");
+        lines.push("  * Cultural Plasticity:         Female-breadwinner penalties are shifting, not fixed laws.");
+        lines.push(bar);
+        return lines.join("\n") + "\n";
+      }
+
+      /* =====================================================================
+         2. QUESTIONNAIRE SCHEMA (ALL 40 FIELDS ACROSS 6 CLEAN SECTIONS)
+         ===================================================================== */
+      const SECTIONS = [
+        {
+          short: "Market",
+          title: "Demographics, Looks & Education",
+          subtitle: "Cold-market baseline traits, age gap, and educational homogamy. Leave any field blank to skip.",
+          fields: [
+            { key: "user_age", type: "number", label: "Your age", hint: "Years (18-99)", min: 18, max: 99, step: 1, suffix: "yrs" },
+            { key: "partner_age", type: "number", label: "Partner's age", hint: "Years (18-99)", min: 18, max: 99, step: 1, suffix: "yrs" },
+            { key: "user_looks", type: "rating", label: "Your visual attractiveness", hint: "1-10 scale (5.5 = average)" },
+            { key: "partner_looks", type: "rating", label: "Partner's visual attractiveness", hint: "1-10 scale (5.5 = average)" },
+            {
+              key: "user_edu", type: "choice", label: "Your highest education level",
+              options: [
+                ["hs", "High school / Trade"],
+                ["assoc", "Some college / Associate"],
+                ["bach", "Bachelor's degree"],
+                ["grad", "Master's / Professional / PhD"]
+              ]
+            },
+            {
+              key: "partner_edu", type: "choice", label: "Partner's highest education level",
+              options: [
+                ["hs", "High school / Trade"],
+                ["assoc", "Some college / Associate"],
+                ["bach", "Bachelor's degree"],
+                ["grad", "Master's / Professional / PhD"]
+              ]
+            },
+            { key: "partner_quant_track", type: "bool", label: "Partner in high-earning quant/professional track?", hint: "e.g., Math, CS, Finance, Medicine, Law" }
+          ]
+        },
+        {
+          short: "Timeline",
+          title: "Meeting Channel & Exposure Timeline",
+          subtitle: "Governs the 2.2-month consensus half-life from cold static rank to live dyadic chemistry.",
+          fields: [
+            {
+              key: "meet_channel", type: "choice", label: "How did you meet?",
+              options: [
+                ["app", "Dating app / online profile screen (t = 0)"],
+                ["social", "Recurring real-life setting (friends, work, school, hobby)"],
+                ["hybrid", "Introduction / blind date / short social overlap"]
+              ]
+            },
+            { key: "months_pre_dating", type: "number", label: "Months known before dating", hint: "0 if met on a dating app", min: 0, max: 240, step: 0.5, suffix: "mos" },
+            { key: "months_together", type: "number", label: "Months dating / together so far", hint: "Current relationship duration", min: 0, max: 600, step: 0.5, suffix: "mos" },
+            { key: "living_together", type: "bool", label: "Currently living together?" }
+          ]
+        },
+        {
+          short: "Income",
+          title: "Income, Viability Floor & Family Timeline",
+          subtitle: "Evaluates local single/family living-wage floors and marriage/children alignment.",
+          fields: [
+            { key: "user_full_time", type: "bool", label: "Steadily employed full-time?", hint: "W-2 employment or stable business" },
+            { key: "user_income", type: "number", label: "Your annual gross income", hint: "USD per year", min: 0, max: 10000000, step: 1000, prefix: "$" },
+            { key: "partner_income", type: "number", label: "Partner's annual gross income", hint: "USD per year (0 if student/unemployed)", min: 0, max: 10000000, step: 1000, prefix: "$" },
+            { key: "partner_student", type: "bool", label: "Partner currently a student or in career transition?" },
+            { key: "local_single_floor", type: "number", label: "Local 1-adult living-wage floor", hint: "Leave blank for US avg $50,000", min: 10000, max: 500000, step: 1000, prefix: "$" },
+            { key: "local_family_floor", type: "number", label: "Local 1-earner family floor (1-2 kids)", hint: "Leave blank for US avg $85,000", min: 20000, max: 1000000, step: 1000, prefix: "$" },
+            { key: "partner_wants_family", type: "bool", label: "Does your partner want marriage and children?" },
+            { key: "timeline_aligned", type: "bool", label: "Are your marriage & children timelines aligned?" }
+          ]
+        },
+        {
+          short: "Floors",
+          title: "Core Floors, Provider Norms & Domestic Equity",
+          subtitle: "Character floors and the three female-breadwinner guardrails.",
+          fields: [
+            { key: "floor_kindness", type: "rating", label: "Kindness & warmth", hint: "Core trait floor (1-10)" },
+            { key: "floor_reliability", type: "rating", label: "Reliability & follow-through", hint: "Core trait floor (1-10)" },
+            { key: "floor_stability", type: "rating", label: "Emotional stability", hint: "Core trait floor (1-10)" },
+            { key: "floor_values", type: "rating", label: "Shared core values & lifestyle fit", hint: "Core trait floor (1-10)" },
+            { key: "expects_male_higher", type: "bool", label: "Does the female partner expect higher male income?" },
+            { key: "comfortable_provider", type: "bool", label: "Emotionally comfortable with that income expectation?", hint: "No hidden provider stress" },
+            {
+              key: "domestic_split", type: "choice", label: "Current domestic & household labor split",
+              options: [
+                ["low", "Minimal (<30% yours; mostly partner)"],
+                ["partial", "Partial help (~30%-44% yours)"],
+                ["equal", "True 50/50 domestic & mental-load equity"],
+                ["majority", "You handle the majority (>55%)"]
+              ]
+            },
+            {
+              key: "crossover_likelihood", type: "choice", label: "Likelihood partner out-earns you in 3-7 years",
+              options: [
+                ["low", "Low (<25% chance)"],
+                ["medium", "Moderate (25%-60% chance)"],
+                ["high", "High (>60% chance of >50% share)"]
+              ]
+            },
+            { key: "wants_traditional_mom", type: "bool", label: "Partner prefers traditional homemaker role once kids arrive?" },
+            { key: "explicit_egalitarian", type: "bool", label: "Explicitly aligned on egalitarian roles if earnings invert?" }
+          ]
+        },
+        {
+          short: "Culture",
+          title: "Cross-Cultural & Family Context",
+          subtitle: "Cultural script distance, second-language friction, and parental expectations.",
+          fields: [
+            { key: "cross_cultural", type: "bool", label: "Very different countries or cultural upbringings?" },
+            { key: "esl_friction", type: "bool", label: "Occasional second-language / texting tone misunderstandings?" },
+            { key: "parental_barrier", type: "bool", label: "Language or distance barrier with partner's parents?" },
+            { key: "family_permanence_norm", type: "bool", label: "Strong cultural norm of lifelong marital permanence?" }
+          ]
+        },
+        {
+          short: "Chemistry",
+          title: "Responsiveness, Chemistry & Optional Actuals",
+          subtitle: "Active relational responsiveness, physical/erotic chemistry (E_core), and optional ground truth.",
+          fields: [
+            { key: "rel_commitment", type: "rating", label: "Perceived mutual commitment", hint: "Responsiveness pillar (1-10)" },
+            { key: "rel_appreciation", type: "rating", label: "Mutual appreciation & gratitude", hint: "Responsiveness pillar (1-10)" },
+            { key: "rel_conflict", type: "rating", label: "Constructive conflict handling & repair", hint: "Responsiveness pillar (1-10)" },
+            { key: "chem_physical", type: "rating", label: "Physical pull, warmth, banter & sensual tension", hint: "Non-sexual physical chemistry (E_phys, 1-10)" },
+            { key: "chem_sexual", type: "rating", label: "Active sexual frequency & satisfaction", hint: "Optional (E_sex, 1-10) — leave skipped if intimacy hasn't started yet", skipLabel: "Intimacy not started yet (Skip)" },
+            { key: "actual_attraction", type: "rating", label: "[Optional] Your ACTUAL overall attraction right now", hint: "Used only for Dial 3 diagnostic residual (Actual - Predicted)" },
+            { key: "actual_satisfaction", type: "rating", label: "[Optional] Your ACTUAL overall satisfaction right now", hint: "Used for Dial 1 needle & Dial 3 diagnostic residual" }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         3. APPLICATION STATE
+         ===================================================================== */
+      const state = {
+        step: 0,
+        answers: {},
+        lastResult: null,
+        lastDials: null,
+        lastPlainReport: "",
+        lastTimestamp: "",
+        breakdownOpen: false
+      };
+
+      function resetAnswers() {
+        state.answers = {};
+        ALL_INPUT_KEYS.forEach((k) => { state.answers[k] = null; });
+      }
+      resetAnswers();
+
+      /* =====================================================================
+         4. RENDER QUESTIONNAIRE
+         ===================================================================== */
+      const questionnaireView = document.getElementById("questionnaireView");
+      const resultsView = document.getElementById("resultsView");
+      const stepTabsEl = document.getElementById("stepTabs");
+      const sectionCardEl = document.getElementById("sectionCard");
+      const progressFillEl = document.getElementById("progressFill");
+      const completenessPillEl = document.getElementById("completenessPill");
+      const quickCalcBtn = document.getElementById("quickCalcBtn");
+
+      function updateCompletenessPill() {
+        const answered = ALL_INPUT_KEYS.filter((k) => state.answers[k] !== null).length;
+        completenessPillEl.textContent = `${answered} / ${ALL_INPUT_KEYS.length} answered`;
+      }
+
+      function renderStepTabs() {
+        stepTabsEl.innerHTML = "";
+        SECTIONS.forEach((sec, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "step-tab" + (idx === state.step ? " active" : "");
+          btn.innerHTML = `<span class="step-num">${idx + 1}</span><span class="step-tab-label">${sec.short}</span>`;
+          btn.addEventListener("click", () => {
+            state.step = idx;
+            renderSection();
+          });
+          stepTabsEl.appendChild(btn);
+        });
+        const pct = ((state.step + 1) / SECTIONS.length) * 100;
+        progressFillEl.style.width = `${pct}%`;
+      }
+
+      function buildFieldRow(field) {
+        const val = state.answers[field.key];
+        const row = document.createElement("div");
+        row.className = "field-row" + (val !== null ? " is-answered" : "");
+
+        const labelWrap = document.createElement("div");
+        labelWrap.className = "field-label-wrap";
+        const lbl = document.createElement("label");
+        lbl.className = "field-label";
+        lbl.setAttribute("for", `field_${field.key}`);
+        lbl.textContent = field.label;
+        labelWrap.appendChild(lbl);
+        if (field.hint) {
+          const hint = document.createElement("span");
+          hint.className = "field-hint";
+          hint.textContent = field.hint;
+          labelWrap.appendChild(hint);
+        }
+
+        const ctrl = document.createElement("div");
+        ctrl.className = "field-control";
+
+        if (field.type === "number") {
+          const wrap = document.createElement("div");
+          wrap.className = "num-input-wrap";
+          if (field.prefix) {
+            const p = document.createElement("span");
+            p.className = "num-prefix";
+            p.textContent = field.prefix;
+            wrap.appendChild(p);
+          }
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.id = `field_${field.key}`;
+          inp.className = "num-input";
+          inp.min = field.min;
+          inp.max = field.max;
+          inp.step = field.step || "any";
+          inp.placeholder = "Skip (blank)";
+          if (val !== null) inp.value = String(val);
+
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button";
+          skipBtn.className = "skip-btn" + (val === null ? " is-skipped" : "");
+          skipBtn.textContent = "Skip";
+
+          inp.addEventListener("input", () => {
+            const raw = inp.value.trim();
+            if (raw === "") {
+              state.answers[field.key] = null;
+              row.classList.remove("is-answered");
+              skipBtn.classList.add("is-skipped");
+            } else {
+              const num = Number(raw);
+              if (!Number.isNaN(num)) {
+                state.answers[field.key] = clamp(num, field.min, field.max);
+                row.classList.add("is-answered");
+                skipBtn.classList.remove("is-skipped");
+              }
+            }
+            updateCompletenessPill();
+          });
+
+          skipBtn.addEventListener("click", () => {
+            state.answers[field.key] = null;
+            inp.value = "";
+            row.classList.remove("is-answered");
+            skipBtn.classList.add("is-skipped");
+            updateCompletenessPill();
+          });
+
+          wrap.appendChild(inp);
+          if (field.suffix) {
+            const s = document.createElement("span");
+            s.className = "num-suffix";
+            s.textContent = field.suffix;
+            wrap.appendChild(s);
+          }
+          ctrl.appendChild(wrap);
+          ctrl.appendChild(skipBtn);
+        } else if (field.type === "rating") {
+          const wrap = document.createElement("div");
+          wrap.className = "rating-wrap";
+
+          const slider = document.createElement("input");
+          slider.type = "range";
+          slider.id = `field_${field.key}`;
+          slider.className = "rating-slider" + (val === null ? " is-blank" : "");
+          slider.min = "1";
+          slider.max = "10";
+          slider.step = "0.5";
+          slider.value = val !== null ? String(val) : "7";
+
+          const readout = document.createElement("span");
+          readout.className = "rating-readout" + (val === null ? " is-blank" : "");
+          readout.textContent = val !== null ? Number(val).toFixed(1) : "--";
+
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button";
+          skipBtn.className = "skip-btn" + (val === null ? " is-skipped" : "");
+          skipBtn.textContent = field.skipLabel || "Skip";
+
+          const activateValue = (v) => {
+            state.answers[field.key] = Number(v);
+            slider.classList.remove("is-blank");
+            readout.classList.remove("is-blank");
+            readout.textContent = Number(v).toFixed(1);
+            skipBtn.classList.remove("is-skipped");
+            row.classList.add("is-answered");
+            updateCompletenessPill();
+          };
+
+          slider.addEventListener("input", () => activateValue(slider.value));
+          slider.addEventListener("mousedown", () => {
+            if (state.answers[field.key] === null) activateValue(slider.value);
+          });
+          slider.addEventListener("touchstart", () => {
+            if (state.answers[field.key] === null) activateValue(slider.value);
+          }, { passive: true });
+
+          skipBtn.addEventListener("click", () => {
+            state.answers[field.key] = null;
+            slider.classList.add("is-blank");
+            readout.classList.add("is-blank");
+            readout.textContent = "--";
+            skipBtn.classList.add("is-skipped");
+            row.classList.remove("is-answered");
+            updateCompletenessPill();
+          });
+
+          wrap.appendChild(slider);
+          wrap.appendChild(readout);
+          wrap.appendChild(skipBtn);
+          ctrl.appendChild(wrap);
+        } else if (field.type === "bool") {
+          const group = document.createElement("div");
+          group.className = "seg-group";
+          group.setAttribute("role", "radiogroup");
+
+          const opts = [
+            [true, "Yes"],
+            [false, "No"],
+            [null, "Skip"]
+          ];
+          const buttons = [];
+          opts.forEach(([optVal, optLabel]) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "seg-btn" + (val === optVal ? " selected" : "");
+            b.textContent = optLabel;
+            b.addEventListener("click", () => {
+              state.answers[field.key] = optVal;
+              buttons.forEach((x) => x.classList.remove("selected"));
+              b.classList.add("selected");
+              row.classList.toggle("is-answered", optVal !== null);
+              updateCompletenessPill();
+            });
+            buttons.push(b);
+            group.appendChild(b);
+          });
+          ctrl.appendChild(group);
+        } else if (field.type === "choice") {
+          const sel = document.createElement("select");
+          sel.id = `field_${field.key}`;
+          sel.className = "choice-select";
+          const blankOpt = document.createElement("option");
+          blankOpt.value = "";
+          blankOpt.textContent = "-- Skip (leave blank) --";
+          sel.appendChild(blankOpt);
+          field.options.forEach(([k, text]) => {
+            const o = document.createElement("option");
+            o.value = k;
+            o.textContent = text;
+            sel.appendChild(o);
+          });
+          sel.value = val !== null ? val : "";
+
+          sel.addEventListener("change", () => {
+            state.answers[field.key] = sel.value === "" ? null : sel.value;
+            row.classList.toggle("is-answered", state.answers[field.key] !== null);
+            updateCompletenessPill();
+          });
+          ctrl.appendChild(sel);
+        }
+
+        row.appendChild(labelWrap);
+        row.appendChild(ctrl);
+        return row;
+      }
+
+      function renderSection() {
+        renderStepTabs();
+        updateCompletenessPill();
+
+        const sec = SECTIONS[state.step];
+        sectionCardEl.innerHTML = "";
+
+        const hdr = document.createElement("div");
+        hdr.className = "section-header";
+        hdr.innerHTML = `
+          <div>
+            <p class="section-eyebrow">Section ${state.step + 1} of ${SECTIONS.length}</p>
+            <h2 class="section-title">${sec.title}</h2>
+            <p class="section-sub">${sec.subtitle}</p>
+          </div>
+        `;
+        sectionCardEl.appendChild(hdr);
+
+        const list = document.createElement("div");
+        list.className = "field-list";
+        sec.fields.forEach((f) => list.appendChild(buildFieldRow(f)));
+        sectionCardEl.appendChild(list);
+
+        const footer = document.createElement("div");
+        footer.className = "form-footer";
+
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "btn btn-secondary";
+        backBtn.textContent = "Back";
+        backBtn.disabled = state.step === 0;
+        backBtn.addEventListener("click", () => {
+          if (state.step > 0) {
+            state.step -= 1;
+            renderSection();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+
+        const rightGroup = document.createElement("div");
+        rightGroup.className = "footer-right";
+
+        const skipSecBtn = document.createElement("button");
+        skipSecBtn.type = "button";
+        skipSecBtn.className = "btn btn-ghost";
+        skipSecBtn.textContent = state.step === SECTIONS.length - 1 ? "Skip & Calculate" : "Skip Section";
+        skipSecBtn.addEventListener("click", () => {
+          sec.fields.forEach((f) => { state.answers[f.key] = null; });
+          updateCompletenessPill();
+          if (state.step < SECTIONS.length - 1) {
+            state.step += 1;
+            renderSection();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            runEvaluationAndShowResults();
+          }
+        });
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = state.step === SECTIONS.length - 1 ? "Calculate Results" : "Next Section";
+        nextBtn.addEventListener("click", () => {
+          if (state.step < SECTIONS.length - 1) {
+            state.step += 1;
+            renderSection();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            runEvaluationAndShowResults();
+          }
+        });
+
+        rightGroup.appendChild(skipSecBtn);
+        rightGroup.appendChild(nextBtn);
+        footer.appendChild(backBtn);
+        footer.appendChild(rightGroup);
+        sectionCardEl.appendChild(footer);
+      }
+
+      /* =====================================================================
+         5. SEMI-CIRCULAR SVG DIAL GENERATOR
+         ===================================================================== */
+      function polarPt(cx, cy, r, t) {
+        const theta = Math.PI * (1.0 - clamp(t, 0.0, 1.0));
+        return {
+          x: cx + r * Math.cos(theta),
+          y: cy - r * Math.sin(theta)
+        };
+      }
+
+      function arcPath(cx, cy, r, t0, t1) {
+        const p0 = polarPt(cx, cy, r, t0);
+        const p1 = polarPt(cx, cy, r, t1);
+        return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r} ${r} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+      }
+
+      function buildSemiDialSvg(config) {
+        const cx = 130;
+        const cy = 122;
+        const r = 90;
+        const sw = 18;
+        const gap = 0.007;
+
+        const parts = [];
+        parts.push(`<svg class="dial-svg" viewBox="0 0 260 144" role="img" aria-label="${config.ariaLabel}">`);
+
+        // Soft background track
+        parts.push(`<path d="${arcPath(cx, cy, r, 0, 1)}" fill="none" stroke="#ecebe6" stroke-width="${sw}" stroke-linecap="butt" />`);
+
+        if (config.neutral) {
+          parts.push(`<path class="arc-neutral" d="${arcPath(cx, cy, r, 0, 1)}" fill="none" stroke="#d5d8de" stroke-width="${sw}" stroke-linecap="butt" />`);
+        } else {
+          config.segments.forEach((seg, idx) => {
+            const start = idx === 0 ? seg.from : seg.from + gap;
+            const end = idx === config.segments.length - 1 ? seg.to : seg.to - gap;
+            parts.push(
+              `<path class="arc-${seg.zone}" d="${arcPath(cx, cy, r, start, end)}" fill="none" stroke="${seg.color}" stroke-width="${sw}" stroke-linecap="butt" />`
+            );
+          });
+        }
+
+        // Optional coarse uncertainty range arc (Dial 2)
+        if (config.bandRange) {
+          const [bt0, bt1] = config.bandRange;
+          parts.push(
+            `<path d="${arcPath(cx, cy, r - 15, bt0, bt1)}" fill="none" stroke="#141517" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />`
+          );
+        }
+
+        // Scale ticks & labels along outer rim
+        (config.ticks || []).forEach((tk) => {
+          const outer = polarPt(cx, cy, r + 13, tk.t);
+          const inner = polarPt(cx, cy, r + 9, tk.t);
+          const lblPt = polarPt(cx, cy, r + 23, tk.t);
+          const anchor = tk.t < 0.12 ? "end" : (tk.t > 0.88 ? "start" : "middle");
+          const lx = tk.t < 0.12 ? lblPt.x + 12 : (tk.t > 0.88 ? lblPt.x - 12 : lblPt.x);
+          const ly = tk.t < 0.12 || tk.t > 0.88 ? cy + 16 : lblPt.y + 3;
+          parts.push(`<line x1="${inner.x.toFixed(1)}" y1="${inner.y.toFixed(1)}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#9ca1aa" stroke-width="1.2" />`);
+          parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="#7a808a" font-size="10" font-family="inherit">${tk.label}</text>`);
+        });
+
+        // Secondary Predicted marker tick on Dial 1 (true tangent-offset triangle, symmetric at 0 and 1)
+        if (config.markerT !== null && config.markerT !== undefined) {
+          const mt = clamp(config.markerT, 0, 1);
+          const mTheta = Math.PI * (1.0 - mt);
+          const tip = polarPt(cx, cy, r + 4, mt);
+          const baseCenter = polarPt(cx, cy, r + 15, mt);
+          const tangX = Math.sin(mTheta) * 5.2;
+          const tangY = Math.cos(mTheta) * 5.2;
+          const baseL = { x: baseCenter.x - tangX, y: baseCenter.y - tangY };
+          const baseR = { x: baseCenter.x + tangX, y: baseCenter.y + tangY };
+          const notchIn = polarPt(cx, cy, r - sw / 2, mt);
+          const notchOut = polarPt(cx, cy, r + sw / 2, mt);
+          parts.push(`<line x1="${notchIn.x.toFixed(1)}" y1="${notchIn.y.toFixed(1)}" x2="${notchOut.x.toFixed(1)}" y2="${notchOut.y.toFixed(1)}" stroke="#ffffff" stroke-width="3.2" />`);
+          parts.push(`<line x1="${notchIn.x.toFixed(1)}" y1="${notchIn.y.toFixed(1)}" x2="${notchOut.x.toFixed(1)}" y2="${notchOut.y.toFixed(1)}" stroke="#141517" stroke-width="1.8" />`);
+          parts.push(`<polygon points="${tip.x.toFixed(1)},${tip.y.toFixed(1)} ${baseL.x.toFixed(1)},${baseL.y.toFixed(1)} ${baseR.x.toFixed(1)},${baseR.y.toFixed(1)}" fill="#141517" />`);
+        }
+
+        // Primary needle
+        const needleT = config.neutral ? 0.5 : clamp(config.needleT, 0, 1);
+        const tipPt = polarPt(cx, cy, r - 6, needleT);
+        const theta = Math.PI * (1.0 - needleT);
+        const perpX = Math.sin(theta) * 3.0;
+        const perpY = Math.cos(theta) * 3.0;
+        const needleColor = config.neutral ? "#9ca3af" : "#141517";
+        const needleOpacity = config.neutral ? "0.45" : "1";
+
+        parts.push(
+          `<polygon points="${tipPt.x.toFixed(2)},${tipPt.y.toFixed(2)} ${(cx - perpX).toFixed(2)},${(cy - perpY).toFixed(2)} ${(cx + perpX).toFixed(2)},${(cy + perpY).toFixed(2)}" fill="${needleColor}" fill-opacity="${needleOpacity}" />`
+        );
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="7.5" fill="${needleColor}" fill-opacity="${needleOpacity}" />`);
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="3.2" fill="#ffffff" />`);
+
+        parts.push("</svg>");
+        return parts.join("");
+      }
+
+      /* =====================================================================
+         6. RENDER FINAL RESULTS & THREE DIALS
+         ===================================================================== */
+      function setStatusPill(el, zone, text) {
+        el.className = `dial-status-pill zone-${zone}`;
+        el.innerHTML = `<span class="dial-status-dot"></span>${text}`;
+      }
+
+      function renderResultsScreen(res, dials, plainReport, timestamp) {
+        state.lastResult = res;
+        state.lastDials = dials;
+        state.lastPlainReport = plainReport;
+        state.lastTimestamp = timestamp;
+
+        questionnaireView.classList.add("hidden");
+        resultsView.classList.remove("hidden");
+        quickCalcBtn.classList.add("hidden");
+        document.getElementById("saveFeedback").textContent = "";
+
+        document.getElementById("resultsMeta").textContent =
+          `Generated ${timestamp}  ·  Data Completeness: ${res.answered_fields}/${res.total_fields} (${pyFixed(res.completeness, 0)}%)`;
+
+        const COLORS = {
+          red: "#c43c35",
+          yellow: "#c88914",
+          green: "#1f7a4c"
+        };
+
+        // --- DIAL 1: PREDICTED VS ACTUAL SATISFACTION ---
+        const d1 = dials.satisfaction;
+        const t1Needle = (clamp(d1.needle_value, 1.0, 10.0) - 1.0) / 9.0;
+        const t1Pred = (clamp(d1.marker_value, 1.0, 10.0) - 1.0) / 9.0;
+        document.getElementById("dialSvg1").innerHTML = buildSemiDialSvg({
+          ariaLabel: `Satisfaction dial: ${d1.label}. Predicted ${d1.predicted.toFixed(1)} out of 10.`,
+          neutral: false,
+          needleT: t1Needle,
+          markerT: t1Pred,
+          segments: [
+            { from: 0.0, to: 4.5 / 9.0, zone: "red", color: COLORS.red },
+            { from: 4.5 / 9.0, to: 6.5 / 9.0, zone: "yellow", color: COLORS.yellow },
+            { from: 6.5 / 9.0, to: 1.0, zone: "green", color: COLORS.green }
+          ],
+          ticks: [
+            { t: 0.0, label: "1.0" },
+            { t: 4.5 / 9.0, label: "5.5" },
+            { t: 6.5 / 9.0, label: "7.5" },
+            { t: 1.0, label: "10" }
+          ]
+        });
+        setStatusPill(document.getElementById("dialStatus1"), d1.zone, d1.label);
+
+        const actualText = d1.actual !== null ? `${d1.actual.toFixed(1)} / 10` : "Skipped";
+        document.getElementById("dialStats1").innerHTML =
+          `<span><em>Predicted:</em>${d1.predicted.toFixed(1)} / 10</span>` +
+          `<span><em>Actual:</em>${actualText}</span>`;
+        document.getElementById("dialLegend1").innerHTML = d1.actual !== null
+          ? `<span>Needle: Actual</span><span>&#9660; Marker: Predicted</span>`
+          : `<span>Needle &amp; &#9660; Marker: Predicted (Actual skipped)</span>`;
+        document.getElementById("dialProvisional1").innerHTML = d1.provisional_pre_intimacy
+          ? `<span class="provisional-badge">Provisional +/- 1.0 (pre-intimacy)</span>`
+          : "";
+
+        // --- DIAL 2: ODDS OF LASTING ---
+        const d2 = dials.odds;
+        document.getElementById("dialSvg2").innerHTML = buildSemiDialSvg({
+          ariaLabel: `Odds of lasting dial: ${d2.label}. Survival band ${d2.band_text}.`,
+          neutral: false,
+          needleT: clamp(d2.point_estimate, 0, 100) / 100.0,
+          bandRange: [d2.band[0] / 100.0, d2.band[1] / 100.0],
+          segments: [
+            { from: 0.0, to: 0.60, zone: "red", color: COLORS.red },
+            { from: 0.60, to: 0.75, zone: "yellow", color: COLORS.yellow },
+            { from: 0.75, to: 1.0, zone: "green", color: COLORS.green }
+          ],
+          ticks: [
+            { t: 0.0, label: "0%" },
+            { t: 0.60, label: "60%" },
+            { t: 0.75, label: "75%" },
+            { t: 1.0, label: "100%" }
+          ]
+        });
+        setStatusPill(document.getElementById("dialStatus2"), d2.zone, d2.label);
+        document.getElementById("dialPrimary2").textContent = d2.band_text;
+        document.getElementById("dialSub2").textContent = `5-10 yr survival · ${d2.pathway_name}`;
+        document.getElementById("dialCeiling2").textContent =
+          `Scenario C ceiling (if floor/guardrails met): ${d2.ceiling_band_text}`;
+
+        // --- DIAL 3: MODEL ACCURACY ---
+        const d3 = dials.accuracy;
+        const primary3 = document.getElementById("dialPrimary3");
+        if (!d3.has_actuals) {
+          document.getElementById("dialSvg3").innerHTML = buildSemiDialSvg({
+            ariaLabel: "Model accuracy dial: N/A (No Actuals Entered).",
+            neutral: true,
+            needleT: 0.5,
+            segments: [],
+            ticks: [
+              { t: 0.0, label: ">1.6" },
+              { t: 0.50, label: "1.6" },
+              { t: 0.75, label: "0.8" },
+              { t: 1.0, label: "0 pts" }
+            ]
+          });
+          setStatusPill(document.getElementById("dialStatus3"), "neutral", "N/A");
+          primary3.className = "dial-primary-stat is-na";
+          primary3.textContent = "N/A (No Actuals Entered)";
+          document.getElementById("dialSub3").textContent = "Enter Actual Attraction or Satisfaction in Section 6 to check residual alignment.";
+          document.getElementById("dialDetail3").textContent = "";
+        } else {
+          const zCap = 2.0;
+          const t3Needle = 1.0 - clamp(d3.mean_abs_z, 0.0, zCap) / zCap;
+          document.getElementById("dialSvg3").innerHTML = buildSemiDialSvg({
+            ariaLabel: `Model accuracy dial: ${d3.label} (${d3.sublabel}). Residual ${formatSigned(d3.signed_residual, 1)} points.`,
+            neutral: false,
+            needleT: t3Needle,
+            segments: [
+              { from: 0.0, to: 0.50, zone: "red", color: COLORS.red },
+              { from: 0.50, to: 0.75, zone: "yellow", color: COLORS.yellow },
+              { from: 0.75, to: 1.0, zone: "green", color: COLORS.green }
+            ],
+            ticks: [
+              { t: 0.0, label: ">1.6" },
+              { t: 0.50, label: "1.6" },
+              { t: 0.75, label: "0.8" },
+              { t: 1.0, label: "0 pts" }
+            ]
+          });
+          setStatusPill(document.getElementById("dialStatus3"), d3.zone, `${d3.label} · ${d3.sublabel}`);
+          primary3.className = "dial-primary-stat";
+          primary3.textContent = `Residual: ${formatSigned(d3.signed_residual, 1)} pts`;
+          document.getElementById("dialSub3").textContent =
+            `|z| = ${d3.mean_abs_z.toFixed(2)}  ·  Mean |e| = ${d3.mae.toFixed(2)} pts (sigma = 1.6)`;
+          const pairBits = [];
+          if (d3.attr_residual !== null) pairBits.push(`Attraction ${formatSigned(d3.attr_residual, 2)}`);
+          if (d3.sat_residual !== null) pairBits.push(`Satisfaction ${formatSigned(d3.sat_residual, 2)}`);
+          document.getElementById("dialDetail3").textContent = pairBits.join("  ·  ");
+        }
+
+        renderBreakdownDrawer(res);
+        setBreakdownOpen(false);
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderBreakdownDrawer(res) {
+        const usd = (n) => "$" + pyRound(n, 0).toLocaleString("en-US");
+        let eCoreLine = "Skipped (weights re-normalized)";
+        if (res.e_core_status === "observed") eCoreLine = `${pyFixed(res.e_core, 2)} / 10 (0.45 E_phys + 0.55 E_sex)`;
+        else if (res.e_core_status === "pre_intimacy_proxy") eCoreLine = `${pyFixed(res.e_core, 2)} / 10 (E_phys proxy; +/- 1.0 pt)`;
+        else if (res.e_core_status === "sex_only") eCoreLine = `${pyFixed(res.e_core, 2)} / 10 (E_sex only)`;
+
+        const g = res.guardrails;
+        const gBadge = (ok, missingTxt) => ok
+          ? `<span class="guardrail-tag tag-met">MET</span>`
+          : `<span class="guardrail-tag tag-missing">MISSING (${missingTxt})</span>`;
+
+        const sensHtml = res.val_boost_preview
+          ? `<div class="sensitivity-note">
+               <strong>Sensitivity Check (Shared Values ${pyFixed(res.val_boost_preview.from_val, 1)} &rarr; ${pyFixed(res.val_boost_preview.to_val, 1)}):</strong>
+               Dynamic Attraction &rarr; ${pyFixed(res.val_boost_preview.new_attr, 2)}/10 ·
+               Current Satisfaction &rarr; ${pyFixed(res.val_boost_preview.new_sat, 2)}/10 ·
+               Scenario A &rarr; ${formatCoarseBand(res.val_boost_preview.new_a_surv_band)} surv / ${formatCoarseBand(res.val_boost_preview.new_a_sat_band)} high sat ·
+               Scenario C &rarr; ${formatCoarseBand(res.val_boost_preview.new_c_surv_band)} surv / ${formatCoarseBand(res.val_boost_preview.new_c_sat_band)} high sat
+             </div>`
+          : "";
+
+        const driversHtml = res.match_reasons.length
+          ? res.match_reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")
+          : "<li>Neutral structural baseline (mostly skipped inputs).</li>";
+
+        document.getElementById("breakdownDrawer").innerHTML = `
+          <div class="bd-grid">
+            <div class="bd-block">
+              <h3 class="bd-title">1. Match Alignment, Half-Life &amp; Chemistry</h3>
+              <ul class="kv-list">
+                <li class="kv-item"><span class="kv-label">Structural Match Alignment</span><span class="kv-val">${pyFixed(res.match_pct, 1)}%</span></li>
+                <li class="kv-item"><span class="kv-label">Initial Weight (at meet)</span><span class="kv-val">${pyFixed(res.w_static_init, 1)}% Static / ${pyFixed(res.w_dyadic_init, 1)}% Live</span></li>
+                <li class="kv-item"><span class="kv-label">Current Weight (${pyFixed(res.t_total, 1)} mos)</span><span class="kv-val">${pyFixed(res.w_static_now, 1)}% Static / ${pyFixed(res.w_dyadic_now, 1)}% Live</span></li>
+                <li class="kv-item"><span class="kv-label">Cold Static Attraction (A_static)</span><span class="kv-val">${pyFixed(res.static_attraction, 2)} / 10</span></li>
+                <li class="kv-item"><span class="kv-label">Erotic &amp; Physical Chemistry (E_core)</span><span class="kv-val">${escapeHtml(eCoreLine)}</span></li>
+                <li class="kv-item"><span class="kv-label">Live Dyadic Pull (A_live)</span><span class="kv-val">${res.a_live !== null ? pyFixed(res.a_live, 2) + " / 10" : "--"}</span></li>
+                <li class="kv-item"><span class="kv-label">Full Dynamic Attraction (A_dyn)</span><span class="kv-val">${pyFixed(res.dynamic_attraction, 2)} / 10</span></li>
+              </ul>
+            </div>
+
+            <div class="bd-block">
+              <h3 class="bd-title">2. Economic Floor &amp; 3-Guardrail Audit</h3>
+              <ul class="kv-list">
+                <li class="kv-item"><span class="kv-label">Income vs. 1-Adult Floor</span><span class="kv-val">${usd(res.user_income)} / ${usd(res.single_floor)} (${pyFixed(res.single_floor_ratio, 1)}%)</span></li>
+                <li class="kv-item"><span class="kv-label">Income vs. Family Floor</span><span class="kv-val">${usd(res.user_income)} / ${usd(res.family_floor)} (${pyFixed(res.family_floor_ratio, 1)}%)</span></li>
+                <li class="kv-item"><span class="kv-label">Partner Income Share / Crossover</span><span class="kv-val">${pyFixed(res.partner_share, 1)}% · ${escapeHtml(res.crossover.toUpperCase())}</span></li>
+                <li class="kv-item"><span class="kv-label">(a) Full-Time Male Employment</span><span class="kv-val">${gBadge(g.full_time_work, "+33% divorce risk")}</span></li>
+                <li class="kv-item"><span class="kv-label">(b) Explicit Egalitarian Norms</span><span class="kv-val">${gBadge(g.egalitarian_alignment, "distress risk")}</span></li>
+                <li class="kv-item"><span class="kv-label">(c) True 50/50 Domestic Equity</span><span class="kv-val">${gBadge(g.domestic_equity, "2nd-shift risk")}</span></li>
+              </ul>
+            </div>
+
+            <div class="bd-block full-span">
+              <h3 class="bd-title">3. Conditional 5-10 Year Pathways (Coarse 5-Pt Bands)</h3>
+              <div class="table-scroll">
+                <table class="scenarios-table">
+                  <thead>
+                    <tr>
+                      <th>Pathway</th>
+                      <th>Est. 10-Yr Survival</th>
+                      <th>Est. High Satisfaction (&ge;7.5/10)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Scenario A — Traditional Single-Earner (${usd(res.user_income)})</td>
+                      <td><strong>${formatCoarseBand(res.scen_a_surv_band)}</strong></td>
+                      <td>${formatCoarseBand(res.scen_a_sat_band)}</td>
+                    </tr>
+                    <tr>
+                      <td>Scenario B — Partner Out-Earns &gt;50% Without Resetting Norms/Chores</td>
+                      <td><strong>${formatCoarseBand(res.scen_b_surv_band)}</strong></td>
+                      <td>${formatCoarseBand(res.scen_b_sat_band)}</td>
+                    </tr>
+                    <tr>
+                      <td>Scenario C — Clears Family Floor OR Activates All 3 Guardrails</td>
+                      <td><strong>${formatCoarseBand(res.scen_c_surv_band)}</strong></td>
+                      <td>${formatCoarseBand(res.scen_c_sat_band)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              ${sensHtml}
+            </div>
+
+            <div class="bd-block">
+              <h3 class="bd-title">4. Structural Match Drivers</h3>
+              <ul class="bullet-list">${driversHtml}</ul>
+            </div>
+
+            <div class="bd-block">
+              <h3 class="bd-title">5. Tailored Action Playbook</h3>
+              <ul class="bullet-list">
+                ${res.recommendations.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="bd-block full-span">
+              <h3 class="bd-title">6. Where Quantitative Modeling Ends (Empirical Predictive Ceilings)</h3>
+              <ul class="bullet-list">
+                <li><strong>Pre-Date Chemistry Ceiling:</strong> ~0% variance (&gt;100 ML vars); trait-match avg beta = 0.04.</li>
+                <li><strong>Baseline Trajectory Ceiling:</strong> &le;18% follow-up variance across 43 studies (N = 11,196).</li>
+                <li><strong>Active Relationship Lever:</strong> &le;45% quality explained by ongoing responsiveness &amp; repair.</li>
+                <li><strong>Cultural Plasticity:</strong> Female-breadwinner penalties are shifting as household norms catch up, not fixed laws.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function setBreakdownOpen(open) {
+        state.breakdownOpen = open;
+        const drawer = document.getElementById("breakdownDrawer");
+        const btn = document.getElementById("toggleBreakdownBtn");
+        drawer.classList.toggle("hidden", !open);
+        drawer.classList.toggle("print-visible", open);
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? "Hide Full Breakdown" : "Show Full Breakdown";
+      }
+
+      /* =====================================================================
+         7. EVALUATION & CLIENT-SIDE EXPORTS (.TXT, PRINT/PDF, OFFLINE .HTML)
+         ===================================================================== */
+      function nowTimestamp() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function runEvaluationAndShowResults() {
+        const ts = nowTimestamp();
+        const results = evaluateModel(state.answers);
+        const dials = computeDialMetrics(results);
+        const plainReport = formatPlainReport(results, ts);
+        renderResultsScreen(results, dials, plainReport, ts);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function triggerBlobDownload(content, mimeType, filename) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function buildCleanOfflineHtmlSnapshot() {
+        const clone = document.documentElement.cloneNode(true);
+        const clearIds = [
+          "stepTabs", "sectionCard", "breakdownDrawer", "resultsMeta", "saveFeedback",
+          "dialSvg1", "dialStatus1", "dialStats1", "dialLegend1", "dialProvisional1",
+          "dialSvg2", "dialStatus2", "dialPrimary2", "dialSub2", "dialCeiling2",
+          "dialSvg3", "dialStatus3", "dialPrimary3", "dialSub3", "dialDetail3"
+        ];
+        clearIds.forEach((id) => {
+          const el = clone.querySelector("#" + id);
+          if (el) el.innerHTML = "";
+        });
+        const qv = clone.querySelector("#questionnaireView");
+        const rv = clone.querySelector("#resultsView");
+        const qb = clone.querySelector("#quickCalcBtn");
+        const bd = clone.querySelector("#breakdownDrawer");
+        const cp = clone.querySelector("#completenessPill");
+        const pf = clone.querySelector("#progressFill");
+        const tb = clone.querySelector("#toggleBreakdownBtn");
+        if (qv) qv.classList.remove("hidden");
+        if (rv) rv.classList.add("hidden");
+        if (qb) qb.classList.remove("hidden");
+        if (bd) {
+          bd.classList.add("hidden");
+          bd.classList.remove("print-visible");
+        }
+        if (cp) cp.textContent = `0 / ${ALL_INPUT_KEYS.length} answered`;
+        if (pf) pf.removeAttribute("style");
+        if (tb) {
+          tb.setAttribute("aria-expanded", "false");
+          tb.textContent = "Show Full Breakdown";
+        }
+        return "<!DOCTYPE html>\n" + clone.outerHTML + "\n";
+      }
+
+      function handleSaveTxt() {
+        if (!state.lastPlainReport) return;
+        triggerBlobDownload(state.lastPlainReport, "text/plain;charset=utf-8", "relationship_model_report.txt");
+        document.getElementById("saveFeedback").textContent = "Saved relationship_model_report.txt";
+      }
+
+      function handleDownloadOfflineCopy() {
+        const cleanHtml = buildCleanOfflineHtmlSnapshot();
+        triggerBlobDownload(cleanHtml, "text/html;charset=utf-8", "AttractionModel.html");
+        document.getElementById("saveFeedback").textContent = "Saved offline AttractionModel.html";
+      }
+
+      function handlePrintPdf() {
+        window.print();
+      }
+
+      /* =====================================================================
+         8. WIRE UI EVENTS & DETERMINISTIC VERIFICATION HOOKS
+         ===================================================================== */
+      quickCalcBtn.addEventListener("click", runEvaluationAndShowResults);
+      document.getElementById("editAnswersBtn").addEventListener("click", () => {
+        resultsView.classList.add("hidden");
+        questionnaireView.classList.remove("hidden");
+        quickCalcBtn.classList.remove("hidden");
+        renderSection();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("startOverBtn").addEventListener("click", () => {
+        resetAnswers();
+        state.step = 0;
+        resultsView.classList.add("hidden");
+        questionnaireView.classList.remove("hidden");
+        quickCalcBtn.classList.remove("hidden");
+        renderSection();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("toggleBreakdownBtn").addEventListener("click", () => {
+        setBreakdownOpen(!state.breakdownOpen);
+      });
+      document.getElementById("saveTxtBtn").addEventListener("click", handleSaveTxt);
+      document.getElementById("downloadOfflineBtn").addEventListener("click", handleDownloadOfflineCopy);
+      document.getElementById("printPdfBtn").addEventListener("click", handlePrintPdf);
+
+      // Expose deterministic API for automated parity & visual tests
+      window.__attractionModel = {
+        ALL_INPUT_KEYS,
+        evaluateModel,
+        computeDialMetrics,
+        formatPlainReport,
+        buildCleanOfflineHtmlSnapshot,
+        showForAnswers(customAnswers) {
+          resetAnswers();
+          Object.keys(customAnswers || {}).forEach((k) => {
+            if (k in state.answers) state.answers[k] = customAnswers[k];
+          });
+          updateCompletenessPill();
+          runEvaluationAndShowResults();
+          return { results: state.lastResult, dials: state.lastDials };
+        }
+      };
+
+      renderSection();
+    })();
+  </script>
+</body>
+</html>
