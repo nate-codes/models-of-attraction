@@ -2,6 +2,11 @@
 
 A free, zero-dependency Python 3 command-line tool that evaluates human male-female relationship matching, cold vs. dynamic attraction, erotic & physical chemistry, current satisfaction, income-hypergamy guardrails, diagnostic residuals, and 5-10 year conditional odds using empirical relationship science.
 
+## 1-Click Launch & Offline Download (No CLI or Python Required)
+
+- **Run Instantly (GitHub Pages — 100% Local in Browser):** [https://nate-codes.github.io/models-of-attraction/](https://nate-codes.github.io/models-of-attraction/)
+- **1-Click Offline Download (Windows / Mac / Linux):** [Download AttractionModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/AttractionModel.html) — Double-clicking the downloaded file opens the full app completely offline with zero OS security warnings.
+
 ## Features
 
 - **100% Local & Private:** Pure Python 3.8+ standard library. No accounts, no API keys, no pip installs, and no data leaves your machine.
