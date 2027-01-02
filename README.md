@@ -10,9 +10,9 @@ A free, zero-dependency, 100% local relationship assessment tool implementing th
 - **Run Instantly (GitHub Pages — 100% Local in Browser):** [https://nate-codes.github.io/models-of-attraction/](https://nate-codes.github.io/models-of-attraction/)
 - **1-Click Offline Download (Windows / Mac / Linux):** [Download AttractionModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/AttractionModel.html) — Double-clicking the downloaded file opens the full app completely offline with zero OS security warnings, zero CDN calls, and exact numerical parity with the Python CLI.
 
-**Companion App: Male-Male Friendship Longevity & Satisfaction Model** *(on branch `feat/male-friendship-model` until merged)*
-- **Run Instantly (GitHub Pages once merged):** [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html)
-- **1-Click Offline Download (once tagged after merge):** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html) — Both web apps include a subtle topbar switcher link (`friendships.html` ↔ `index.html`) for seamless local and GitHub Pages navigation.
+**Companion App: Male-Male Friendship Longevity & Satisfaction Model**
+- **Run Instantly (GitHub Pages — 100% Local in Browser):** [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html)
+- **1-Click Offline Download (Windows / Mac / Linux):** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html) *(published on the next version release tag, or click **Save Offline HTML** directly inside the live app)* — Both web apps include a subtle topbar switcher link (`index.html` ↔ `friendships.html`) for seamless local and GitHub Pages navigation.
 
 ---
 
@@ -409,8 +409,8 @@ A companion **100% local, zero-dependency** assessment tool modeling **male-male
 
 ### Quick Start and Friendship CLI Flags
 
-- **Browser (No Install):** Open `friendships.html` directly from disk, use the topbar `Male Friendship Model →` pill inside `index.html`, or (once `feat/male-friendship-model` is merged) launch [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html).
-- **Offline Release Download (once tagged after merge):** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html)
+- **Browser (No Install):** Launch [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html), open `friendships.html` directly from disk, or use the topbar `Male Friendship Model →` pill inside `index.html`.
+- **Offline Release Download:** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html) *(published on the next version release tag, or click **Save Offline HTML** inside the live app)*
 - **Python CLI (Python 3.8+, Zero Dependencies, Pure ASCII ≤ 80 Columns):**
 
 ```bash
