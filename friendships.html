@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence-Informed Male-Male Friendship Longevity &amp; Satisfaction Model</title>
+  <meta name="description" content="Single-file, 100% local offline assessment modeling adult male-male friendship satisfaction, closeness depth, drift risk, and heuristic 7-yr / 10-yr retention ranges." />
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAFAF8;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --ink: #111827;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --track: #E9ECEF;
+      --accent: #181B1F;
+      --accent-hover: #2E343D;
+      --accent-ink: #FFFFFF;
+      --focus-ring: rgba(24, 27, 31, 0.14);
+
+      /* Muted, accessible semantic palette */
+      --sem-green: #2F7D57;
+      --sem-green-bg: #EBF5EF;
+      --sem-green-ink: #1F5B3E;
+
+      --sem-amber: #B7791F;
+      --sem-amber-bg: #FDF5E6;
+      --sem-amber-ink: #8A5811;
+
+      --sem-red: #B84A39;
+      --sem-red-bg: #FBECE9;
+      --sem-red-ink: #8C3325;
+
+      --sem-slate: #64748B;
+      --sem-slate-bg: #F1F5F9;
+      --sem-slate-ink: #475569;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --surface: #181B1F;
+        --surface-subtle: #1E2228;
+        --border: #2A2E35;
+        --border-strong: #3C424D;
+        --ink: #E8EAED;
+        --ink-secondary: #B4BCC8;
+        --ink-muted: #8B95A5;
+        --track: #262B33;
+        --accent: #E8EAED;
+        --accent-hover: #FFFFFF;
+        --accent-ink: #111315;
+        --focus-ring: rgba(232, 234, 237, 0.18);
+
+        --sem-green: #48A878;
+        --sem-green-bg: #183024;
+        --sem-green-ink: #86D9AE;
+
+        --sem-amber: #D99B38;
+        --sem-amber-bg: #332611;
+        --sem-amber-ink: #F2C777;
+
+        --sem-red: #D96B5A;
+        --sem-red-bg: #361C18;
+        --sem-red-ink: #F3A396;
+
+        --sem-slate: #94A3B8;
+        --sem-slate-bg: #232830;
+        --sem-slate-ink: #CBD5E1;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .app-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    a.meta-pill:hover {
+      border-color: var(--ink-muted);
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 550;
+      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--ink-muted); }
+    .btn-ghost { background: transparent; color: var(--ink-secondary); border-color: transparent; padding: 9px 12px; }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-subtle); color: var(--ink); }
+    .btn-link { background: transparent; color: var(--ink-muted); border-color: transparent; padding: 8px 10px; font-size: 13px; font-weight: 500; }
+    .btn-link:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Stepper */
+    .stepper-wrap { margin-bottom: 24px; }
+    .progress-track { height: 4px; background: var(--track); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 25%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .step-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .step-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .step-tab:hover { background: var(--surface-subtle); color: var(--ink); }
+    .step-tab.active { background: var(--surface); border-color: var(--border); color: var(--ink); font-weight: 600; }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: var(--track);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .step-tab.active .step-num { background: var(--accent); color: var(--accent-ink); }
+    .step-tab-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Cards & forms */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    .section-card { padding: 28px; }
+    .section-header { margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 4px; }
+    .section-title { font-size: 19px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 4px; }
+    .section-sub { font-size: 13.5px; color: var(--ink-secondary); margin: 0; }
+    .field-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .field-row.is-answered { background: var(--surface); border-color: var(--border-strong); }
+    .field-label-wrap { min-width: 0; }
+    .field-label-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+    .field-label { font-size: 14px; font-weight: 550; color: var(--ink); }
+    .default-chip { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: var(--sem-slate-bg); color: var(--sem-slate-ink); }
+    .field-hint { display: block; font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+    .field-control { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .num-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      width: 186px;
+      max-width: 100%;
+    }
+    .num-input-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+    .num-prefix, .num-suffix { font-size: 12.5px; color: var(--ink-muted); padding: 0 9px; user-select: none; }
+    .num-input { border: 0; outline: none; width: 100%; padding: 8px 10px; font-family: inherit; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); background: transparent; }
+    .num-input::placeholder { color: var(--ink-muted); font-size: 12.5px; }
+
+    .rating-wrap { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+    .rating-slider { -webkit-appearance: none; appearance: none; width: 140px; height: 5px; border-radius: 999px; background: var(--border-strong); outline: none; cursor: pointer; }
+    .rating-slider.is-blank { opacity: 0.42; }
+    .rating-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); cursor: pointer; }
+    .rating-slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); cursor: pointer; }
+    .rating-readout { min-width: 46px; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 4px 7px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+    .rating-readout.is-blank { color: var(--ink-muted); font-weight: 400; background: transparent; }
+
+    .skip-btn { appearance: none; background: transparent; border: 1px solid var(--border); color: var(--ink-muted); font-family: inherit; font-size: 12px; padding: 5px 10px; border-radius: var(--radius-sm); cursor: pointer; }
+    .skip-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+    .skip-btn.is-skipped { background: var(--sem-slate-bg); color: var(--sem-slate-ink); border-color: transparent; }
+
+    .seg-group { display: inline-flex; background: var(--track); padding: 3px; border-radius: var(--radius-sm); gap: 2px; flex-wrap: wrap; }
+    .seg-btn { appearance: none; border: 0; background: transparent; color: var(--ink-secondary); font-family: inherit; font-size: 12.5px; font-weight: 500; padding: 6px 11px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .seg-btn.selected { background: var(--surface); color: var(--ink); font-weight: 600; }
+
+    .choice-select {
+      appearance: none;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 30px 8px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .footer-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Collapsible context panel */
+    .context-panel { margin-top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .context-panel > summary { list-style: none; cursor: pointer; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; user-select: none; }
+    .context-panel > summary::-webkit-details-marker { display: none; }
+    .context-summary-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .context-summary-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .chevron-icon { width: 18px; height: 18px; color: var(--ink-muted); transition: transform 0.2s ease; flex-shrink: 0; }
+    details[open] > summary .chevron-icon { transform: rotate(180deg); }
+    .context-body { padding: 0 24px 24px; border-top: 1px solid var(--border); }
+    .context-group-title { font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin: 20px 0 10px; }
+
+    /* Results layout */
+    .results-stack { display: flex; flex-direction: column; gap: 26px; }
+    .results-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .results-title { font-size: 23px; font-weight: 650; letter-spacing: -0.025em; margin: 0; }
+    .results-meta { font-size: 13px; color: var(--ink-muted); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+
+    .hero-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-card-label { font-size: 13px; font-weight: 600; color: var(--ink-secondary); margin: 0 0 10px; letter-spacing: -0.01em; }
+    .arc-wrap { position: relative; width: 100%; max-width: 230px; margin: 0 auto; }
+    .arc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .arc-value-path { transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease; }
+    .arc-center { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; pointer-events: none; }
+    .arc-big-num { font-size: 34px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .arc-big-unit { font-size: 15px; font-weight: 500; color: var(--ink-muted); margin-left: 2px; }
+    .arc-big-word { font-size: 26px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.1; color: var(--ink); }
+    .arc-sub-label { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); margin-top: 3px; }
+
+    .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .pill-green { background: var(--sem-green-bg); color: var(--sem-green-ink); }
+    .pill-green .pill-dot { background: var(--sem-green); }
+    .pill-amber { background: var(--sem-amber-bg); color: var(--sem-amber-ink); }
+    .pill-amber .pill-dot { background: var(--sem-amber); }
+    .pill-red { background: var(--sem-red-bg); color: var(--sem-red-ink); }
+    .pill-red .pill-dot { background: var(--sem-red); }
+    .pill-slate { background: var(--sem-slate-bg); color: var(--sem-slate-ink); }
+    .pill-slate .pill-dot { background: var(--sem-slate); }
+
+    .hero-caption { font-size: 12.5px; color: var(--ink-secondary); margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+    .hero-quiet-footer { font-size: 12px; color: var(--ink-muted); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+    .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+    .mini-chip { font-size: 11px; font-weight: 550; padding: 2px 8px; border-radius: 999px; background: var(--sem-amber-bg); color: var(--sem-amber-ink); }
+    .mini-chip-slate { background: var(--sem-slate-bg); color: var(--sem-slate-ink); }
+
+    /* At a Glance card */
+    .glance-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 28px; display: flex; flex-direction: column; gap: 24px; }
+    .glance-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .glance-heading { font-size: 13px; font-weight: 650; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-muted); margin: 0; }
+    .glance-meta { font-size: 12.5px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+    .mix-bar-track { height: 8px; width: 100%; border-radius: 999px; background: var(--track); overflow: hidden; display: flex; }
+    .mix-seg-static { background: var(--sem-slate); height: 100%; transition: width 0.4s ease; }
+    .mix-seg-live { background: var(--sem-green); height: 100%; transition: width 0.4s ease; }
+    .mix-caption { font-size: 12px; color: var(--ink-muted); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+
+    .pillars-list { display: flex; flex-direction: column; gap: 12px; }
+    .pillar-row { display: grid; grid-template-columns: 204px minmax(0, 1fr) 68px; gap: 14px; align-items: center; }
+    .pillar-name { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .pillar-track { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .pillar-track.is-skipped { background: transparent; border: 1px dashed var(--border-strong); }
+    .pillar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .pillar-val { text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .pillar-val.is-skipped { font-weight: 400; color: var(--ink-muted); }
+
+    .drivers-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .driver-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .driver-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .driver-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-right: 6px; }
+    .driver-text { font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+
+    /* Accordions */
+    .accordion-stack { display: flex; flex-direction: column; gap: 12px; }
+    .detail-accordion { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .detail-accordion > summary { list-style: none; cursor: pointer; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); user-select: none; }
+    .detail-accordion > summary::-webkit-details-marker { display: none; }
+    .detail-accordion > summary:hover { background: var(--surface-subtle); }
+    .detail-body { padding: 20px 24px 24px; border-top: 1px solid var(--border); }
+    .ceiling-banner { font-size: 12.5px; color: var(--ink-secondary); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; margin: 0 0 18px; }
+
+    .scenario-list { display: flex; flex-direction: column; gap: 16px; }
+    .scenario-row { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+    .scenario-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .scenario-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .scenario-note { font-size: 12px; color: var(--sem-amber-ink); background: var(--sem-amber-bg); padding: 2px 8px; border-radius: 999px; font-weight: 550; }
+    .range-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .range-metric-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-secondary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .range-metric-head strong { color: var(--ink); }
+    .range-track { position: relative; height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .range-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+
+    .maint-list { display: flex; flex-direction: column; gap: 10px; }
+    .maint-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); flex-wrap: wrap; }
+    .maint-label { font-size: 13.5px; font-weight: 500; color: var(--ink); }
+    .maint-right { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+    .maint-val { font-size: 12.5px; color: var(--ink-muted); }
+
+    .math-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kv-box { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; background: var(--surface-subtle); }
+    .kv-box-title { font-size: 12px; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 10px; }
+    .kv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .kv-item { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .kv-k { color: var(--ink-secondary); }
+    .kv-v { color: var(--ink); font-weight: 550; text-align: right; }
+
+    .prov-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tier-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tier-published_estimate { background: var(--sem-green-bg); color: var(--sem-green-ink); }
+    .tier-translated_proxy { background: var(--sem-amber-bg); color: var(--sem-amber-ink); }
+    .tier-heuristic_prior { background: var(--sem-slate-bg); color: var(--sem-slate-ink); }
+
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .prov-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .prov-table th, .prov-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .prov-table th { background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .prov-table tr:last-child td { border-bottom: 0; }
+    .bullet-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 6px; }
+
+    /* Action Row */
+    .action-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; flex-wrap: wrap; }
+    .action-row .btn { font-size: 13px; padding: 8px 13px; }
+    .action-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .save-feedback { font-size: 12.5px; color: var(--sem-green-ink); font-weight: 500; }
+
+    @media (max-width: 760px) {
+      .hero-grid, .drivers-row, .range-metrics, .math-grid { grid-template-columns: 1fr; }
+      .pillar-row { grid-template-columns: 150px minmax(0, 1fr) 58px; gap: 10px; }
+      .step-tabs { grid-template-columns: repeat(2, 1fr); }
+      .field-row { grid-template-columns: 1fr; gap: 10px; }
+      .field-control, .rating-wrap { justify-content: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .app-shell { padding: 20px 14px 52px; }
+      .section-card, .glance-card, .hero-card { padding: 20px 18px; }
+      .pillar-row { grid-template-columns: 1fr; gap: 4px; }
+      .pillar-val { text-align: left; }
+    }
+
+    @media print {
+      @page { margin: 0.5in; }
+      html, body { background: #FFFFFF !important; color: #000000 !important; font-size: 10.5pt; }
+      .app-shell { max-width: 100%; padding: 0; }
+      .topbar, #questionnaireView, .action-row, #clearBenchmarkBtn { display: none !important; }
+      #resultsView { display: block !important; }
+      .hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .hero-card, .glance-card, .detail-accordion, .scenario-row, .kv-box, .maint-row {
+        background: #FFFFFF !important; border: 1px solid #888888 !important; color: #000000 !important; break-inside: avoid;
+      }
+      .detail-accordion::details-content { display: block !important; content-visibility: visible !important; }
+      .pill, .tier-badge, .mini-chip, .scenario-note { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #555555 !important; }
+      .pill-dot, .driver-dot { background: #222222 !important; }
+      .arc-value-path, .mix-seg-live, .pillar-fill, .range-band { stroke: #222222 !important; background: #333333 !important; }
+      .mix-seg-static { background: #888888 !important; }
+      .arc-track-path { stroke: #DDDDDD !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="brand-eyebrow">100% Local &amp; Offline · Heuristic Calibration</p>
+        <h1 class="brand-title">Male-Male Friendship Model</h1>
+        <p class="brand-sub">Euclidean Friend Value, Hall Hours Decay, Alliance Friction &amp; Compounded Drift Outlook</p>
+      </div>
+      <div class="topbar-meta">
+        <a href="index.html" class="meta-pill">&larr; Romantic Attraction Model</a>
+        <span class="meta-pill" id="completenessPill">0 / 41 answered</span>
+        <button type="button" class="btn btn-secondary" id="quickCalcBtn">View Summary</button>
+      </div>
+    </header>
+
+    <main id="questionnaireView">
+      <div class="stepper-wrap" aria-label="Assessment sections">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="step-tabs" id="stepTabs"></div>
+      </div>
+
+      <section class="card section-card" id="sectionCard" aria-live="polite"></section>
+
+      <details class="context-panel" id="contextPanel">
+        <summary>
+          <div>
+            <div class="context-summary-title">Model Settings &amp; Friendship Context</div>
+            <div class="context-summary-sub">Optional moderators (decay mode, scoring mode, initiation share, status rivalry, money/trust flags, post-formation check-in) — defaults flagged if skipped</div>
+          </div>
+          <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <div class="context-body" id="contextBody"></div>
+      </details>
+    </main>
+
+    <main id="resultsView" class="hidden" aria-live="polite">
+      <div class="results-stack">
+        <div class="results-header">
+          <div>
+            <h2 class="results-title">Male Friendship Assessment Summary</h2>
+            <p class="results-meta" id="resultsMeta"></p>
+          </div>
+        </div>
+
+        <section class="hero-grid" aria-label="Core summary dials">
+          <article class="hero-card" id="heroCard1">
+            <h3 class="hero-card-label">Friendship Satisfaction</h3>
+            <div class="arc-wrap" id="heroArc1"></div>
+            <div id="heroPill1"></div>
+            <p class="hero-caption" id="heroCaption1"></p>
+            <p class="hero-quiet-footer" id="heroFooter1"></p>
+            <div class="chip-row" id="heroChips1"></div>
+          </article>
+
+          <article class="hero-card" id="heroCard2">
+            <h3 class="hero-card-label">Longevity Outlook</h3>
+            <div class="arc-wrap" id="heroArc2"></div>
+            <div id="heroPill2"></div>
+            <p class="hero-caption" id="heroCaption2"></p>
+            <p class="hero-quiet-footer" id="heroFooter2">Heuristic 10-yr range (~52% 7-yr baseline turnover)</p>
+            <div class="chip-row" id="heroChips2"></div>
+          </article>
+
+          <article class="hero-card" id="heroCard3">
+            <h3 class="hero-card-label" id="heroLabel3">Signal Check</h3>
+            <div class="arc-wrap" id="heroArc3"></div>
+            <div id="heroPill3"></div>
+            <p class="hero-caption" id="heroCaption3"></p>
+            <p class="hero-quiet-footer" id="heroFooter3"></p>
+            <div class="chip-row" id="heroChips3"></div>
+          </article>
+        </section>
+
+        <section class="glance-card" aria-label="At a glance summary">
+          <div>
+            <div class="glance-block-head">
+              <h3 class="glance-heading">Hours-Depth Mix</h3>
+              <span class="glance-meta" id="mixMeta"></span>
+            </div>
+            <div class="mix-bar-track" role="img" id="mixBarTrack" aria-label="Initial compatibility vs tested history mix">
+              <div class="mix-seg-static" id="mixStaticSeg"></div>
+              <div class="mix-seg-live" id="mixLiveSeg"></div>
+            </div>
+            <p class="mix-caption" id="mixCaption"></p>
+          </div>
+
+          <div>
+            <div class="glance-block-head">
+              <h3 class="glance-heading">Four Core Pillars</h3>
+              <span class="glance-meta">1&ndash;10 subjective scale</span>
+            </div>
+            <div class="pillars-list" id="pillarsList"></div>
+          </div>
+
+          <div class="drivers-row" id="driversRow"></div>
+        </section>
+
+        <section class="accordion-stack" aria-label="Detailed breakdowns">
+          <details class="detail-accordion" id="accScenarios">
+            <summary>
+              <span>Compare Scenarios (A / B / C)</span>
+              <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="detail-body" id="accScenariosBody"></div>
+          </details>
+
+          <details class="detail-accordion" id="accMaintenance">
+            <summary>
+              <span>Ongoing Maintenance Check</span>
+              <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="detail-body" id="accMaintenanceBody"></div>
+          </details>
+
+          <details class="detail-accordion" id="accMath">
+            <summary>
+              <span>Model Math, Provenance &amp; Empirical Limits</span>
+              <svg class="chevron-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="detail-body" id="accMathBody"></div>
+          </details>
+        </section>
+
+        <footer class="action-row">
+          <div class="action-group">
+            <button type="button" class="btn btn-secondary" id="editAnswersBtn">Edit Answers</button>
+            <button type="button" class="btn btn-ghost" id="startOverBtn">Start Over</button>
+          </div>
+          <div class="action-group">
+            <span class="save-feedback" id="saveFeedback" role="status"></span>
+            <input type="file" id="benchmarkFileInput" accept=".csv,.json" class="hidden" />
+            <button type="button" class="btn btn-link" id="loadBenchmarkBtn">Load Benchmark CSV/JSON</button>
+            <button type="button" class="btn btn-link" id="downloadOfflineBtn">Save Offline HTML</button>
+            <button type="button" class="btn btn-secondary" id="printPdfBtn">Print / Save PDF</button>
+            <button type="button" class="btn btn-primary" id="saveTxtBtn">Download .txt Report</button>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // === BEGIN_PURE_MODEL_ENGINE ===
+      const PROVENANCE_TIERS = ["published_estimate", "translated_proxy", "heuristic_prior"];
+
+      const PARAMETERS = {
+  "hall_casual_friend_hours": {
+    "value": 50.0,
+    "tier": "published_estimate",
+    "source_label": "Hall (2018) JSPR",
+    "note": "Approx. cumulative shared hours to move from acquaintance to casual friend."
+  },
+  "hall_friend_hours": {
+    "value": 90.0,
+    "tier": "published_estimate",
+    "source_label": "Hall (2018) JSPR",
+    "note": "Approx. cumulative shared hours to reach friend status."
+  },
+  "hall_close_friend_hours": {
+    "value": 200.0,
+    "tier": "published_estimate",
+    "source_label": "Hall (2018) JSPR",
+    "note": "Approx. cumulative shared hours to form a close/best friendship."
+  },
+  "dunbar_support_clique_size": {
+    "value": 5.0,
+    "tier": "published_estimate",
+    "source_label": "Dunbar (2018) Trends Cogn. Sci.",
+    "note": "Innermost crisis-support clique size (~5 alters including family/partner)."
+  },
+  "dunbar_sympathy_group_size": {
+    "value": 15.0,
+    "tier": "published_estimate",
+    "source_label": "Sutcliffe et al. (2012) / Dunbar (2018)",
+    "note": "Close sympathy group circle size (~15 alters)."
+  },
+  "mollenhorst_7yr_network_retention": {
+    "value": 0.48,
+    "tier": "published_estimate",
+    "source_label": "Mollenhorst, Volker, & Flap (2014) Social Networks",
+    "note": "Share of personal network members remaining in the network over 7 years (~52% turnover)."
+  },
+  "mollenhorst_7yr_same_role_retention": {
+    "value": 0.3,
+    "tier": "published_estimate",
+    "source_label": "Mollenhorst, Volker, & Flap (2014) Social Networks",
+    "note": "Share of confidants/practical helpers holding the same role after 7 years."
+  },
+  "mollenhorst_implied_annual_hazard": {
+    "value": 0.1,
+    "tier": "published_estimate",
+    "source_label": "Mollenhorst et al. (2014) implied rate",
+    "note": "Implied annual tie-discontinuation hazard from 48% 7-yr retention: 1 - 0.48^(1/7) ~= 0.100/yr."
+  },
+  "hall_2011_male_agency_d": {
+    "value": -0.34,
+    "tier": "published_estimate",
+    "source_label": "Hall (2011) JSPR meta-analysis (N=8,825)",
+    "note": "Medium effect favoring males on agency/activity/status friendship expectations."
+  },
+  "hall_2011_communion_d": {
+    "value": 0.39,
+    "tier": "published_estimate",
+    "source_label": "Hall (2011) JSPR meta-analysis (N=8,825)",
+    "note": "Medium effect favoring females on verbal communion/self-disclosure expectations."
+  },
+  "hall_2011_solidarity_d": {
+    "value": 0.03,
+    "tier": "published_estimate",
+    "source_label": "Hall (2011) JSPR meta-analysis (N=8,825)",
+    "note": "Near-zero sex difference in solidarity/mutual activities expectations."
+  },
+  "hall_2011_reciprocity_d": {
+    "value": 0.17,
+    "tier": "published_estimate",
+    "source_label": "Hall (2011) JSPR meta-analysis (N=8,825)",
+    "note": "Small effect favoring females on symmetrical reciprocity/loyalty expectations."
+  },
+  "burton_chellew_romance_slot_loss": {
+    "value": 1.6,
+    "tier": "published_estimate",
+    "source_label": "Burton-Chellew & Dunbar (2015) Evol. Behav. Sci.",
+    "note": "Under age 36, entering romance displaces ~1.6 non-partner alters (~1 relative + ~0.6 friend)."
+  },
+  "cox_2021_men_zero_close_friends": {
+    "value": 0.15,
+    "tier": "published_estimate",
+    "source_label": "Cox / Survey Center on American Life (2021)",
+    "note": "15% of U.S. men report zero close friends (up from 3% in 1990)."
+  },
+  "zscore_midpoint": {
+    "value": 5.5,
+    "tier": "translated_proxy",
+    "source_label": "1-10 subjective UX scale mapping",
+    "note": "Midpoint of 1-10 rating scale mapped to z = 0.0 (subjective proxy for peer mean)."
+  },
+  "zscore_scale": {
+    "value": 1.5,
+    "tier": "translated_proxy",
+    "source_label": "1-10 subjective UX scale mapping",
+    "note": "Divisor mapping 1-10 subjective ratings onto [-3, +3] z-score proxy: (x - 5.5)/1.5."
+  },
+  "zscore_clip": {
+    "value": 3.0,
+    "tier": "translated_proxy",
+    "source_label": "1-10 subjective UX scale mapping",
+    "note": "Symmetric truncation bound [-3, +3] SD for standardized trait coordinates."
+  },
+  "status_income_log2_slope": {
+    "value": 1.15,
+    "tier": "translated_proxy",
+    "source_label": "Income-ratio status proxy",
+    "note": "Slope mapping log2(income / 50000) into approximate status z-score when 1-10 status is skipped."
+  },
+  "gamma_smooth_floor": {
+    "value": 0.25,
+    "tier": "translated_proxy",
+    "source_label": "Continuous Hall-hours blend translation",
+    "note": "Asymptotic initial-fit floor in smooth mode: w_init(H) = 0.25 + 0.75 * 0.5^(H/90)."
+  },
+  "gamma_step_acq_base": {
+    "value": 0.25,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Starting tested-history weight immediately above H = 0 hrs in step mode."
+  },
+  "gamma_step_acq_span": {
+    "value": 0.15,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Linear ramp span from 0.25 to 0.40 across the acquaintance stage (0 < H < 50 hrs)."
+  },
+  "gamma_step_casual": {
+    "value": 0.45,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Tested-history blend weight in step mode for casual friends (50 <= H < 90 hrs)."
+  },
+  "gamma_step_friend": {
+    "value": 0.6,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Tested-history blend weight in step mode for friends (90 <= H < 200 hrs)."
+  },
+  "gamma_step_close_asymp": {
+    "value": 0.75,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Asymptotic tested-history weight for close friendships (H >= 200 hrs)."
+  },
+  "gamma_step_close_amp": {
+    "value": 0.1,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Exponential ramp amplitude from 0.65 at H = 200 hrs toward 0.75."
+  },
+  "gamma_step_close_scale": {
+    "value": 200.0,
+    "tier": "translated_proxy",
+    "source_label": "Hall (2018) stage-blend mapping",
+    "note": "Hours scale constant for the close-friend blend ramp above H = 200 hrs."
+  },
+  "context_dep_t0": {
+    "value": 0.62,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst et al. (2014) context proxy",
+    "note": "Initial meeting-context dependency share lambda_ctx(0) = 62% (not attraction/blend weight)."
+  },
+  "context_dep_asymptote": {
+    "value": 0.08,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst et al. (2014) context proxy",
+    "note": "Asymptotic context-dependency share floor once a tie transcends its original venue."
+  },
+  "context_dep_scale_hours": {
+    "value": 110.0,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst et al. (2014) context proxy",
+    "note": "Hours decay scale for lambda_ctx(H) = 0.08 + (0.62 - 0.08)*exp(-H/110)."
+  },
+  "base_annual_drift_hazard": {
+    "value": 0.065,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst (2014) & Wrzus (2013) anchor",
+    "note": "Baseline annual drift hazard (6.5%/yr) at neutral 5.5/10 pillars, below 10%/yr general network churn."
+  },
+  "close_tier_hazard_log_bonus": {
+    "value": -0.22,
+    "tier": "translated_proxy",
+    "source_label": "Wrzus et al. (2013) Psychol. Bull.",
+    "note": "Log-hazard inertia bonus once cumulative hours clear >= 200 hrs (close ties resist churn)."
+  },
+  "activity_starvation_hazard_mult": {
+    "value": 1.38,
+    "tier": "translated_proxy",
+    "source_label": "Roberts & Dunbar (2011, 2015)",
+    "note": "Annual drift multiplier when male ties drop to text/talk-only with no recurring ritual."
+  },
+  "activity_starvation_sat_drag": {
+    "value": -0.65,
+    "tier": "translated_proxy",
+    "source_label": "Roberts & Dunbar (2011, 2015)",
+    "note": "Satisfaction drag when male friendships lack recurring shared shoulder-to-shoulder activity."
+  },
+  "club_group_buffer_hazard_mult": {
+    "value": 0.78,
+    "tier": "translated_proxy",
+    "source_label": "David-Barrett et al. (2015) PLOS ONE",
+    "note": "Protective drift multiplier when friendship sits inside a >=3-person crew, club, or team."
+  },
+  "geo_distance_hazard_mult": {
+    "value": 1.3,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst et al. (2014) Social Networks",
+    "note": "Annual drift multiplier when >50 mi apart without scheduled in-person/online anchors."
+  },
+  "geo_distance_sat_drag": {
+    "value": -0.45,
+    "tier": "translated_proxy",
+    "source_label": "Mollenhorst et al. (2014) Social Networks",
+    "note": "Satisfaction drag for long-distance (>50 mi) ties lacking reliable visit/co-play schedules."
+  },
+  "dyadic_withdrawal_hazard_mult": {
+    "value": 1.2,
+    "tier": "translated_proxy",
+    "source_label": "Burton-Chellew & Dunbar (2015) / Wrzus (2013)",
+    "note": "Annual drift multiplier in Scenario B when new romance/marriage squeezes hangout bandwidth."
+  },
+  "young_kids_crunch_hazard_mult": {
+    "value": 1.18,
+    "tier": "translated_proxy",
+    "source_label": "Wrzus et al. (2013) Psychol. Bull.",
+    "note": "Annual drift multiplier in Scenario B during early-parenthood bandwidth squeeze (kids < 6)."
+  },
+  "partner_veto_hazard_mult": {
+    "value": 1.45,
+    "tier": "translated_proxy",
+    "source_label": "Romantic-network interference proxy",
+    "note": "Annual drift multiplier when a spouse or romantic partner actively resents/blocks the friendship."
+  },
+  "partner_veto_sat_drag": {
+    "value": -0.9,
+    "tier": "translated_proxy",
+    "source_label": "Romantic-network interference proxy",
+    "note": "Satisfaction drag when a spouse or romantic partner is hostile toward the friendship."
+  },
+  "partner_crunch_sat_drag": {
+    "value": -0.3,
+    "tier": "translated_proxy",
+    "source_label": "Wrzus et al. (2013) bandwidth proxy",
+    "note": "Modest satisfaction drag when life-stage divergence or young kids compress time without ritual."
+  },
+  "money_friction_sat_drag": {
+    "value": -0.55,
+    "tier": "translated_proxy",
+    "source_label": "Reciprocity norm tension proxy",
+    "note": "Satisfaction drag from unpaid loans, freeloading, or awkward spending-bracket mismatches."
+  },
+  "scenario_c_ritual_hazard_mult": {
+    "value": 0.72,
+    "tier": "translated_proxy",
+    "source_label": "Ritual + group buffer protective proxy",
+    "note": "Scenario C annual hazard multiplier with ritual/balance/club guardrails (never erases trust breach)."
+  },
+  "weights_activity": {
+    "value": [
+      0.2,
+      0.42,
+      0.28,
+      0.1
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Male friendship weight matrix (ACTIVITY)",
+    "note": "Raw (L, A, H, V) weights for situational/hobby buddy ties (auto-normalized to 1.00)."
+  },
+  "weights_core_early": {
+    "value": [
+      0.28,
+      0.3,
+      0.24,
+      0.18
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Male friendship weight matrix (CORE < 50h)",
+    "note": "Raw (L, A, H, V) weights for early inner-circle ties under 50 hrs (auto-normalized)."
+  },
+  "weights_core_established": {
+    "value": [
+      0.38,
+      0.24,
+      0.2,
+      0.18
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Male friendship weight matrix (CORE >= 50h)",
+    "note": "Raw (L, A, H, V) weights for established inner-circle ties >= 50 hrs (auto-normalized)."
+  },
+  "ideal_pl_intercept": {
+    "value": 1.4,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Loyalty/trustworthiness ideal intercept in P_L = 1.40 + 0.20*L_i."
+  },
+  "ideal_pl_slope": {
+    "value": 0.2,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Self-loyalty slope in P_L = 1.40 + 0.20*L_i."
+  },
+  "ideal_pa_core_intercept": {
+    "value": 0.9,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Core-context agency/activity ideal intercept in P_A = 0.90 + 0.35*A_i."
+  },
+  "ideal_pa_core_slope": {
+    "value": 0.35,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Core-context self-agency slope in P_A = 0.90 + 0.35*A_i."
+  },
+  "ideal_pa_act_intercept": {
+    "value": 1.2,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Activity-context agency ideal intercept in P_A = 1.20 + 0.30*A_i."
+  },
+  "ideal_pa_act_slope": {
+    "value": 0.3,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Activity-context self-agency slope in P_A = 1.20 + 0.30*A_i."
+  },
+  "ideal_ph": {
+    "value": 1.25,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Humor/banter/low-ego ease ideal P_H = 1.25."
+  },
+  "euclidean_scale": {
+    "value": 2.5,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Deficit slope in V_Euclid = max(0, 10 - 2.50*d_E)."
+  },
+  "early_halo_scale": {
+    "value": 0.4,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Early standout halo slope for H_eff < 50 hrs above +1.0 SD."
+  },
+  "early_halo_threshold": {
+    "value": 1.0,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Standardized trait threshold (+1.0 SD) activating early standout halo."
+  },
+  "early_halo_cutoff_hours": {
+    "value": 50.0,
+    "tier": "heuristic_prior",
+    "source_label": "Euclidean friendship specification",
+    "note": "Cumulative hours cutoff (< 50 hrs) for standout trait halo."
+  },
+  "shared_ordeal_halo_bonus": {
+    "value": 0.35,
+    "tier": "heuristic_prior",
+    "source_label": "Crucible bonding heuristic",
+    "note": "Bonus pts in H_halo for shared ordeal/crucible when H_eff < 90 hrs."
+  },
+  "psi_trust_floor_mult": {
+    "value": 2.1,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Core trust/discretion breach floor penalty when betrayal_flag=True or L_j < -1.0."
+  },
+  "psi_trust_l_cutoff": {
+    "value": -1.0,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Friend loyalty z-score threshold (L_j < -1.0) activating trust floor penalty."
+  },
+  "psi_trust_activity_dampen": {
+    "value": 0.5,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Context multiplier dampening trust breach penalty in casual ACTIVITY buddy ties."
+  },
+  "psi_asym_slope": {
+    "value": 3.2,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "One-way initiation kink slope: 3.20 * max(0, b_init - b_0)."
+  },
+  "psi_asym_core_deadzone": {
+    "value": 0.65,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Initiation-share deadzone (65%) in CORE friendships before asymmetry kink activates."
+  },
+  "psi_asym_act_deadzone": {
+    "value": 0.75,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Initiation-share deadzone (75%) in ACTIVITY buddy ties before asymmetry kink activates."
+  },
+  "init_fatigue_sat_slope": {
+    "value": -1.8,
+    "tier": "heuristic_prior",
+    "source_label": "One-way effort fatigue prior",
+    "note": "Satisfaction drag per unit of initiation share above 0.65."
+  },
+  "init_asym_hazard_slope": {
+    "value": 1.2,
+    "tier": "heuristic_prior",
+    "source_label": "One-way effort drift hazard prior",
+    "note": "Annual hazard slope in 1 + 1.20 * max(0, b_init - 0.70)."
+  },
+  "init_asym_hazard_deadzone": {
+    "value": 0.7,
+    "tier": "heuristic_prior",
+    "source_label": "One-way effort drift hazard prior",
+    "note": "Initiation share (70%) above which annual drift hazard rises continuously."
+  },
+  "psi_envy_slope": {
+    "value": 0.9,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Zero-sum rivalry kink slope: 0.90*rho_comp*m_bond*(0.60 + max(0, |dS| - 0.50))."
+  },
+  "psi_envy_base": {
+    "value": 0.6,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Baseline rivalry cost even at small status gaps when rho_comp > 0."
+  },
+  "psi_envy_gap_deadzone": {
+    "value": 0.5,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Status z-score gap (0.50 SD) above which rivalry tension amplifies linearly."
+  },
+  "psi_pre_status_bond_mult": {
+    "value": 0.45,
+    "tier": "heuristic_prior",
+    "source_label": "Alliance friction Psi_friction",
+    "note": "Dampening multiplier (55% reduction) on rivalry kink when bond predates status gap (B0=1)."
+  },
+  "trust_breach_hazard_mult": {
+    "value": 1.65,
+    "tier": "heuristic_prior",
+    "source_label": "Trust-breach hazard prior",
+    "note": "Annual dissolution hazard multiplier for unresolved betrayal / L_j < -1.0 (retained in Scen C)."
+  },
+  "rivalry_high_hazard_mult": {
+    "value": 1.25,
+    "tier": "heuristic_prior",
+    "source_label": "Status-rivalry hazard prior",
+    "note": "Annual drift hazard multiplier when psi_envy >= 0.60."
+  },
+  "b_core_cam_weight": {
+    "value": 0.5,
+    "tier": "heuristic_prior",
+    "source_label": "Brotherhood chemistry composite prior",
+    "note": "Weight of everyday camaraderie (B_cam) inside B_core when crisis depth is observed."
+  },
+  "b_core_vuln_weight": {
+    "value": 0.5,
+    "tier": "heuristic_prior",
+    "source_label": "Brotherhood chemistry composite prior",
+    "note": "Weight of crisis-tested vulnerability (B_vuln) inside B_core when observed."
+  },
+  "pre_crisis_uncertainty_pts": {
+    "value": 0.9,
+    "tier": "heuristic_prior",
+    "source_label": "Pre-crisis uncertainty flag",
+    "note": "Provisional +/- 0.9 pt uncertainty band flagged when B_vuln is skipped."
+  },
+  "d_ij_weights": {
+    "value": [
+      0.45,
+      0.4,
+      0.15
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Tested-history composite prior",
+    "note": "Weights of (z(B_core), z(M_core), z(V_align)) inside live dyadic score D_ij."
+  },
+  "d_score_intercept": {
+    "value": 5.0,
+    "tier": "heuristic_prior",
+    "source_label": "Tested-history D_score prior",
+    "note": "Intercept in D_score = clamp(5.0 + 2.2*D_ij, 0, 10)."
+  },
+  "d_score_slope": {
+    "value": 2.2,
+    "tier": "heuristic_prior",
+    "source_label": "Tested-history D_score prior",
+    "note": "Slope in D_score = clamp(5.0 + 2.2*D_ij, 0, 10)."
+  },
+  "s_base_weights": {
+    "value": [
+      0.35,
+      0.25,
+      0.15,
+      0.15,
+      0.1
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Orthogonal satisfaction prior",
+    "note": "Base satisfaction weights across (M_core, B_core, H_ease, V_align, C_ij); re-normalized if skipped."
+  },
+  "sigma_ref": {
+    "value": 1.6,
+    "tier": "heuristic_prior",
+    "source_label": "10-pt rating SD benchmark prior",
+    "note": "Reference SD (1.6 pts on 1-10 scale) for N=1 diagnostic residuals (Actual - Pred)/1.6."
+  },
+  "p0_mcore_log_hazard_slope": {
+    "value": -0.16,
+    "tier": "heuristic_prior",
+    "source_label": "Compounded drift anchor prior",
+    "note": "Log-hazard slope per point of equal-weighted M_core above 5.5 (no sub-item double-counting)."
+  },
+  "p0_valign_log_hazard_slope": {
+    "value": -0.09,
+    "tier": "heuristic_prior",
+    "source_label": "Compounded drift anchor prior",
+    "note": "Log-hazard slope per point of V_align above 5.5 in baseline annual drift hazard h_0."
+  },
+  "q0_sat_logit_anchor": {
+    "value": 0.0,
+    "tier": "heuristic_prior",
+    "source_label": "High-satisfaction log-odds anchor Q_0",
+    "note": "Neutral log-odds intercept for 10-yr high-satisfaction (>=7.5/10) projection at 5.5/10 pillars."
+  },
+  "q0_pillar_weights": {
+    "value": [
+      0.38,
+      0.24,
+      0.22,
+      0.14
+    ],
+    "tier": "heuristic_prior",
+    "source_label": "Orthogonal Q_0 log-odds prior",
+    "note": "Log-odds slopes per point above 5.5 across orthogonal (M_core, B_core, V_align, C_ij)."
+  },
+  "q0_logit_act_starve": {
+    "value": -0.45,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 activity-starvation prior",
+    "note": "Log-odds adjustment when male friendship lacks recurring shared activity."
+  },
+  "q0_logit_geo_dist": {
+    "value": -0.3,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 geographic distance prior",
+    "note": "Log-odds adjustment for >50 mi distance without visit/co-play schedule."
+  },
+  "q0_logit_partner_veto": {
+    "value": -0.75,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 partner-interference prior",
+    "note": "Log-odds adjustment when a spouse/partner resents or blocks the friendship."
+  },
+  "q0_logit_trust_breach": {
+    "value": -0.95,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 trust-breach prior",
+    "note": "Log-odds adjustment for betrayal / L_j < -1.0 (strictly retained in Scenario C)."
+  },
+  "q0_logit_guard_missing": {
+    "value": -0.35,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 guardrail prior",
+    "note": "Log-odds penalty per missing maintenance anchor (ritual, balanced effort, club/partner)."
+  },
+  "q0_logit_scen_b_squeeze": {
+    "value": -0.4,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 Scenario B bandwidth-squeeze prior",
+    "note": "Log-odds adjustment in Scenario B under unbuffered romance/kids transition squeeze."
+  },
+  "q0_logit_scen_c_lift": {
+    "value": 0.6,
+    "tier": "heuristic_prior",
+    "source_label": "Q_0 Scenario C protective prior",
+    "note": "Log-odds lift when recurring ritual + balanced effort + club/partner guardrails hold."
+  },
+  "legacy_half_life_hours": {
+    "value": 90.0,
+    "tier": "heuristic_prior",
+    "source_label": "Linear-legacy comparison mode",
+    "note": "Legacy half-life hours preserved only when --scoring linear-legacy is requested."
+  },
+  "legacy_static_floor": {
+    "value": 0.25,
+    "tier": "heuristic_prior",
+    "source_label": "Linear-legacy comparison mode",
+    "note": "Legacy initial-fit floor preserved only when --scoring linear-legacy is requested."
+  }
+};
+
+      const ALL_INPUT_KEYS = [
+  "friendship_context",
+  "origin_channel",
+  "user_age",
+  "friend_age",
+  "user_loyalty",
+  "friend_loyalty",
+  "user_agency",
+  "friend_agency",
+  "friend_humor",
+  "values_alignment",
+  "months_known",
+  "shared_hours_total",
+  "monthly_hours_together",
+  "interaction_mode",
+  "recurring_ritual",
+  "group_club_anchor",
+  "shared_ordeal",
+  "geographic_distance",
+  "annual_inperson_visits",
+  "life_stage_gap",
+  "young_children_crunch",
+  "partner_support",
+  "initiation_share",
+  "status_rivalry",
+  "user_status",
+  "friend_status",
+  "user_income",
+  "friend_income",
+  "pre_status_bond",
+  "money_friction",
+  "betrayal_flag",
+  "maint_reciprocity",
+  "maint_support",
+  "maint_repair",
+  "bond_camaraderie",
+  "bond_vulnerability",
+  "actual_bond",
+  "actual_satisfaction",
+  "checkin_shared_doing",
+  "checkin_crisis_safety",
+  "checkin_partner_bridge"
+];
+
+      function P(key) {
+        return PARAMETERS[key].value;
+      }
+
+      function summarizeProvenance() {
+        const counts = { published_estimate: 0, translated_proxy: 0, heuristic_prior: 0 };
+        Object.keys(PARAMETERS).forEach((k) => { counts[PARAMETERS[k].tier] += 1; });
+        const total = counts.published_estimate + counts.translated_proxy + counts.heuristic_prior;
+        return {
+          total,
+          counts,
+          summary_lines: [
+            `  Parameter Provenance (${total} registered constants):`,
+            `    Published Estimates: ${counts.published_estimate}  |  Translated Proxies: ${counts.translated_proxy}  |  Heuristic Priors: ${counts.heuristic_prior}`,
+            "    Run '--show-provenance' for full per-parameter tier & source audit."
+          ]
+        };
+      }
+
+      function clamp(x, lo, hi) {
+        return Math.max(lo, Math.min(hi, x));
+      }
+
+      function pyRound(val, digits) {
+        if (!Number.isFinite(val)) return val;
+        const neg = val < 0;
+        const abs = Math.abs(val);
+        const expStr = abs.toExponential(20);
+        const [mant, expPart] = expStr.split("e");
+        const exp = parseInt(expPart, 10);
+        const rawDigits = mant.replace(".", "");
+        const keep = exp + 1 + digits;
+        let intStr;
+        if (keep <= 0) {
+          const allZeros = /^0*$/.test(rawDigits);
+          const leadingZeros = -keep;
+          let roundUp = false;
+          if (!allZeros && leadingZeros === 0) {
+            const first = parseInt(rawDigits[0], 10);
+            const restNonZero = /[1-9]/.test(rawDigits.slice(1));
+            roundUp = first > 5 || (first === 5 && restNonZero);
+          }
+          intStr = roundUp ? "1" : "0";
+        } else {
+          const padded = rawDigits.padEnd(keep + 1, "0");
+          const head = padded.slice(0, keep);
+          const nextDigit = parseInt(padded[keep], 10);
+          const restNonZero = /[1-9]/.test(padded.slice(keep + 1));
+          const lastHeadDigit = parseInt(head[head.length - 1], 10);
+          const roundUp = nextDigit > 5 || (nextDigit === 5 && (restNonZero || lastHeadDigit % 2 === 1));
+          intStr = String(BigInt(head) + (roundUp ? 1n : 0n));
+        }
+        const num = Number(intStr) / Math.pow(10, digits);
+        return neg ? (num === 0 ? 0 : -num) : num;
+      }
+
+      function pyFixed(val, digits = 2) { return pyRound(val, digits).toFixed(digits); }
+      function formatSigned(val, digits = 2) {
+        const rounded = pyRound(val, digits);
+        return `${rounded >= 0 ? "+" : ""}${rounded.toFixed(digits)}`;
+      }
+
+      function toZscore(x) {
+        return clamp((Number(x) - P("zscore_midpoint")) / P("zscore_scale"), -P("zscore_clip"), P("zscore_clip"));
+      }
+
+      function incomeToZscore(incomeUsd, baselineUsd = 50000.0) {
+        if (incomeUsd <= 0.0 || baselineUsd <= 0.0) return -2.0;
+        return clamp(Math.log2(incomeUsd / baselineUsd) * P("status_income_log2_slope"), -2.5, P("zscore_clip"));
+      }
+
+      function weightedMean(terms) {
+        const valid = terms.filter((t) => t[0] !== null && t[0] !== undefined && !Number.isNaN(t[0]));
+        if (!valid.length) return null;
+        const totalW = valid.reduce((acc, t) => acc + t[1], 0);
+        if (totalW <= 0.0) return null;
+        return valid.reduce((acc, t) => acc + t[0] * t[1], 0) / totalW;
+      }
+
+      function normalizeWeightTuple(raw) {
+        const total = raw[0] + raw[1] + raw[2] + raw[3];
+        if (total <= 0.0) return [0.25, 0.25, 0.25, 0.25];
+        return [raw[0] / total, raw[1] / total, raw[2] / total, raw[3] / total];
+      }
+
+      function getRawWeightRow(ctx, hEff) {
+        const cNorm = String(ctx).toUpperCase() === "ACTIVITY" ? "ACTIVITY" : "CORE";
+        if (cNorm === "ACTIVITY") return P("weights_activity");
+        if (hEff < P("hall_casual_friend_hours")) return P("weights_core_early");
+        return P("weights_core_established");
+      }
+
+      function getNormalizedWeights(ctx, hEff) {
+        return normalizeWeightTuple(getRawWeightRow(ctx, hEff));
+      }
+
+      function classifyHallTier(hEff) {
+        const h = Math.max(0.0, Number(hEff));
+        if (h < P("hall_casual_friend_hours")) return "Acquaintance (<50h)";
+        if (h < P("hall_friend_hours")) return "Casual (50-89h)";
+        if (h < P("hall_close_friend_hours")) return "Friend (90-199h)";
+        return "Close Friend (200h+)";
+      }
+
+      function computeIdeals(ctx, lI, aI, vI) {
+        const cNorm = String(ctx).toUpperCase() === "ACTIVITY" ? "ACTIVITY" : "CORE";
+        const pL = P("ideal_pl_intercept") + P("ideal_pl_slope") * lI;
+        const pA = cNorm === "ACTIVITY"
+          ? P("ideal_pa_act_intercept") + P("ideal_pa_act_slope") * aI
+          : P("ideal_pa_core_intercept") + P("ideal_pa_core_slope") * aI;
+        return [pL, pA, P("ideal_ph"), vI];
+      }
+
+      function computePsiFriction(ctx, lJ, betrayalFlag, initiationShare, statusRivalry, sI, sJ, preStatusBond = 0) {
+        const cNorm = String(ctx).toUpperCase() === "ACTIVITY" ? "ACTIVITY" : "CORE";
+        const bInit = clamp(Number(initiationShare), 0.0, 1.0);
+        const rhoComp = clamp(Number(statusRivalry), 0.0, 1.0);
+        const b0 = preStatusBond ? 1 : 0;
+        const deltaS = sJ - sI;
+
+        const trustBreach = Boolean(betrayalFlag) || (lJ < P("psi_trust_l_cutoff"));
+        const psiTrust = trustBreach
+          ? P("psi_trust_floor_mult") * (cNorm === "ACTIVITY" ? P("psi_trust_activity_dampen") : 1.0)
+          : 0.0;
+
+        const deadzone = cNorm === "ACTIVITY" ? P("psi_asym_act_deadzone") : P("psi_asym_core_deadzone");
+        const psiAsym = P("psi_asym_slope") * Math.max(0.0, bInit - deadzone);
+
+        const mBond = b0 === 1 ? P("psi_pre_status_bond_mult") : 1.0;
+        const psiEnvy = rhoComp <= 0.0
+          ? 0.0
+          : P("psi_envy_slope") * rhoComp * mBond * (P("psi_envy_base") + Math.max(0.0, Math.abs(deltaS) - P("psi_envy_gap_deadzone")));
+
+        return {
+          trust_breach: trustBreach,
+          psi_trust: psiTrust,
+          psi_asym: psiAsym,
+          psi_envy: psiEnvy,
+          delta_s: deltaS,
+          m_bond: mBond,
+          total: psiTrust + psiAsym + psiEnvy
+        };
+      }
+
+      function computeGamma(hEff, decayMode = "step") {
+        const h = Math.max(0.0, Number(hEff));
+        if (decayMode === "smooth") {
+          const wInit = P("gamma_smooth_floor") + (1.0 - P("gamma_smooth_floor")) * Math.pow(0.5, h / P("hall_friend_hours"));
+          return clamp(1.0 - wInit, 0.0, 1.0);
+        }
+        if (h <= 0.0) return 0.0;
+        if (h < P("hall_casual_friend_hours")) {
+          return clamp(P("gamma_step_acq_base") + P("gamma_step_acq_span") * (h / P("hall_casual_friend_hours")), 0.0, 1.0);
+        }
+        if (h < P("hall_friend_hours")) return P("gamma_step_casual");
+        if (h < P("hall_close_friend_hours")) return P("gamma_step_friend");
+        return clamp(P("gamma_step_close_asymp") - P("gamma_step_close_amp") * Math.exp(-(h - P("hall_close_friend_hours")) / P("gamma_step_close_scale")), 0.0, 1.0);
+      }
+
+      function computeLambdaContextDep(hEff) {
+        const h = Math.max(0.0, Number(hEff));
+        const aInf = P("context_dep_asymptote");
+        const a0 = P("context_dep_t0");
+        return aInf + (a0 - aInf) * Math.exp(-h / P("context_dep_scale_hours"));
+      }
+
+      function computeBCore(bCam, bVuln) {
+        const hasCam = bCam !== null && bCam !== undefined;
+        const hasVuln = bVuln !== null && bVuln !== undefined;
+        const crisisUntested = !hasVuln;
+        if (hasCam && hasVuln) return { b_core: P("b_core_cam_weight") * bCam + P("b_core_vuln_weight") * bVuln, status: "observed", crisis_untested: crisisUntested };
+        if (hasCam) return { b_core: Number(bCam), status: "pre_crisis_proxy", crisis_untested: crisisUntested };
+        if (hasVuln) return { b_core: Number(bVuln), status: "crisis_only", crisis_untested: crisisUntested };
+        return { b_core: null, status: "skipped", crisis_untested: crisisUntested };
+      }
+
+      function computeFriendshipCore(opts) {
+        const cNorm = String(opts.ctx).toUpperCase() === "ACTIVITY" ? "ACTIVITY" : "CORE";
+        const h = Math.max(0.0, Number(opts.h_eff));
+        const rawW = getRawWeightRow(cNorm, h);
+        const [wL, wA, wH, wV] = getNormalizedWeights(cNorm, h);
+        const [pL, pA, pH, pV] = computeIdeals(cNorm, opts.l_i, opts.a_i, opts.v_i);
+
+        const defL = Math.max(0.0, pL - opts.l_j);
+        const defA = Math.max(0.0, pA - opts.a_j);
+        const defH = Math.max(0.0, pH - opts.h_j);
+        const defV = pV - opts.v_j;
+        const dE = Math.sqrt(wL * defL * defL + wA * defA * defA + wH * defH * defH + wV * defV * defV);
+        const vEuclid = Math.max(0.0, 10.0 - P("euclidean_scale") * dE);
+
+        const haloTrait = h < P("early_halo_cutoff_hours")
+          ? P("early_halo_scale") * Math.max(0.0, Math.max(opts.l_j, opts.a_j, opts.h_j, opts.v_j) - P("early_halo_threshold"))
+          : 0.0;
+        const haloOrdeal = (opts.shared_ordeal && h < P("hall_friend_hours")) ? P("shared_ordeal_halo_bonus") : 0.0;
+        const hHalo = haloTrait + haloOrdeal;
+
+        const psi = computePsiFriction(cNorm, opts.l_j, opts.betrayal_flag, opts.initiation_share, opts.status_rivalry, opts.s_i, opts.s_j, opts.pre_status_bond);
+        const cIj = clamp(vEuclid + hHalo - psi.total, 0.0, 10.0);
+
+        const bc = computeBCore(opts.b_cam, opts.b_vuln);
+        const zB = bc.b_core !== null ? toZscore(bc.b_core) : null;
+        const zM = opts.m_core_answered !== null && opts.m_core_answered !== undefined ? toZscore(opts.m_core_answered) : null;
+        const zV = opts.v_align_answered !== null && opts.v_align_answered !== undefined ? toZscore(opts.v_align_answered) : null;
+        const [dwB, dwM, dwV] = P("d_ij_weights");
+        const dIj = weightedMean([[zB, dwB], [zM, dwM], [zV, dwV]]);
+        const dIjEff = dIj === null ? 0.0 : dIj;
+        const dScore = clamp(P("d_score_intercept") + P("d_score_slope") * dIjEff, 0.0, 10.0);
+
+        const gamma = computeGamma(h, opts.decay_mode);
+        const wInit = 1.0 - gamma;
+        const lambdaCtx = computeLambdaContextDep(h);
+        const bIj = clamp((1.0 - gamma) * cIj + gamma * dScore, 0.0, 10.0);
+
+        const [swM, swB, swH, swV, swC] = P("s_base_weights");
+        let sBase = weightedMean([
+          [opts.m_core_eff, swM],
+          [bc.b_core, swB],
+          [opts.h_ease_eff, swH],
+          [opts.v_align_eff, swV],
+          [cIj, swC]
+        ]);
+        if (sBase === null) sBase = cIj;
+
+        return {
+          ctx: cNorm,
+          decay_mode: opts.decay_mode,
+          weights: [wL, wA, wH, wV],
+          raw_weight_sum: rawW[0] + rawW[1] + rawW[2] + rawW[3],
+          ideals: [pL, pA, pH, pV],
+          d_e: dE, v_euclid: vEuclid, h_halo: hHalo,
+          trust_breach: psi.trust_breach, psi_trust: psi.psi_trust, psi_asym: psi.psi_asym, psi_envy: psi.psi_envy, psi_total: psi.total, delta_s: psi.delta_s,
+          c_ij: cIj, d_ij: dIj, d_score: dScore,
+          gamma, w_init: wInit, lambda_ctx: lambdaCtx, b_ij: bIj,
+          b_core: bc.b_core, b_core_status: bc.status, crisis_untested: bc.crisis_untested,
+          s_base: sBase
+        };
+      }
+
+      function computeLegacyLinear(hEff, lScore, aScore, hScore, mCore, vAlign, bCam, bVuln) {
+        const wMin = P("legacy_static_floor");
+        const hl = P("legacy_half_life_hours");
+        const wInit = wMin + (1.0 - wMin) * Math.pow(0.5, Math.max(0.0, hEff) / hl);
+        const initFit = clamp(0.35 * lScore + 0.30 * aScore + 0.20 * hScore + 0.15 * vAlign, 1.5, 9.5);
+        const bc = computeBCore(bCam, bVuln);
+        const [dwB, dwM, dwV] = P("d_ij_weights");
+        const live = weightedMean([[bc.b_core, dwB], [mCore, dwM], [vAlign, dwV]]);
+        const bondDyn = clamp(live === null ? initFit : wInit * initFit + (1.0 - wInit) * live, 1.5, 9.8);
+        const [swM, swB, swH, swV, swC] = P("s_base_weights");
+        let sBase = weightedMean([[mCore, swM], [bc.b_core, swB], [hScore, swH], [vAlign, swV], [initFit, swC]]);
+        if (sBase === null) sBase = initFit;
+        return { w_init: wInit, init_fit: initFit, b_core: bc.b_core, crisis_untested: bc.crisis_untested, live, bond_dyn: bondDyn, s_base: sBase };
+      }
+
+      function compoundedSurvival(annualHazard, years = 10) {
+        const h = clamp(Number(annualHazard), 0.001, 0.50);
+        return Math.pow(1.0 - h, years) * 100.0;
+      }
+
+      function logisticPct(logOdds) {
+        const z = clamp(Number(logOdds), -12.0, 12.0);
+        return 100.0 / (1.0 + Math.exp(-z));
+      }
+
+      function toWideBand(pct, width = 25, loCap = 5, hiCap = 95) {
+        const half = width / 2.0;
+        let lo = Math.floor((pct - half) / 5.0) * 5;
+        let hi = lo + width;
+        if (hi > hiCap) { hi = hiCap; lo = Math.max(loCap, hi - width); }
+        if (lo < loCap) { lo = loCap; hi = Math.min(hiCap, lo + width); }
+        return [lo, hi];
+      }
+
+      function formatBand(band) { return `${band[0]}%-${band[1]}%`; }
+
+      function classifyDriftTier(driftScore) {
+        if (driftScore < 1.0) return "Low";
+        if (driftScore < 2.25) return "Moderate";
+        if (driftScore < 3.75) return "Elevated";
+        return "High";
+      }
+
+      function evaluateSustainabilityCheckin(sharedDoing, crisisSafety, partnerBridge) {
+        const rate = (v) => {
+          if (v === null || v === undefined) return "Skipped";
+          if (v >= 7.5) return "Protective";
+          if (v >= 5.0) return "Watch Item";
+          return "Active Drift Risk";
+        };
+        const items = [
+          { key: "checkin_shared_doing", label: "Active Shared Experiences vs. Passive Meme Drift", value: sharedDoing, status: rate(sharedDoing) },
+          { key: "checkin_crisis_safety", label: "Psychological Safety to Drop 'All Good' Mask", value: crisisSafety, status: rate(crisisSafety) },
+          { key: "checkin_partner_bridge", label: "Mutual Goodwill with Partners / Core Friend Crew", value: partnerBridge, status: (partnerBridge === null || partnerBridge === undefined) ? "Skipped" : (partnerBridge ? "Protective" : "Watch Item") }
+        ];
+        const assessed = items.map((x) => x.status).filter((s) => s !== "Skipped");
+        let overall = "Not Assessed";
+        if (assessed.includes("Active Drift Risk")) overall = "Active Drift Risk";
+        else if (assessed.includes("Watch Item")) overall = "Watch Item";
+        else if (assessed.length > 0) overall = "Protective";
+        return { assessed_count: assessed.length, total_items: items.length, overall_status: overall, items };
+      }
+
+      function diagnoseResidual(actual, predicted, sigmaRef = P("sigma_ref")) {
+        const residual = actual - predicted;
+        const z = residual / sigmaRef;
+        const absZ = Math.abs(z);
+        let status;
+        if (absZ <= 0.5) status = "Aligned (within normal rating noise)";
+        else if (absZ <= 1.0) status = "Notable divergence (check unmodeled factors)";
+        else status = `Strong signal (${residual > 0 ? "outperforming model" : "underperforming model"})`;
+        return { residual: pyRound(residual, 2), z_score: pyRound(z, 2), status };
+      }
+
+      function evaluateModel(rawInput, scoring = "euclidean", decayMode = "step") {
+        const raw = rawInput || {};
+        const scoringMode = scoring === "linear-legacy" ? "linear-legacy" : "euclidean";
+        const decay = decayMode === "smooth" ? "smooth" : "step";
+        const get = (k) => (raw[k] === undefined ? null : raw[k]);
+
+        const allKeys = ALL_INPUT_KEYS.slice();
+        Object.keys(raw).forEach((k) => { if (!allKeys.includes(k)) allKeys.push(k); });
+        const totalFields = allKeys.length;
+        const answeredFields = allKeys.filter((k) => get(k) !== null).length;
+        const completeness = totalFields ? (answeredFields / totalFields) * 100.0 : 0.0;
+
+        const defaultedModerators = [];
+        let ctx;
+        if (get("friendship_context") === null) { ctx = "CORE"; defaultedModerators.push("friendship_context=CORE"); }
+        else { ctx = String(get("friendship_context")).toUpperCase() === "ACTIVITY" ? "ACTIVITY" : "CORE"; }
+
+        let initiationShare;
+        if (get("initiation_share") === null) { initiationShare = 0.50; defaultedModerators.push("initiation_share=0.50"); }
+        else { initiationShare = clamp(Number(get("initiation_share")), 0.0, 1.0); }
+
+        let statusRivalry;
+        if (get("status_rivalry") === null) { statusRivalry = 0.15; defaultedModerators.push("status_rivalry=0.15"); }
+        else { statusRivalry = clamp(Number(get("status_rivalry")), 0.0, 1.0); }
+
+        let preStatusBond;
+        if (get("pre_status_bond") === null) { preStatusBond = 0; defaultedModerators.push("pre_status_bond=0"); }
+        else { preStatusBond = Boolean(get("pre_status_bond")) ? 1 : 0; }
+
+        let interactionMode;
+        if (get("interaction_mode") === null) { interactionMode = "mixed"; defaultedModerators.push("interaction_mode=mixed"); }
+        else {
+          const im = String(get("interaction_mode")).toLowerCase();
+          interactionMode = (im === "shared_activity" || im === "mixed" || im === "talk_text_only") ? im : "mixed";
+        }
+
+        let geoDist;
+        if (get("geographic_distance") === null) { geoDist = "local"; defaultedModerators.push("geographic_distance=local"); }
+        else {
+          const gd = String(get("geographic_distance")).toLowerCase();
+          geoDist = (gd === "local" || gd === "metro" || gd === "long_distance") ? gd : "local";
+        }
+
+        let partnerSupport;
+        if (get("partner_support") === null) { partnerSupport = "neutral"; defaultedModerators.push("partner_support=neutral"); }
+        else {
+          const ps = String(get("partner_support")).toLowerCase();
+          partnerSupport = (ps === "supportive" || ps === "neutral" || ps === "hostile") ? ps : "neutral";
+        }
+
+        const uAge = get("user_age") !== null ? Number(get("user_age")) : 30.0;
+        const fAge = get("friend_age") !== null ? Number(get("friend_age")) : 30.0;
+        const monthsKnown = get("months_known") !== null ? Math.max(0.0, Number(get("months_known"))) : 6.0;
+        const monthlyHrs = get("monthly_hours_together") !== null ? Math.max(0.0, Number(get("monthly_hours_together"))) : 4.0;
+        let hEff, hoursDerived;
+        if (get("shared_hours_total") !== null) { hEff = clamp(Number(get("shared_hours_total")), 0.0, 10000.0); hoursDerived = false; }
+        else { hEff = clamp(monthsKnown * monthlyHrs, 0.0, 2400.0); hoursDerived = true; }
+        const hallTier = classifyHallTier(hEff);
+
+        const recurringRitual = get("recurring_ritual") !== null ? Boolean(get("recurring_ritual")) : false;
+        const groupClubAnchor = get("group_club_anchor") !== null ? Boolean(get("group_club_anchor")) : false;
+        const sharedOrdeal = get("shared_ordeal") !== null ? Boolean(get("shared_ordeal")) : false;
+        const annualVisits = get("annual_inperson_visits") !== null ? Boolean(get("annual_inperson_visits")) : false;
+        const youngKids = get("young_children_crunch") !== null ? Boolean(get("young_children_crunch")) : false;
+        let lifeStageGap = String(get("life_stage_gap") || "aligned").toLowerCase();
+        if (lifeStageGap !== "aligned" && lifeStageGap !== "moderate" && lifeStageGap !== "divergent") lifeStageGap = "aligned";
+        const moneyFriction = get("money_friction") !== null ? Boolean(get("money_friction")) : false;
+        const betrayalFlag = get("betrayal_flag") !== null ? Boolean(get("betrayal_flag")) : false;
+
+        const neutralDefault = scoringMode === "linear-legacy" ? 7.0 : 5.5;
+        const uLoyRaw = get("user_loyalty"), fLoyRaw = get("friend_loyalty");
+        const uAgRaw = get("user_agency"), fAgRaw = get("friend_agency");
+        const fHumRaw = get("friend_humor"), valRaw = get("values_alignment");
+
+        const uLoy = uLoyRaw !== null ? Number(uLoyRaw) : neutralDefault;
+        const fLoy = fLoyRaw !== null ? Number(fLoyRaw) : neutralDefault;
+        const uAg = uAgRaw !== null ? Number(uAgRaw) : neutralDefault;
+        const fAg = fAgRaw !== null ? Number(fAgRaw) : neutralDefault;
+        const fHum = fHumRaw !== null ? Number(fHumRaw) : neutralDefault;
+        const valAnswered = valRaw !== null ? Number(valRaw) : null;
+        const valEff = valAnswered !== null ? valAnswered : neutralDefault;
+
+        const lI = toZscore(uLoy), lJ = toZscore(fLoy);
+        const aI = toZscore(uAg), aJ = toZscore(fAg);
+        const hJ = toZscore(fHum);
+        const vI = 0.0;
+        const vJ = valAnswered !== null ? -clamp((10.0 - valEff) / 3.0, 0.0, P("zscore_clip")) : 0.0;
+
+        let sI = 0.0;
+        if (get("user_status") !== null) sI = toZscore(Number(get("user_status")));
+        else if (get("user_income") !== null) sI = incomeToZscore(Number(get("user_income")));
+        let sJ = 0.0;
+        if (get("friend_status") !== null) sJ = toZscore(Number(get("friend_status")));
+        else if (get("friend_income") !== null) sJ = incomeToZscore(Number(get("friend_income")));
+
+        const mCoreAnswered = weightedMean([[get("maint_reciprocity"), 1.0], [get("maint_support"), 1.0], [get("maint_repair"), 1.0]]);
+        const mCoreEff = mCoreAnswered !== null ? mCoreAnswered : neutralDefault;
+        const bCam = get("bond_camaraderie") !== null ? Number(get("bond_camaraderie")) : null;
+        const bVuln = get("bond_vulnerability") !== null ? Number(get("bond_vulnerability")) : null;
+
+        const core = computeFriendshipCore({
+          ctx, h_eff: hEff, l_i: lI, a_i: aI, v_i: vI, l_j: lJ, a_j: aJ, h_j: hJ, v_j: vJ,
+          s_i: sI, s_j: sJ, shared_ordeal: sharedOrdeal, betrayal_flag: betrayalFlag,
+          initiation_share: initiationShare, status_rivalry: statusRivalry, pre_status_bond: preStatusBond,
+          m_core_answered: mCoreAnswered, v_align_answered: valAnswered,
+          m_core_eff: mCoreEff, h_ease_eff: fHum, v_align_eff: valEff,
+          b_cam: bCam, b_vuln: bVuln, decay_mode: decay
+        });
+
+        let wInitNow, wLiveNow, initialFit, dynamicBond, satBase, dScoreEff;
+        if (scoringMode === "linear-legacy") {
+          const leg = computeLegacyLinear(hEff, fLoy, fAg, fHum, mCoreEff, valEff, bCam, bVuln);
+          wInitNow = leg.w_init; wLiveNow = 1.0 - leg.w_init;
+          initialFit = leg.init_fit; dynamicBond = leg.bond_dyn; satBase = leg.s_base;
+          dScoreEff = leg.live !== null ? leg.live : leg.init_fit;
+        } else {
+          wInitNow = core.w_init; wLiveNow = core.gamma;
+          initialFit = core.c_ij; dynamicBond = core.b_ij; satBase = core.s_base;
+          dScoreEff = core.d_score;
+        }
+
+        const activityStarved = (interactionMode === "talk_text_only") && !recurringRitual;
+        const unbufferedDistance = (geoDist === "long_distance") && !annualVisits;
+
+        const actDrag = activityStarved ? P("activity_starvation_sat_drag") : 0.0;
+        const geoDrag = unbufferedDistance ? P("geo_distance_sat_drag") : 0.0;
+        const partnerDrag = partnerSupport === "hostile" ? P("partner_veto_sat_drag") : 0.0;
+        const crunchDrag = ((youngKids || lifeStageGap === "divergent") && !recurringRitual) ? P("partner_crunch_sat_drag") : 0.0;
+        const initDrag = P("init_fatigue_sat_slope") * Math.max(0.0, initiationShare - P("psi_asym_core_deadzone"));
+        const moneyDrag = moneyFriction ? P("money_friction_sat_drag") : 0.0;
+        const predSatisfaction = clamp(satBase + actDrag + geoDrag + partnerDrag + crunchDrag + initDrag + moneyDrag, 1.0, 9.8);
+
+        const absResiduals = [];
+        let bondDiag = null, satDiag = null;
+        const actualBond = get("actual_bond") !== null ? Number(get("actual_bond")) : null;
+        const actualSat = get("actual_satisfaction") !== null ? Number(get("actual_satisfaction")) : null;
+        if (actualBond !== null) { bondDiag = diagnoseResidual(actualBond, dynamicBond, P("sigma_ref")); absResiduals.push(Math.abs(actualBond - dynamicBond)); }
+        if (actualSat !== null) { satDiag = diagnoseResidual(actualSat, predSatisfaction, P("sigma_ref")); absResiduals.push(Math.abs(actualSat - predSatisfaction)); }
+        const mae = absResiduals.length ? absResiduals.reduce((a, b) => a + b, 0) / absResiduals.length : null;
+
+        const balancedEffort = initiationShare >= 0.25 && initiationShare <= 0.70;
+        const guardrails = {
+          recurring_ritual: recurringRitual,
+          balanced_effort: balancedEffort,
+          group_or_partner_support: groupClubAnchor || partnerSupport === "supportive"
+        };
+        const guardrailCount = Object.values(guardrails).filter(Boolean).length;
+
+        const hRef = P("base_annual_drift_hazard");
+        const closeBonus = hEff >= P("hall_close_friend_hours") ? P("close_tier_hazard_log_bonus") : 0.0;
+        const h0 = clamp(hRef * Math.exp(P("p0_mcore_log_hazard_slope") * (mCoreEff - 5.5) + P("p0_valign_log_hazard_slope") * (valEff - 5.5) + closeBonus), 0.008, 0.35);
+
+        const multAct = activityStarved ? P("activity_starvation_hazard_mult") : 1.0;
+        const multClub = groupClubAnchor ? P("club_group_buffer_hazard_mult") : 1.0;
+        const multGeo = unbufferedDistance ? P("geo_distance_hazard_mult") : 1.0;
+        const multPartner = partnerSupport === "hostile" ? P("partner_veto_hazard_mult") : 1.0;
+        const multInit = 1.0 + P("init_asym_hazard_slope") * Math.max(0.0, initiationShare - P("init_asym_hazard_deadzone"));
+        const multTrust = core.trust_breach ? P("trust_breach_hazard_mult") : 1.0;
+        const multRivalry = core.psi_envy >= 0.60 ? P("rivalry_high_hazard_mult") : 1.0;
+
+        const hA = h0 * multAct * multClub * multGeo * multPartner * multInit * multTrust * multRivalry;
+        const scenASurv = compoundedSurvival(hA, 10), scenA7yr = compoundedSurvival(hA, 7);
+
+        const missingB = (recurringRitual ? 0 : 1) + (balancedEffort ? 0 : 1);
+        const multBSqueeze = P("dyadic_withdrawal_hazard_mult") * (youngKids ? P("young_kids_crunch_hazard_mult") : 1.0);
+        const hB = h0 * multBSqueeze * (1.0 + 0.14 * missingB) * multGeo * multPartner * multInit * multTrust * multRivalry;
+        const scenBSurv = compoundedSurvival(hB, 10), scenB7yr = compoundedSurvival(hB, 7);
+
+        const hC = h0 * P("scenario_c_ritual_hazard_mult") * multClub * multGeo * multTrust;
+        const scenCSurv = compoundedSurvival(hC, 10), scenC7yr = compoundedSurvival(hC, 7);
+
+        const [qwM, qwB, qwV, qwC] = P("q0_pillar_weights");
+        const qSum = qwM + qwB + qwV + qwC;
+        const qCentered = weightedMean([
+          [mCoreEff - 5.5, qwM],
+          [core.b_core !== null ? core.b_core - 5.5 : null, qwB],
+          [valEff - 5.5, qwV],
+          [initialFit - 5.5, qwC]
+        ]);
+        const eta0 = P("q0_sat_logit_anchor") + qSum * (qCentered !== null ? qCentered : 0.0);
+        const loAct = activityStarved ? P("q0_logit_act_starve") : 0.0;
+        const loGeo = unbufferedDistance ? P("q0_logit_geo_dist") : 0.0;
+        const loVeto = partnerSupport === "hostile" ? P("q0_logit_partner_veto") : 0.0;
+        const loTrust = core.trust_breach ? P("q0_logit_trust_breach") : 0.0;
+
+        const scenASat = logisticPct(eta0 + loAct + loGeo + loVeto + loTrust);
+        const scenBSat = logisticPct(eta0 + P("q0_logit_scen_b_squeeze") + P("q0_logit_guard_missing") * missingB + loGeo + loVeto + loTrust);
+        const scenCSat = logisticPct(eta0 + P("q0_logit_scen_c_lift") + loGeo + loTrust);
+
+        let driftScore = 0.0;
+        const driftDrivers = [];
+        if (core.trust_breach) { driftScore += 2.6; driftDrivers.push("Unresolved trust / discretion breach (retained in Scenario C)"); }
+        if (activityStarved) { driftScore += 1.4; driftDrivers.push("Activity starvation (text/talk-only with no recurring ritual)"); }
+        if (unbufferedDistance) { driftScore += 1.1; driftDrivers.push("Long distance (>50 mi) without scheduled visits or co-play"); }
+        if (partnerSupport === "hostile") { driftScore += 1.8; driftDrivers.push("Spouse / romantic partner hostile toward friendship"); }
+        if (core.psi_asym > 0.1) { driftScore += Math.min(1.5, core.psi_asym); driftDrivers.push(`One-way initiation imbalance (${pyFixed(initiationShare * 100.0, 0)}% you)`); }
+        if (core.psi_envy > 0.1) { driftScore += Math.min(1.5, core.psi_envy); driftDrivers.push(`Zero-sum status rivalry (Psi_envy = ${pyFixed(core.psi_envy, 2)})`); }
+        if (youngKids && !recurringRitual) { driftScore += 0.7; driftDrivers.push("Young-children bandwidth crunch without ritual anchor"); }
+        if (moneyFriction) { driftScore += 0.6; driftDrivers.push("Unresolved money / spending-bracket tension"); }
+        const driftTier = classifyDriftTier(driftScore);
+
+        const checkin = evaluateSustainabilityCheckin(
+          get("checkin_shared_doing") !== null ? Number(get("checkin_shared_doing")) : null,
+          get("checkin_crisis_safety") !== null ? Number(get("checkin_crisis_safety")) : null,
+          get("checkin_partner_bridge") !== null ? Boolean(get("checkin_partner_bridge")) : null
+        );
+
+        const pillars = {
+          loyalty: fLoyRaw !== null ? clamp(fLoy, 1.0, 10.0) : null,
+          activity: fAgRaw !== null ? clamp(fAg, 1.0, 10.0) : null,
+          humor: fHumRaw !== null ? clamp(fHum, 1.0, 10.0) : null,
+          values: valAnswered !== null ? clamp(valAnswered, 1.0, 10.0) : null
+        };
+
+        const anchors = [];
+        if (fLoyRaw !== null && fLoy >= 7.5) anchors.push([fLoy - 5.5, `High loyalty & discretion (${pyFixed(fLoy, 1)}/10)`]);
+        if (core.b_core !== null && core.b_core >= 7.0) anchors.push([core.b_core - 5.5, `Strong camaraderie (B_core ${pyFixed(core.b_core, 1)}/10)`]);
+        if (mCoreAnswered !== null && mCoreAnswered >= 7.0) anchors.push([mCoreAnswered - 5.5, `Reliable upkeep (M_core ${pyFixed(mCoreAnswered, 1)}/10)`]);
+        if (hEff >= P("hall_close_friend_hours")) anchors.push([2.1, `Deep history (${pyFixed(hEff, 0)} hrs; Close Friend tier)`]);
+        if (recurringRitual && interactionMode === "shared_activity") anchors.push([1.8, "Recurring shoulder-to-shoulder ritual"]);
+        if (groupClubAnchor) anchors.push([1.5, "Shared friend crew / club buffer"]);
+        if (preStatusBond === 1 && Math.abs(core.delta_s) >= 0.5) anchors.push([1.3, "Pre-status bond insulating career gap"]);
+        if (sharedOrdeal) anchors.push([1.2, "Formative shared ordeal / crucible"]);
+        anchors.sort((a, b) => b[0] - a[0]);
+        const topAnchor = anchors.length ? anchors[0][1] : "None detected";
+
+        const risks = [];
+        if (core.trust_breach) risks.push([3.0, "Unresolved trust / discretion breach"]);
+        if (partnerSupport === "hostile") risks.push([2.2, "Hostile spouse / romantic partner"]);
+        if (activityStarved) risks.push([1.8, "Activity starvation (text/meme-only drift)"]);
+        if (core.psi_asym > 0.15) risks.push([core.psi_asym + 0.6, `One-way initiation (${pyFixed(initiationShare * 100.0, 0)}% you)`]);
+        if (core.psi_envy > 0.15) risks.push([core.psi_envy + 0.5, `Zero-sum status rivalry (-${pyFixed(core.psi_envy, 2)} pts)`]);
+        if (unbufferedDistance) risks.push([1.4, "Long distance (>50 mi) without visit plan"]);
+        if (moneyFriction) risks.push([1.0, "Debt / spending-bracket friction"]);
+        if (youngKids && !recurringRitual) risks.push([0.9, "Young-kids squeeze without ritual"]);
+        risks.sort((a, b) => b[0] - a[0]);
+        const topDriftRisk = risks.length ? risks[0][1] : "None detected";
+
+        const recs = [];
+        if (core.trust_breach) recs.push("Address Trust Directly Before Investing Further: An unresolved betrayal or low loyalty score lowers retention even when rituals and group buffers exist.");
+        if (activityStarved) recs.push("Replace Text-Only Drift with Shoulder-to-Shoulder Activity: Roberts & Dunbar show male ties fade fast on sporadic texting alone; anchor a recurring game, lift, hobby, or meal.");
+        if (initiationShare > 0.65) recs.push("Reset Initiation Balance: You are carrying over 65% of planning. Pull back to one concrete invite and let reciprocal follow-through reveal mutual priority.");
+        if (core.psi_envy >= 0.45) recs.push("Defuse Zero-Sum Status Comparison: Shift hangouts toward cooperative projects or neutral games where neither man's career rank sits on the scoreboard.");
+        if (unbufferedDistance) recs.push("Anchor Long-Distance Cadence: Lock in one annual in-person trip or a monthly scheduled co-activity/call so lack of meeting venue does not erode the tie.");
+        if (partnerSupport === "hostile") recs.push("Build Partner Goodwill or Set Clear Boundaries: Hostile romantic interference sharply accelerates male friend loss; invite spouses to a low-pressure dinner.");
+        if (!groupClubAnchor) recs.push("Embed in a 3+ Person Crew or Club: David-Barrett et al. (2015) highlight how shared male groups buffer friendships when one member gets busy.");
+        if (!recs.length) recs.push("Keep the Ritual on the Calendar: Protect your recurring shared activity and check in directly during major transitions (marriage, kids, relocation).");
+
+        return {
+          scoring_mode: scoringMode, decay_mode: decay, ctx,
+          defaulted_moderators: defaultedModerators,
+          answered_fields: answeredFields, total_fields: totalFields, completeness,
+          months_known: monthsKnown, monthly_hours_together: monthlyHrs,
+          h_eff: hEff, hours_derived: hoursDerived, hall_tier: hallTier,
+          interaction_mode: interactionMode, recurring_ritual: recurringRitual,
+          group_club_anchor: groupClubAnchor, shared_ordeal: sharedOrdeal,
+          geo_distance: geoDist, life_stage_gap: lifeStageGap,
+          young_children_crunch: youngKids, partner_support: partnerSupport,
+          initiation_share: initiationShare, status_rivalry: statusRivalry,
+          pre_status_bond: preStatusBond, age_gap: Math.abs(uAge - fAge),
+          traits_i: [lI, aI, 0.0, vI], traits_j: [lJ, aJ, hJ, vJ],
+          ideals: core.ideals, weights: core.weights, raw_weight_sum: core.raw_weight_sum,
+          d_e: core.d_e, v_euclid: core.v_euclid, h_halo: core.h_halo,
+          trust_breach: core.trust_breach, psi_trust: core.psi_trust,
+          psi_asym: core.psi_asym, psi_envy: core.psi_envy, psi_total: core.psi_total,
+          delta_s: core.delta_s, c_ij: core.c_ij, d_ij: core.d_ij, d_score: dScoreEff,
+          gamma: core.gamma, w_init_now: wInitNow * 100.0, w_live_now: wLiveNow * 100.0,
+          lambda_ctx_now: core.lambda_ctx * 100.0,
+          b_cam: bCam, b_vuln: bVuln, b_core: core.b_core, b_core_status: core.b_core_status,
+          crisis_untested: core.crisis_untested, s_base: satBase,
+          initial_fit: initialFit, dynamic_bond: dynamicBond, pred_satisfaction: predSatisfaction,
+          actual_bond: actualBond, actual_satisfaction: actualSat, sigma_ref: P("sigma_ref"),
+          bond_diag: bondDiag, sat_diag: satDiag, mae,
+          guardrails, guardrail_count: guardrailCount,
+          activity_starved: activityStarved, unbuffered_distance: unbufferedDistance,
+          h_0: h0, h_a: hA, h_b: hB, h_c: hC,
+          scen_c_trust_retained: core.trust_breach,
+          drift_score: pyRound(driftScore, 2), drift_tier: driftTier, drift_drivers: driftDrivers,
+          scen_a_surv: scenASurv, scen_a_sat: scenASat, scen_a_7yr: scenA7yr,
+          scen_b_surv: scenBSurv, scen_b_sat: scenBSat, scen_b_7yr: scenB7yr,
+          scen_c_surv: scenCSurv, scen_c_sat: scenCSat, scen_c_7yr: scenC7yr,
+          scen_a_surv_band: toWideBand(scenASurv), scen_a_sat_band: toWideBand(scenASat), scen_a_7yr_band: toWideBand(scenA7yr),
+          scen_b_surv_band: toWideBand(scenBSurv), scen_b_sat_band: toWideBand(scenBSat), scen_b_7yr_band: toWideBand(scenB7yr),
+          scen_c_surv_band: toWideBand(scenCSurv), scen_c_sat_band: toWideBand(scenCSat), scen_c_7yr_band: toWideBand(scenC7yr),
+          pillars, top_anchor: topAnchor, top_drift_risk: topDriftRisk,
+          checkin, recommendations: recs, provenance: summarizeProvenance()
+        };
+      }
+
+      function computeMaeSkillScore(actuals, predictions, minN = 5) {
+        const n = actuals.length;
+        if (n < minN || n !== predictions.length) return null;
+        const yBar = actuals.reduce((a, b) => a + b, 0) / n;
+        const maeModel = actuals.reduce((acc, y, i) => acc + Math.abs(y - predictions[i]), 0) / n;
+        const maeBaseline = actuals.reduce((acc, y) => acc + Math.abs(y - yBar), 0) / n;
+        const rmseModel = Math.sqrt(actuals.reduce((acc, y, i) => acc + Math.pow(y - predictions[i], 2), 0) / n);
+        const rmseBaseline = Math.sqrt(actuals.reduce((acc, y) => acc + Math.pow(y - yBar, 2), 0) / n);
+        const skill = maeBaseline === 0.0 ? (maeModel === 0.0 ? 1.0 : -Infinity) : (1.0 - maeModel / maeBaseline);
+        return {
+          n, baseline_mean: pyRound(yBar, 2),
+          mae_model: pyRound(maeModel, 3), mae_baseline: pyRound(maeBaseline, 3),
+          rmse_model: pyRound(rmseModel, 3), rmse_baseline: pyRound(rmseBaseline, 3),
+          skill_mae: Number.isFinite(skill) ? pyRound(skill, 3) : skill,
+          small_sample_warning: n >= minN && n < 20
+        };
+      }
+
+      function parseBenchTimestamp(raw) {
+        if (!raw) return null;
+        const s = String(raw).trim();
+        if (!s) return null;
+        const d = new Date(s.length === 10 ? s + "T00:00:00Z" : s);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      function evaluateBenchmarkHistory(records, minN = 5) {
+        const bondA = [], bondP = [], satA = [], satP = [];
+        let paired = 0, missingTs = 0, shortGap = 0, validLong = 0;
+        const pickNum = (row, keys) => {
+          const lower = {};
+          Object.keys(row || {}).forEach((k) => { lower[k.trim().toLowerCase()] = row[k]; });
+          for (const k of keys) {
+            if (lower[k] !== undefined && lower[k] !== null && String(lower[k]).trim() !== "") {
+              const num = Number(lower[k]);
+              if (!Number.isNaN(num)) return num;
+            }
+          }
+          return null;
+        };
+        const pickStr = (row, keys) => {
+          const lower = {};
+          Object.keys(row || {}).forEach((k) => { lower[k.trim().toLowerCase()] = row[k]; });
+          for (const k of keys) {
+            if (lower[k] !== undefined && lower[k] !== null && String(lower[k]).trim() !== "") return String(lower[k]).trim();
+          }
+          return null;
+        };
+
+        (records || []).forEach((row) => {
+          const bAct = pickNum(row, ["actual_bond", "b_actual"]);
+          const bPred = pickNum(row, ["pred_bond", "dynamic_bond", "b_ij", "b_pred"]);
+          const sAct = pickNum(row, ["actual_satisfaction", "s_actual"]);
+          const sPred = pickNum(row, ["pred_satisfaction", "s_pred"]);
+          const hasPair = (bAct !== null && bPred !== null) || (sAct !== null && sPred !== null);
+          if (bAct !== null && bPred !== null) { bondA.push(bAct); bondP.push(bPred); }
+          if (sAct !== null && sPred !== null) { satA.push(sAct); satP.push(sPred); }
+          if (hasPair) {
+            paired += 1;
+            const bTs = parseBenchTimestamp(pickStr(row, ["baseline_timestamp", "baseline_date"]));
+            const oTs = parseBenchTimestamp(pickStr(row, ["outcome_timestamp", "outcome_date"]));
+            if (!bTs || !oTs) missingTs += 1;
+            else if ((oTs.getTime() - bTs.getTime()) / 86400000.0 < 14.0) shortGap += 1;
+            else validLong += 1;
+          }
+        });
+
+        const bondSkill = computeMaeSkillScore(bondA, bondP, minN);
+        const satSkill = computeMaeSkillScore(satA, satP, minN);
+        return {
+          total_rows: (records || []).length, paired_rows: paired, min_n: minN,
+          missing_ts_rows: missingTs, short_gap_rows: shortGap, valid_longitudinal_rows: validLong,
+          concurrent_halo_warning: paired > 0 && (missingTs > 0 || shortGap > 0),
+          small_sample_warning: Boolean((bondSkill && bondSkill.small_sample_warning) || (satSkill && satSkill.small_sample_warning)),
+          bond_n: bondA.length, satisfaction_n: satA.length,
+          bond_skill: bondSkill, satisfaction_skill: satSkill
+        };
+      }
+      // === END_PURE_MODEL_ENGINE ===
+
+      function asciiBar(fraction, width = 12) {
+        const f = clamp(Number(fraction), 0.0, 1.0);
+        const filled = Math.round(f * width);
+        return "[" + "#".repeat(filled) + "-".repeat(width - filled) + "]";
+      }
+
+      function formatPlainReport(res, timestamp) {
+        const lines = [];
+        const bar = "=".repeat(74);
+        const sep = (title) => { lines.push(`\n${bar}`); lines.push(`  ${title}`); lines.push(bar); };
+        sep(`MALE FRIENDSHIP REPORT  |  Generated ${timestamp}`);
+        lines.push(`  Engine: ${res.scoring_mode} | Decay: ${res.decay_mode} | ctx=${res.ctx} | Hours=${pyFixed(res.h_eff, 0)}h`);
+        lines.push(`  Completeness: ${res.answered_fields}/${res.total_fields} (${pyFixed(res.completeness, 0)}%) | Tier: ${res.hall_tier}`);
+        if (res.defaulted_moderators.length) lines.push(`  Defaulted: ${res.defaulted_moderators.join(", ")}`);
+        lines.push("");
+        lines.push("  SUMMARY (AT A GLANCE)");
+        lines.push("  " + "-".repeat(72));
+        const satTag = res.pred_satisfaction >= 7.0 ? "Strong" : (res.pred_satisfaction >= 5.0 ? "Watch" : "Drift Risk");
+        const cNote = res.b_core_status === "pre_crisis_proxy" ? " (+/-0.9 pre-crisis)" : "";
+        lines.push(`  Satisfaction : ${pyFixed(res.pred_satisfaction, 1)} / 10  (Bond ${pyFixed(res.dynamic_bond, 1)} | Init ${pyFixed(res.initial_fit, 1)})  [${satTag}]${cNote}`);
+        lines.push(`  Longevity    : ${res.drift_tier} Drift  |  10-Yr Range: ${formatBand(res.scen_a_surv_band)}`);
+        lines.push(`  Init vs History (${pyFixed(res.h_eff, 0)}h)  : ${asciiBar(res.w_init_now / 100.0)}  ${pyFixed(res.w_init_now, 0)}% Init | ${pyFixed(res.w_live_now, 0)}% Live`);
+        lines.push(`    Context-dep share lambda_ctx(H) = ${pyFixed(res.lambda_ctx_now, 1)}% (venue dep, not blend wt)`);
+        lines.push(`  Top Anchor     : ${res.top_anchor}`);
+        lines.push(`  Top Drift Risk : ${res.top_drift_risk}`);
+        sep("HEURISTIC 7-YR / 10-YR SCENARIOS");
+        lines.push(`  Scenario A (Current Trajectory): 10-Yr ${formatBand(res.scen_a_surv_band)} | 7-Yr ${formatBand(res.scen_a_7yr_band)} | High Sat ${formatBand(res.scen_a_sat_band)}`);
+        lines.push(`  Scenario B (Romance/Kids Squeeze): 10-Yr ${formatBand(res.scen_b_surv_band)} | 7-Yr ${formatBand(res.scen_b_7yr_band)} | High Sat ${formatBand(res.scen_b_sat_band)}`);
+        lines.push(`  Scenario C (Ritual + Guardrails${res.scen_c_trust_retained ? "; trust hazard RETAINED" : ""}): 10-Yr ${formatBand(res.scen_c_surv_band)} | 7-Yr ${formatBand(res.scen_c_7yr_band)} | High Sat ${formatBand(res.scen_c_sat_band)}`);
+        sep("PLAYBOOK & PROVENANCE SUMMARY");
+        res.recommendations.forEach((r, i) => lines.push(`  ${i + 1}. ${r}`));
+        lines.push("");
+        res.provenance.summary_lines.forEach((pl) => lines.push(pl));
+        lines.push(bar);
+        return lines.join("\n") + "\n";
+      }
+
+      /* =====================================================================
+         QUESTIONNAIRE SCHEMA (4 CORE STEPS + COLLAPSIBLE CONTEXT PANEL)
+         ===================================================================== */
+      const CORE_SECTIONS = [
+        {
+          short: "Profile",
+          title: "Context, Loyalty, Agency & Humor",
+          subtitle: "Core trait profile T = (L, A, H, V). Leave any item blank to skip cleanly.",
+          fields: [
+            { key: "friendship_context", type: "seg", label: "Friendship tier / context", defaultNote: "Default: CORE", hint: "CORE weights loyalty/trust heavier; ACTIVITY favors shared-hobby fit", options: [["CORE", "Inner Circle (CORE)"], ["ACTIVITY", "Hobby Buddy (ACTIVITY)"]] },
+            { key: "origin_channel", type: "choice", label: "How did you meet?", options: [["school_college", "School / college / university"], ["work_career", "Work / career / business"], ["hobby_sport_club", "Hobby, gym, sport, or club"], ["childhood_neighborhood", "Childhood / neighborhood / hometown"], ["mutual_friends", "Introduced via mutual friends"], ["online_gaming", "Online / gaming / community"]] },
+            { key: "user_age", type: "number", label: "Your age", hint: "Years (18-99)", min: 18, max: 99, step: 1, suffix: "yrs" },
+            { key: "friend_age", type: "number", label: "Friend's age", hint: "Years (18-99)", min: 18, max: 99, step: 1, suffix: "yrs" },
+            { key: "user_loyalty", type: "rating", label: "Your loyalty & follow-through", hint: "1-10 subjective scale (5.5 -> z = 0.0)" },
+            { key: "friend_loyalty", type: "rating", label: "Friend's loyalty, discretion & keeping word", hint: "Below 4.0 triggers the core trust floor penalty" },
+            { key: "user_agency", type: "rating", label: "Your activity drive & personal momentum", hint: "1-10 scale" },
+            { key: "friend_agency", type: "rating", label: "Friend's activity drive & competence", hint: "1-10 scale" },
+            { key: "friend_humor", type: "rating", label: "Humor, banter & low-ego ease", hint: "1-10 scale" },
+            { key: "values_alignment", type: "rating", label: "Shared values, ethics & worldview fit", hint: "Assortative alignment (1-10)" }
+          ]
+        },
+        {
+          short: "Hours & Rituals",
+          title: "Cumulative Hours & Structural Anchors",
+          subtitle: "Maps Hall (2018) thresholds (50h / 90h / 200h+) and Roberts-Dunbar activity maintenance.",
+          fields: [
+            { key: "months_known", type: "number", label: "Months you have known each other", hint: "0 if just met", min: 0, max: 840, step: 1, suffix: "mos" },
+            { key: "shared_hours_total", type: "number", label: "Total cumulative shared hours (optional)", hint: "Derived from months * hrs/mo if left blank", min: 0, max: 10000, step: 5, suffix: "hrs" },
+            { key: "monthly_hours_together", type: "number", label: "Current active hours / month together", hint: "In-person, voice, or co-activity time", min: 0, max: 200, step: 1, suffix: "hrs/mo" },
+            { key: "interaction_mode", type: "choice", label: "Primary interaction mode", defaultNote: "Default: Mixed", options: [["shared_activity", "Shoulder-to-shoulder doing (sports, gym, projects, gaming)"], ["mixed", "Mix of shared activities & conversation"], ["talk_text_only", "Mostly texts, memes, or sporadic calls"]] },
+            { key: "recurring_ritual", type: "bool", label: "Scheduled recurring anchor?", hint: "Weekly gym/game, monthly meal, annual trip" },
+            { key: "group_club_anchor", type: "bool", label: "Shared crew, club, or team (>=3 regulars)?", hint: "Multi-male group buffers against dyadic drift" },
+            { key: "shared_ordeal", type: "bool", label: "Formative shared ordeal / crucible?", hint: "Roommates, team, deployment, startup, crisis" }
+          ]
+        },
+        {
+          short: "Life Stage",
+          title: "Distance, Transitions & Partner Support",
+          subtitle: "Captures Mollenhorst meeting-opportunity loss and Burton-Chellew romance/kids bandwidth squeezes.",
+          fields: [
+            { key: "geographic_distance", type: "seg", label: "Geographic distance", defaultNote: "Default: Local", options: [["local", "<15 mi"], ["metro", "15-50 mi"], ["long_distance", ">50 mi"]] },
+            { key: "annual_inperson_visits", type: "bool", label: "If >50 mi, scheduled visits or online co-play?", hint: "Prevents meeting-opportunity drift" },
+            { key: "life_stage_gap", type: "seg", label: "Life-stage schedule alignment", defaultNote: "Default: Aligned", options: [["aligned", "Aligned"], ["moderate", "Moderate"], ["divergent", "Divergent"]] },
+            { key: "young_children_crunch", type: "bool", label: "Either man parenting kids under age 6?" },
+            { key: "partner_support", type: "seg", label: "Spouse / partner attitude toward friendship", defaultNote: "Default: Neutral", options: [["supportive", "Supportive"], ["neutral", "Neutral"], ["hostile", "Hostile"]] }
+          ]
+        },
+        {
+          short: "Camaraderie",
+          title: "Maintenance, Brotherhood Depth & Gut Check",
+          subtitle: "Oswald (2004) active upkeep, crisis-safe B_core, and optional N=1 residual check.",
+          fields: [
+            { key: "maint_reciprocity", type: "rating", label: "Plan follow-through & reliability", hint: "Equal-weighted M_core (1-10)" },
+            { key: "maint_support", type: "rating", label: "Genuine support & celebrating wins", hint: "Equal-weighted M_core (1-10)" },
+            { key: "maint_repair", type: "rating", label: "Low-drama repair & picking back up", hint: "Equal-weighted M_core (1-10)" },
+            { key: "bond_camaraderie", type: "rating", label: "Everyday camaraderie & banter (B_cam)", hint: "1-10 scale" },
+            { key: "bond_vulnerability", type: "rating", label: "Crisis-tested trust & openness (B_vuln)", hint: "Optional — skip if not crisis-tested yet", skipLabel: "Untested in crisis (Skip)" },
+            { key: "actual_bond", type: "rating", label: "[Optional Gut Check] ACTUAL bond closeness", hint: "Used only for Signal Check residual" },
+            { key: "actual_satisfaction", type: "rating", label: "[Optional Gut Check] ACTUAL satisfaction", hint: "Shown as hollow marker on Card 1 & Card 3" }
+          ]
+        }
+      ];
+
+      const CONTEXT_GROUPS = [
+        {
+          title: "Engine & Friction Moderators",
+          fields: [
+            { key: "__decay_mode", type: "setting_seg", label: "Hours-decay blending mode", hint: "Step matches Hall 50h/90h/200h stages; Smooth uses continuous 90h half-life", options: [["step", "Step (Hall)"], ["smooth", "Smooth (90h)"]] },
+            { key: "__scoring_mode", type: "setting_seg", label: "Scoring architecture", hint: "Euclidean v2 default or Linear Legacy comparison", options: [["euclidean", "Euclidean (v2)"], ["linear-legacy", "Linear Legacy"]] },
+            { key: "initiation_share", type: "unit", label: "Share of plans/texts YOU initiate", defaultNote: "Default: 0.50", hint: "0.50 = balanced · >0.65 triggers one-way effort kink" },
+            { key: "status_rivalry", type: "unit", label: "Zero-sum status rivalry (rho_comp)", defaultNote: "Default: 0.15", hint: "0.00 = celebrates wins (0 envy penalty) · 1.00 = constant envy" },
+            { key: "user_status", type: "rating", label: "Your career/financial standing (optional)", hint: "1-10 scale for status gap |delta_S|" },
+            { key: "friend_status", type: "rating", label: "Friend's career/financial standing (optional)", hint: "1-10 scale for status gap |delta_S|" },
+            { key: "user_income", type: "number", label: "Your annual gross income (optional)", hint: "Used only if 1-10 status is skipped", min: 0, max: 10000000, step: 1000, prefix: "$" },
+            { key: "friend_income", type: "number", label: "Friend's annual gross income (optional)", hint: "Used only if 1-10 status is skipped", min: 0, max: 10000000, step: 1000, prefix: "$" },
+            { key: "pre_status_bond", type: "bool", label: "Close friends BEFORE status/income gap emerged (B0 = 1)?", defaultNote: "Default: No", hint: "Cuts status-rivalry kink by 55% (0.45x)" },
+            { key: "money_friction", type: "bool", label: "Unpaid debt, freeloading, or spending-bracket tension?" },
+            { key: "betrayal_flag", type: "bool", label: "Unresolved breach of trust, betrayal, or broken confidence?", hint: "Retained in Scenario C until resolved" }
+          ]
+        },
+        {
+          title: "Post-Formation Qualitative Check-In (Zero Effect on H = 0 Screening)",
+          fields: [
+            { key: "checkin_shared_doing", type: "rating", label: "Active shared experiences vs. passive memes", hint: "1-10 scale" },
+            { key: "checkin_crisis_safety", type: "rating", label: "Psychological safety to drop the 'all good' mask", hint: "1-10 scale" },
+            { key: "checkin_partner_bridge", type: "bool", label: "Mutual goodwill with partners or core friend crew?" }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         STATE & QUESTIONNAIRE RENDERING
+         ===================================================================== */
+      const state = {
+        step: 0, scoring: "euclidean", decayMode: "step",
+        answers: {}, lastResult: null, lastPlainReport: "", lastTimestamp: "", benchmarkSummary: null
+      };
+
+      function resetAnswers() {
+        state.answers = {};
+        ALL_INPUT_KEYS.forEach((k) => { state.answers[k] = null; });
+        state.scoring = "euclidean";
+        state.decayMode = "step";
+        state.benchmarkSummary = null;
+      }
+      resetAnswers();
+
+      const questionnaireView = document.getElementById("questionnaireView");
+      const resultsView = document.getElementById("resultsView");
+      const stepTabsEl = document.getElementById("stepTabs");
+      const sectionCardEl = document.getElementById("sectionCard");
+      const contextBodyEl = document.getElementById("contextBody");
+      const progressFillEl = document.getElementById("progressFill");
+      const completenessPillEl = document.getElementById("completenessPill");
+      const quickCalcBtn = document.getElementById("quickCalcBtn");
+
+      function updateCompletenessPill() {
+        const answered = ALL_INPUT_KEYS.filter((k) => state.answers[k] !== null).length;
+        completenessPillEl.textContent = `${answered} / ${ALL_INPUT_KEYS.length} answered`;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function buildFieldRow(field) {
+        const isSetting = field.type === "setting_seg";
+        const val = isSetting ? (field.key === "__decay_mode" ? state.decayMode : state.scoring) : state.answers[field.key];
+        const row = document.createElement("div");
+        row.className = "field-row" + (!isSetting && val !== null ? " is-answered" : "");
+
+        const labelWrap = document.createElement("div");
+        labelWrap.className = "field-label-wrap";
+        const lblLine = document.createElement("div");
+        lblLine.className = "field-label-line";
+        const lbl = document.createElement("label");
+        lbl.className = "field-label";
+        lbl.setAttribute("for", `field_${field.key}`);
+        lbl.textContent = field.label;
+        lblLine.appendChild(lbl);
+
+        let defaultChip = null;
+        if (field.defaultNote && !isSetting) {
+          defaultChip = document.createElement("span");
+          defaultChip.className = "default-chip" + (val !== null ? " hidden" : "");
+          defaultChip.textContent = `Skipped · ${field.defaultNote}`;
+          lblLine.appendChild(defaultChip);
+        }
+        labelWrap.appendChild(lblLine);
+        if (field.hint) {
+          const hint = document.createElement("span");
+          hint.className = "field-hint";
+          hint.textContent = field.hint;
+          labelWrap.appendChild(hint);
+        }
+
+        const ctrl = document.createElement("div");
+        ctrl.className = "field-control";
+        const markState = (newVal) => {
+          state.answers[field.key] = newVal;
+          row.classList.toggle("is-answered", newVal !== null);
+          if (defaultChip) defaultChip.classList.toggle("hidden", newVal !== null);
+          updateCompletenessPill();
+        };
+
+        if (field.type === "number") {
+          const wrap = document.createElement("div");
+          wrap.className = "num-input-wrap";
+          if (field.prefix) {
+            const p = document.createElement("span");
+            p.className = "num-prefix";
+            p.textContent = field.prefix;
+            wrap.appendChild(p);
+          }
+          const inp = document.createElement("input");
+          inp.type = "number"; inp.id = `field_${field.key}`; inp.className = "num-input";
+          inp.min = field.min; inp.max = field.max; inp.step = field.step || "any"; inp.placeholder = "Skip";
+          if (val !== null) inp.value = String(val);
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button"; skipBtn.className = "skip-btn" + (val === null ? " is-skipped" : ""); skipBtn.textContent = "Skip";
+          inp.addEventListener("input", () => {
+            const raw = inp.value.trim();
+            if (raw === "") { markState(null); skipBtn.classList.add("is-skipped"); }
+            else { const num = Number(raw); if (!Number.isNaN(num)) { markState(clamp(num, field.min, field.max)); skipBtn.classList.remove("is-skipped"); } }
+          });
+          skipBtn.addEventListener("click", () => { inp.value = ""; markState(null); skipBtn.classList.add("is-skipped"); });
+          wrap.appendChild(inp);
+          if (field.suffix) {
+            const s = document.createElement("span");
+            s.className = "num-suffix"; s.textContent = field.suffix; wrap.appendChild(s);
+          }
+          ctrl.appendChild(wrap); ctrl.appendChild(skipBtn);
+        } else if (field.type === "rating" || field.type === "unit") {
+          const isUnit = field.type === "unit";
+          const wrap = document.createElement("div");
+          wrap.className = "rating-wrap";
+          const slider = document.createElement("input");
+          slider.type = "range"; slider.id = `field_${field.key}`;
+          slider.className = "rating-slider" + (val === null ? " is-blank" : "");
+          slider.min = isUnit ? "0" : "1"; slider.max = isUnit ? "1" : "10"; slider.step = isUnit ? "0.05" : "0.5";
+          slider.value = val !== null ? String(val) : (isUnit ? "0.5" : "7");
+          const readout = document.createElement("span");
+          readout.className = "rating-readout" + (val === null ? " is-blank" : "");
+          readout.textContent = val !== null ? Number(val).toFixed(isUnit ? 2 : 1) : "--";
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button"; skipBtn.className = "skip-btn" + (val === null ? " is-skipped" : ""); skipBtn.textContent = field.skipLabel || "Skip";
+          const activate = (v) => {
+            const num = Number(v);
+            markState(num);
+            slider.classList.remove("is-blank"); readout.classList.remove("is-blank");
+            readout.textContent = num.toFixed(isUnit ? 2 : 1); skipBtn.classList.remove("is-skipped");
+          };
+          slider.addEventListener("input", () => activate(slider.value));
+          slider.addEventListener("mousedown", () => { if (state.answers[field.key] === null) activate(slider.value); });
+          slider.addEventListener("touchstart", () => { if (state.answers[field.key] === null) activate(slider.value); }, { passive: true });
+          skipBtn.addEventListener("click", () => {
+            markState(null); slider.classList.add("is-blank"); readout.classList.add("is-blank");
+            readout.textContent = "--"; skipBtn.classList.add("is-skipped");
+          });
+          wrap.appendChild(slider); wrap.appendChild(readout); wrap.appendChild(skipBtn); ctrl.appendChild(wrap);
+        } else if (field.type === "bool" || field.type === "seg" || field.type === "setting_seg") {
+          const group = document.createElement("div");
+          group.className = "seg-group"; group.setAttribute("role", "radiogroup");
+          const opts = field.type === "bool"
+            ? [[true, "Yes"], [false, "No"], [null, "Skip"]]
+            : (field.type === "seg" ? [...field.options, [null, "Skip"]] : field.options);
+          const buttons = [];
+          opts.forEach(([optVal, optLabel]) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "seg-btn" + (val === optVal ? " selected" : ""); b.textContent = optLabel;
+            b.addEventListener("click", () => {
+              buttons.forEach((x) => x.classList.remove("selected"));
+              b.classList.add("selected");
+              if (isSetting) { if (field.key === "__decay_mode") state.decayMode = optVal; else state.scoring = optVal; }
+              else markState(optVal);
+            });
+            buttons.push(b); group.appendChild(b);
+          });
+          ctrl.appendChild(group);
+        } else if (field.type === "choice") {
+          const sel = document.createElement("select");
+          sel.id = `field_${field.key}`; sel.className = "choice-select";
+          const blankOpt = document.createElement("option");
+          blankOpt.value = ""; blankOpt.textContent = "-- Skip (leave blank) --"; sel.appendChild(blankOpt);
+          field.options.forEach(([k, text]) => {
+            const o = document.createElement("option"); o.value = k; o.textContent = text; sel.appendChild(o);
+          });
+          sel.value = val !== null ? val : "";
+          sel.addEventListener("change", () => markState(sel.value === "" ? null : sel.value));
+          ctrl.appendChild(sel);
+        }
+
+        row.appendChild(labelWrap); row.appendChild(ctrl);
+        return row;
+      }
+
+      function renderContextPanel() {
+        contextBodyEl.innerHTML = "";
+        CONTEXT_GROUPS.forEach((grp) => {
+          const h = document.createElement("h3"); h.className = "context-group-title"; h.textContent = grp.title; contextBodyEl.appendChild(h);
+          const list = document.createElement("div"); list.className = "field-list";
+          grp.fields.forEach((f) => list.appendChild(buildFieldRow(f)));
+          contextBodyEl.appendChild(list);
+        });
+      }
+
+      function renderStepTabs() {
+        stepTabsEl.innerHTML = "";
+        CORE_SECTIONS.forEach((sec, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "step-tab" + (idx === state.step ? " active" : "");
+          btn.innerHTML = `<span class="step-num">${idx + 1}</span><span class="step-tab-label">${sec.short}</span>`;
+          btn.addEventListener("click", () => { state.step = idx; renderSection(); });
+          stepTabsEl.appendChild(btn);
+        });
+        progressFillEl.style.width = `${((state.step + 1) / CORE_SECTIONS.length) * 100}%`;
+      }
+
+      function renderSection() {
+        renderStepTabs();
+        updateCompletenessPill();
+        const sec = CORE_SECTIONS[state.step];
+        sectionCardEl.innerHTML = "";
+        const hdr = document.createElement("div"); hdr.className = "section-header";
+        hdr.innerHTML = `<p class="section-eyebrow">Step ${state.step + 1} of ${CORE_SECTIONS.length}</p><h2 class="section-title">${sec.title}</h2><p class="section-sub">${sec.subtitle}</p>`;
+        sectionCardEl.appendChild(hdr);
+        const list = document.createElement("div"); list.className = "field-list";
+        sec.fields.forEach((f) => list.appendChild(buildFieldRow(f)));
+        sectionCardEl.appendChild(list);
+
+        const footer = document.createElement("div"); footer.className = "form-footer";
+        const backBtn = document.createElement("button");
+        backBtn.type = "button"; backBtn.className = "btn btn-secondary"; backBtn.textContent = "Back"; backBtn.disabled = state.step === 0;
+        backBtn.addEventListener("click", () => { if (state.step > 0) { state.step -= 1; renderSection(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+
+        const rightGroup = document.createElement("div"); rightGroup.className = "footer-right";
+        const skipSecBtn = document.createElement("button");
+        skipSecBtn.type = "button"; skipSecBtn.className = "btn btn-ghost";
+        skipSecBtn.textContent = state.step === CORE_SECTIONS.length - 1 ? "Skip & View Summary" : "Skip Step";
+        skipSecBtn.addEventListener("click", () => {
+          sec.fields.forEach((f) => { state.answers[f.key] = null; });
+          updateCompletenessPill();
+          if (state.step < CORE_SECTIONS.length - 1) { state.step += 1; renderSection(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+          else runEvaluationAndShowResults();
+        });
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button"; nextBtn.className = "btn btn-primary";
+        nextBtn.textContent = state.step === CORE_SECTIONS.length - 1 ? "View Summary" : "Continue";
+        nextBtn.addEventListener("click", () => {
+          if (state.step < CORE_SECTIONS.length - 1) { state.step += 1; renderSection(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+          else runEvaluationAndShowResults();
+        });
+        rightGroup.appendChild(skipSecBtn); rightGroup.appendChild(nextBtn);
+        footer.appendChild(backBtn); footer.appendChild(rightGroup);
+        sectionCardEl.appendChild(footer);
+      }
+
+      /* =====================================================================
+         SEMI-CIRCULAR SVG ARC DIAL BUILDER (200 DEG ROUNDED-CAP)
+         ===================================================================== */
+      const ARC_CX = 110, ARC_CY = 104, ARC_R = 80, ARC_START_DEG = 190, ARC_SWEEP_DEG = 200;
+      function arcPoint(t) {
+        const rad = ((ARC_START_DEG - clamp(t, 0, 1) * ARC_SWEEP_DEG) * Math.PI) / 180;
+        return { x: ARC_CX + ARC_R * Math.cos(rad), y: ARC_CY - ARC_R * Math.sin(rad) };
+      }
+      function describeArc(t0, t1) {
+        const a = clamp(t0, 0, 1), b = clamp(t1, 0, 1);
+        if (Math.abs(b - a) < 1e-4) {
+          const p = arcPoint(a);
+          return `M ${p.x.toFixed(2)} ${p.y.toFixed(2)} L ${(p.x + 0.01).toFixed(2)} ${p.y.toFixed(2)}`;
+        }
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        const p0 = arcPoint(lo), p1 = arcPoint(hi);
+        const largeArc = (hi - lo) * ARC_SWEEP_DEG > 180 ? 1 : 0;
+        return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${ARC_R} ${ARC_R} 0 ${largeArc} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+      }
+      function buildArcSvg(cfg) {
+        const parts = [`<svg class="arc-svg" viewBox="0 0 220 132" role="img" aria-label="${escapeHtml(cfg.ariaLabel)}">`, `<title>${escapeHtml(cfg.ariaLabel)}</title>`, `<path class="arc-track-path" d="${describeArc(0, 1)}" fill="none" stroke="var(--track)" stroke-width="11" stroke-linecap="round" />`];
+        if (cfg.kind === "band") {
+          const [b0, b1] = cfg.band;
+          parts.push(`<path class="arc-value-path" d="${describeArc(b0, b1)}" fill="none" stroke="${cfg.stroke}" stroke-opacity="0.28" stroke-width="18" stroke-linecap="round" />`);
+          parts.push(`<path class="arc-value-path" d="${describeArc(b0, b1)}" fill="none" stroke="${cfg.stroke}" stroke-opacity="0.92" stroke-width="11" stroke-linecap="round" />`);
+        } else if (cfg.kind === "diverging") {
+          parts.push(`<line x1="${ARC_CX}" y1="${ARC_CY - ARC_R + 7}" x2="${ARC_CX}" y2="${ARC_CY - ARC_R - 7}" stroke="var(--border-strong)" stroke-width="2" stroke-linecap="round" />`);
+          parts.push(`<path class="arc-value-path" d="${describeArc(0.5, cfg.valueT)}" fill="none" stroke="${cfg.stroke}" stroke-width="11" stroke-linecap="round" />`);
+        } else if (cfg.valueT > 0.002) {
+          parts.push(`<path class="arc-value-path" d="${describeArc(0, cfg.valueT)}" fill="none" stroke="${cfg.stroke}" stroke-width="11" stroke-linecap="round" />`);
+        }
+        if (cfg.markerT !== null && cfg.markerT !== undefined) {
+          const mp = arcPoint(cfg.markerT);
+          parts.push(`<circle cx="${mp.x.toFixed(2)}" cy="${mp.y.toFixed(2)}" r="6.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.6" />`);
+        }
+        parts.push("</svg>");
+        return parts.join("") + `<div class="arc-center">${cfg.centerHtml}</div>`;
+      }
+      function pillHtml(tone, text) {
+        return `<span class="pill pill-${tone}"><span class="pill-dot"></span>${escapeHtml(text)}</span>`;
+      }
+
+      function renderCard3(res) {
+        const bm = state.benchmarkSummary;
+        const labelEl = document.getElementById("heroLabel3");
+        const arcEl = document.getElementById("heroArc3");
+        const pillEl = document.getElementById("heroPill3");
+        const capEl = document.getElementById("heroCaption3");
+        const footEl = document.getElementById("heroFooter3");
+        const chipsEl = document.getElementById("heroChips3");
+        chipsEl.innerHTML = "";
+
+        const activeSkill = bm ? (bm.satisfaction_skill || bm.bond_skill) : null;
+        if (bm && activeSkill) {
+          labelEl.textContent = "Signal Check · Benchmark";
+          const sk = Number.isFinite(activeSkill.skill_mae) ? activeSkill.skill_mae : -0.5;
+          let tone = "slate", stroke = "var(--sem-slate)", statusText = "Baseline Parity";
+          if (sk >= 0.10) { tone = "green"; stroke = "var(--sem-green)"; statusText = "Positive Skill"; }
+          else if (sk >= -0.05) { tone = "amber"; stroke = "var(--sem-amber)"; statusText = "Near Mean Baseline"; }
+          else { tone = "red"; stroke = "var(--sem-red)"; statusText = "Below Naive Mean"; }
+          const skText = Number.isFinite(activeSkill.skill_mae) ? formatSigned(activeSkill.skill_mae, 2) : "N/A";
+          arcEl.innerHTML = buildArcSvg({
+            kind: "diverging", valueT: clamp(0.5 + sk, 0.02, 0.98), stroke,
+            ariaLabel: `Benchmark Skill Score ${skText} across N=${activeSkill.n} cases (${statusText})`,
+            centerHtml: `<div class="arc-big-num">${escapeHtml(skText)}</div><div class="arc-sub-label">Skill Score (N=${activeSkill.n})</div>`
+          });
+          pillEl.innerHTML = pillHtml(tone, statusText);
+          capEl.textContent = `MAE ${pyFixed(activeSkill.mae_model, 2)} vs mean ${pyFixed(activeSkill.mae_baseline, 2)} · RMSE ${pyFixed(activeSkill.rmse_model, 2)}`;
+          footEl.textContent = `Longitudinal pairs (>=14d): ${bm.valid_longitudinal_rows}/${bm.paired_rows}`;
+          const chips = [];
+          if (bm.small_sample_warning) chips.push(`<span class="mini-chip">Small sample (N &lt; 20)</span>`);
+          if (bm.concurrent_halo_warning) chips.push(`<span class="mini-chip">Concurrent halo bias warning</span>`);
+          chips.push(`<button type="button" class="btn btn-link" id="clearBenchmarkBtn" style="padding:2px 8px;font-size:11.5px;">Return to N=1</button>`);
+          chipsEl.innerHTML = chips.join("");
+          const clrBtn = document.getElementById("clearBenchmarkBtn");
+          if (clrBtn) clrBtn.addEventListener("click", () => { state.benchmarkSummary = null; renderCard3(state.lastResult); });
+          return;
+        }
+
+        labelEl.textContent = "Signal Check";
+        const signedResids = [], absZs = [];
+        if (res.actual_bond !== null) { const r = res.actual_bond - res.dynamic_bond; signedResids.push(r); absZs.push(Math.abs(r) / res.sigma_ref); }
+        if (res.actual_satisfaction !== null) { const r = res.actual_satisfaction - res.pred_satisfaction; signedResids.push(r); absZs.push(Math.abs(r) / res.sigma_ref); }
+        if (absZs.length > 0) {
+          const mr = signedResids.reduce((a, b) => a + b, 0) / signedResids.length;
+          const mz = absZs.reduce((a, b) => a + b, 0) / absZs.length;
+          let tone, stroke, pillText, phrase;
+          if (mz <= 0.5 + 1e-9) { tone = "green"; stroke = "var(--sem-green)"; pillText = "Aligned"; phrase = "Aligned with modeled inputs"; }
+          else if (mz <= 1.0 + 1e-9) { tone = "amber"; stroke = "var(--sem-amber)"; pillText = "Notable Divergence"; phrase = mr > 0 ? "Gut slightly beating inputs" : "Mild unmodeled friction"; }
+          else { tone = "red"; stroke = "var(--sem-red)"; pillText = "Strong Signal"; phrase = mr > 0 ? "Gut beating inputs" : "Unmodeled friction"; }
+          arcEl.innerHTML = buildArcSvg({
+            kind: "diverging", valueT: clamp(0.5 + clamp(mr, -3.0, 3.0) / 6.0, 0.02, 0.98), stroke,
+            ariaLabel: `Signal Check: ${pillText}. Residual ${formatSigned(mr, 1)} points (${phrase}).`,
+            centerHtml: `<div class="arc-big-num">${escapeHtml(formatSigned(mr, 1))}<span class="arc-big-unit">pts</span></div><div class="arc-sub-label">Actual &minus; Predicted</div>`
+          });
+          pillEl.innerHTML = pillHtml(tone, pillText);
+          capEl.textContent = phrase;
+          footEl.textContent = `|z| = ${pyFixed(mz, 2)} · sigma_ref = ${pyFixed(res.sigma_ref, 1)}`;
+          return;
+        }
+
+        const compPct = clamp(res.completeness, 0, 100);
+        arcEl.innerHTML = buildArcSvg({
+          kind: "progress", valueT: compPct / 100.0, stroke: "var(--sem-slate)",
+          ariaLabel: `Data Completeness ${pyFixed(compPct, 0)} percent. Add gut rating to check fit.`,
+          centerHtml: `<div class="arc-big-num">${pyFixed(compPct, 0)}<span class="arc-big-unit">%</span></div><div class="arc-sub-label">Data Completeness</div>`
+        });
+        pillEl.innerHTML = pillHtml("slate", "Add gut rating to check fit");
+        capEl.textContent = `${res.answered_fields} of ${res.total_fields} inputs answered`;
+        footEl.textContent = "Enter actual bond or satisfaction in Step 4";
+      }
+
+      function renderResultsScreen(res, plainReport, timestamp) {
+        state.lastResult = res; state.lastPlainReport = plainReport; state.lastTimestamp = timestamp;
+        questionnaireView.classList.add("hidden"); resultsView.classList.remove("hidden"); quickCalcBtn.classList.add("hidden");
+        document.getElementById("saveFeedback").textContent = "";
+        document.getElementById("resultsMeta").textContent =
+          `Generated ${timestamp} · ${res.scoring_mode} (${res.decay_mode}) · ctx=${res.ctx} · ${pyFixed(res.h_eff, 0)}h · ${res.answered_fields}/${res.total_fields} answered`;
+
+        const sPred1 = pyRound(res.pred_satisfaction, 1);
+        let c1Tone, c1Stroke, c1Label;
+        if (res.answered_fields === 0) { c1Tone = "slate"; c1Stroke = "var(--sem-slate)"; c1Label = "Neutral Defaults"; }
+        else if (sPred1 >= 7.0) { c1Tone = "green"; c1Stroke = "var(--sem-green)"; c1Label = "Strong"; }
+        else if (sPred1 >= 5.0) { c1Tone = "amber"; c1Stroke = "var(--sem-amber)"; c1Label = "Watch"; }
+        else { c1Tone = "red"; c1Stroke = "var(--sem-red)"; c1Label = "Drift Risk"; }
+
+        document.getElementById("heroArc1").innerHTML = buildArcSvg({
+          kind: "progress",
+          valueT: (clamp(res.pred_satisfaction, 1.0, 10.0) - 1.0) / 9.0,
+          markerT: res.actual_satisfaction !== null ? (clamp(res.actual_satisfaction, 1.0, 10.0) - 1.0) / 9.0 : null,
+          stroke: c1Stroke,
+          ariaLabel: `Predicted friendship satisfaction ${pyFixed(res.pred_satisfaction, 1)} out of 10 (${c1Label}).`,
+          centerHtml: `<div class="arc-big-num">${pyFixed(res.pred_satisfaction, 1)}<span class="arc-big-unit">/10</span></div><div class="arc-sub-label">Predicted Satisfaction</div>`
+        });
+        document.getElementById("heroPill1").innerHTML = pillHtml(c1Tone, c1Label);
+        document.getElementById("heroCaption1").textContent = res.actual_satisfaction !== null
+          ? `Actual ${pyFixed(res.actual_satisfaction, 1)} · ${formatSigned(res.actual_satisfaction - res.pred_satisfaction, 1)} vs model`
+          : "Add actual satisfaction for comparison marker";
+        document.getElementById("heroFooter1").textContent = `Dynamic Bond ${pyFixed(res.dynamic_bond, 1)} · Initial Fit ${pyFixed(res.initial_fit, 1)}`;
+        document.getElementById("heroChips1").innerHTML = res.b_core_status === "pre_crisis_proxy"
+          ? `<span class="mini-chip">Untested in crisis &plusmn;0.9 pt</span>`
+          : "";
+
+        const heroBand = res.scen_a_surv_band;
+        const tier = res.drift_tier;
+        const c2Tone = tier === "Low" ? "green" : (tier === "Moderate" ? "amber" : "red");
+        const c2Stroke = c2Tone === "green" ? "var(--sem-green)" : (c2Tone === "amber" ? "var(--sem-amber)" : "var(--sem-red)");
+        document.getElementById("heroArc2").innerHTML = buildArcSvg({
+          kind: "band", band: [heroBand[0] / 100.0, heroBand[1] / 100.0], stroke: c2Stroke,
+          ariaLabel: `Longevity Outlook: ${tier} Structural Drift. Approx. 10-year range ${formatBand(heroBand)}.`,
+          centerHtml: `<div class="arc-big-word">${escapeHtml(tier)}</div><div class="arc-sub-label">Structural Drift</div>`
+        });
+        document.getElementById("heroPill2").innerHTML = pillHtml(c2Tone, `${formatBand(heroBand)} approx. 10-yr`);
+        document.getElementById("heroCaption2").textContent = `7-yr range: ${formatBand(res.scen_a_7yr_band)} · Base ${pyFixed(res.h_0 * 100, 1)}%/yr`;
+        document.getElementById("heroChips2").innerHTML = `<span class="mini-chip mini-chip-slate">${escapeHtml(res.hall_tier)}</span>`;
+
+        renderCard3(res);
+
+        document.getElementById("mixMeta").textContent =
+          `${pyFixed(res.w_init_now, 0)}% Initial Fit · ${pyFixed(res.w_live_now, 0)}% Tested History (${pyFixed(res.h_eff, 0)} hrs)`;
+        document.getElementById("mixStaticSeg").style.width = `${clamp(res.w_init_now, 0, 100)}%`;
+        document.getElementById("mixLiveSeg").style.width = `${clamp(res.w_live_now, 0, 100)}%`;
+        document.getElementById("mixCaption").textContent =
+          `Informational context-dependency share lambda_ctx(H) = ${pyFixed(res.lambda_ctx_now, 1)}% (how tied the friendship is to its original venue, not blend weight).`;
+
+        const pillarDefs = [
+          { name: "Loyalty & Trust", val: res.pillars.loyalty },
+          { name: "Shared Activity & Agency", val: res.pillars.activity },
+          { name: "Humor & Low-Ego Ease", val: res.pillars.humor },
+          { name: "Values & Life-Stage Fit", val: res.pillars.values }
+        ];
+        document.getElementById("pillarsList").innerHTML = pillarDefs.map((p) => {
+          if (p.val === null) return `<div class="pillar-row"><span class="pillar-name">${escapeHtml(p.name)}</span><div class="pillar-track is-skipped"></div><span class="pillar-val is-skipped">Skipped</span></div>`;
+          const col = p.val >= 7.0 ? "var(--sem-green)" : (p.val >= 5.0 ? "var(--sem-amber)" : "var(--sem-red)");
+          return `<div class="pillar-row"><span class="pillar-name">${escapeHtml(p.name)}</span><div class="pillar-track"><div class="pillar-fill" style="width:${clamp(p.val * 10, 0, 100)}%;background:${col};"></div></div><span class="pillar-val">${pyFixed(p.val, 1)} / 10</span></div>`;
+        }).join("");
+
+        const aDot = res.top_anchor === "None detected" ? "var(--sem-slate)" : "var(--sem-green)";
+        const rDot = res.top_drift_risk === "None detected" ? "var(--sem-slate)" : (res.drift_tier === "High" || res.drift_tier === "Elevated" ? "var(--sem-red)" : "var(--sem-amber)");
+        document.getElementById("driversRow").innerHTML = `
+          <div class="driver-item"><span class="driver-dot" style="background:${aDot};"></span><span class="driver-text"><span class="driver-label">Strongest Anchor</span>${escapeHtml(res.top_anchor)}</span></div>
+          <div class="driver-item"><span class="driver-dot" style="background:${rDot};"></span><span class="driver-text"><span class="driver-label">Biggest Drift Risk</span>${escapeHtml(res.top_drift_risk)}</span></div>
+        `;
+
+        const rangeRow = (title, noteText, surv10, surv7, satBand, toneColor) => `
+          <div class="scenario-row">
+            <div class="scenario-title-line">
+              <span class="scenario-name">${escapeHtml(title)}</span>
+              ${noteText ? `<span class="scenario-note">${escapeHtml(noteText)}</span>` : ""}
+            </div>
+            <div class="range-metrics">
+              <div>
+                <div class="range-metric-head"><span>10-Yr Retention</span><strong>${formatBand(surv10)}</strong></div>
+                <div class="range-track"><div class="range-band" style="left:${surv10[0]}%;width:${Math.max(4, surv10[1] - surv10[0])}%;background:${toneColor};opacity:0.78;"></div></div>
+              </div>
+              <div>
+                <div class="range-metric-head"><span>7-Yr (Mollenhorst)</span><strong>${formatBand(surv7)}</strong></div>
+                <div class="range-track"><div class="range-band" style="left:${surv7[0]}%;width:${Math.max(4, surv7[1] - surv7[0])}%;background:${toneColor};opacity:0.62;"></div></div>
+              </div>
+              <div>
+                <div class="range-metric-head"><span>High Sat (&ge;7.5)</span><strong>${formatBand(satBand)}</strong></div>
+                <div class="range-track"><div class="range-band" style="left:${satBand[0]}%;width:${Math.max(4, satBand[1] - satBand[0])}%;background:${toneColor};opacity:0.48;"></div></div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("accScenariosBody").innerHTML = `
+          <p class="ceiling-banner">Heuristic scenario range &mdash; grounded in Mollenhorst et al. (2014) ~52% 7-yr network turnover and Hall/Dunbar anchors, not individually fitted odds.</p>
+          <div class="scenario-list">
+            ${rangeRow("Scenario A — Current Trajectory", `${res.guardrail_count}/3 guardrails active`, res.scen_a_surv_band, res.scen_a_7yr_band, res.scen_a_sat_band, "var(--sem-slate)")}
+            ${rangeRow("Scenario B — Romance / Young-Kids Squeeze Without Rituals", res.young_children_crunch ? "Young-kids crunch active" : "Dyadic withdrawal risk", res.scen_b_surv_band, res.scen_b_7yr_band, res.scen_b_sat_band, "var(--sem-amber)")}
+            ${rangeRow("Scenario C — Recurring Ritual + Balanced Effort + Group/Partner Buffer", res.scen_c_trust_retained ? "Trust-breach hazard retained" : "All maintenance guardrails active", res.scen_c_surv_band, res.scen_c_7yr_band, res.scen_c_sat_band, res.scen_c_trust_retained ? "var(--sem-amber)" : "var(--sem-green)")}
+          </div>
+          <h4 class="context-group-title" style="margin-top:18px;">Tailored Action Playbook</h4>
+          <ul class="bullet-list">${res.recommendations.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+        `;
+
+        const mTone = (st) => st === "Protective" ? "green" : (st === "Watch Item" ? "amber" : (st === "Active Drift Risk" ? "red" : "slate"));
+        document.getElementById("accMaintenanceBody").innerHTML = `
+          <p class="ceiling-banner">Optional qualitative sustainability check-in (overall: <strong>${escapeHtml(res.checkin.overall_status)}</strong>). Zero effect on initial H = 0 screening.</p>
+          <div class="maint-list">
+            ${res.checkin.items.map((it) => {
+              const vs = typeof it.value === "boolean" ? (it.value ? "Yes" : "No") : (it.value !== null ? `${pyFixed(it.value, 1)} / 10` : "Not Answered");
+              return `<div class="maint-row"><span class="maint-label">${escapeHtml(it.label)}</span><div class="maint-right"><span class="maint-val">${escapeHtml(vs)}</span>${pillHtml(mTone(it.status), it.status === "Skipped" ? "Not Answered" : it.status)}</div></div>`;
+            }).join("")}
+          </div>
+        `;
+
+        const [lI, aI, , vI] = res.traits_i, [lJ, aJ, hJ, vJ] = res.traits_j;
+        const [pL, pA, pH, pV] = res.ideals, [wL, wA, wH, wV] = res.weights;
+        const provCounts = res.provenance.counts;
+        const tierLabels = { published_estimate: "Published Estimate", translated_proxy: "Translated Proxy", heuristic_prior: "Heuristic Prior" };
+        const provRowsHtml = Object.keys(PARAMETERS).map((k) => {
+          const sp = PARAMETERS[k];
+          const valDisp = Array.isArray(sp.value) ? `[${sp.value.join(", ")}]` : String(sp.value);
+          return `<tr><td><code>${escapeHtml(k)}</code></td><td>${escapeHtml(valDisp)}</td><td><span class="tier-badge tier-${sp.tier}">${tierLabels[sp.tier]}</span></td><td>${escapeHtml(sp.source_label)} &mdash; ${escapeHtml(sp.note)}</td></tr>`;
+        }).join("");
+
+        document.getElementById("accMathBody").innerHTML = `
+          <div class="math-grid">
+            <div class="kv-box">
+              <h4 class="kv-box-title">Standardized Traits &amp; Euclidean Fit</h4>
+              <ul class="kv-list">
+                <li class="kv-item"><span class="kv-k">Evaluator T_i (L, A, -, V)</span><span class="kv-v">(${pyFixed(lI, 2)}, ${pyFixed(aI, 2)}, --, ${pyFixed(vI, 2)})</span></li>
+                <li class="kv-item"><span class="kv-k">Friend T_j (L, A, H, V)</span><span class="kv-v">(${pyFixed(lJ, 2)}, ${pyFixed(aJ, 2)}, ${pyFixed(hJ, 2)}, ${pyFixed(vJ, 2)})</span></li>
+                <li class="kv-item"><span class="kv-k">Ideals (P_L, P_A, P_H, P_V)</span><span class="kv-v">(${pyFixed(pL, 2)}, ${pyFixed(pA, 2)}, ${pyFixed(pH, 2)}, ${pyFixed(pV, 2)})</span></li>
+                <li class="kv-item"><span class="kv-k">Normalized Weights (sum=1.0)</span><span class="kv-v">(${pyFixed(wL, 3)}, ${pyFixed(wA, 3)}, ${pyFixed(wH, 3)}, ${pyFixed(wV, 3)})</span></li>
+                <li class="kv-item"><span class="kv-k">Deficit d_E / V_Euclid</span><span class="kv-v">${pyFixed(res.d_e, 3)} SD / ${pyFixed(res.v_euclid, 2)}</span></li>
+                <li class="kv-item"><span class="kv-k">Halo / Psi_friction</span><span class="kv-v">+${pyFixed(res.h_halo, 2)} / &minus;${pyFixed(res.psi_total, 2)}</span></li>
+              </ul>
+            </div>
+            <div class="kv-box">
+              <h4 class="kv-box-title">Blending, Drift Hazards &amp; Residuals</h4>
+              <ul class="kv-list">
+                <li class="kv-item"><span class="kv-k">C_ij / D_score / B_ij(H)</span><span class="kv-v">${pyFixed(res.c_ij, 2)} / ${pyFixed(res.d_score, 2)} / ${pyFixed(res.dynamic_bond, 2)}</span></li>
+                <li class="kv-item"><span class="kv-k">gamma(H) / lambda_ctx(H)</span><span class="kv-v">${pyFixed(res.gamma * 100, 1)}% / ${pyFixed(res.lambda_ctx_now, 1)}%</span></li>
+                <li class="kv-item"><span class="kv-k">Psi (trust / asym / envy)</span><span class="kv-v">${pyFixed(res.psi_trust, 2)} / ${pyFixed(res.psi_asym, 2)} / ${pyFixed(res.psi_envy, 2)}</span></li>
+                <li class="kv-item"><span class="kv-k">Hazard h_0 / h_A / h_C</span><span class="kv-v">${pyFixed(res.h_0 * 100, 2)}% / ${pyFixed(res.h_a * 100, 2)}% / ${pyFixed(res.h_c * 100, 2)}%</span></li>
+                <li class="kv-item"><span class="kv-k">Bond / Sat Residuals</span><span class="kv-v">${res.bond_diag ? formatSigned(res.bond_diag.residual, 2) : "Skip"} / ${res.sat_diag ? formatSigned(res.sat_diag.residual, 2) : "Skip"}</span></li>
+                <li class="kv-item"><span class="kv-k">Defaulted Moderators</span><span class="kv-v">${res.defaulted_moderators.length ? escapeHtml(res.defaulted_moderators.join(", ")) : "None"}</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 class="context-group-title">Parameter Provenance Registry (${res.provenance.total} Constants)</h4>
+          <div class="prov-legend">
+            <span class="tier-badge tier-published_estimate">Published Estimate: ${provCounts.published_estimate}</span>
+            <span class="tier-badge tier-translated_proxy">Translated Proxy: ${provCounts.translated_proxy}</span>
+            <span class="tier-badge tier-heuristic_prior">Heuristic Prior: ${provCounts.heuristic_prior}</span>
+          </div>
+          <div class="table-scroll" style="max-height:290px;overflow-y:auto;">
+            <table class="prov-table">
+              <thead><tr><th>Parameter</th><th>Value</th><th>Tier</th><th>Basis / Rationale</th></tr></thead>
+              <tbody>${provRowsHtml}</tbody>
+            </table>
+          </div>
+
+          <h4 class="context-group-title" style="margin-top:18px;">Empirical Friendship Anchors &amp; Limits</h4>
+          <ul class="bullet-list">
+            <li><strong>Cumulative Hours (Hall, 2018):</strong> ~50 hrs casual friend, ~90 hrs friend, ~200+ hrs close friend.</li>
+            <li><strong>7-Year Network Turnover (Mollenhorst et al., 2014):</strong> Only ~48% of personal network members remain after 7 years (~30% in the same role), largely driven by loss of shared meeting contexts.</li>
+            <li><strong>Activity Maintenance (Roberts &amp; Dunbar, 2011, 2015):</strong> Male friendships decay faster without recurring shared activities rather than phone/text check-ins alone.</li>
+            <li><strong>Club &amp; Romance Trade-Offs:</strong> Shared groups buffer ties (David-Barrett et al., 2015), whereas entering romance displaces ~1.6 non-partner clique seats under age 36 (Burton-Chellew &amp; Dunbar, 2015).</li>
+          </ul>
+        `;
+
+        ["accScenarios", "accMaintenance", "accMath"].forEach((id) => { const el = document.getElementById(id); if (el) el.open = false; });
+      }
+
+      /* =====================================================================
+         BENCHMARK LOADER, EXPORTS & CLEAN OFFLINE SNAPSHOT
+         ===================================================================== */
+      function parseSimpleCsv(text) {
+        const lines = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim() !== "");
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map((h) => h.trim().replace(/^"|"$/g, ""));
+        return lines.slice(1).map((line) => {
+          const cols = line.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = cols[i] !== undefined ? cols[i] : ""; });
+          return obj;
+        });
+      }
+
+      function handleBenchmarkFileChange(evt) {
+        const file = evt.target.files && evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || "");
+            const rows = file.name.toLowerCase().endsWith(".json")
+              ? (() => { const p = JSON.parse(text); return Array.isArray(p) ? p : (p.entries || p.friendships || p.records || p.rows || []); })()
+              : parseSimpleCsv(text);
+            const summary = evaluateBenchmarkHistory(rows, 5);
+            if (!summary.satisfaction_skill && !summary.bond_skill) {
+              document.getElementById("saveFeedback").textContent = `Loaded ${rows.length} rows (need N >= 5 paired cases).`;
+              return;
+            }
+            state.benchmarkSummary = summary;
+            if (state.lastResult) renderCard3(state.lastResult);
+            document.getElementById("saveFeedback").textContent = `Loaded benchmark (${summary.paired_rows} paired rows)`;
+          } catch (err) {
+            document.getElementById("saveFeedback").textContent = `Could not parse file: ${err.message}`;
+          }
+          evt.target.value = "";
+        };
+        reader.readAsText(file);
+      }
+
+      function nowTimestamp() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+
+      function runEvaluationAndShowResults() {
+        const ts = nowTimestamp();
+        const results = evaluateModel(state.answers, state.scoring, state.decayMode);
+        const plainReport = formatPlainReport(results, ts);
+        renderResultsScreen(results, plainReport, ts);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function triggerBlobDownload(content, mimeType, filename) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function buildCleanOfflineHtmlSnapshot() {
+        const clone = document.documentElement.cloneNode(true);
+        const clearIds = [
+          "stepTabs", "sectionCard", "contextBody", "resultsMeta", "saveFeedback",
+          "heroArc1", "heroPill1", "heroCaption1", "heroFooter1", "heroChips1",
+          "heroArc2", "heroPill2", "heroCaption2", "heroChips2",
+          "heroArc3", "heroPill3", "heroCaption3", "heroFooter3", "heroChips3",
+          "mixMeta", "mixCaption", "pillarsList", "driversRow",
+          "accScenariosBody", "accMaintenanceBody", "accMathBody"
+        ];
+        clearIds.forEach((id) => { const el = clone.querySelector("#" + id); if (el) el.innerHTML = ""; });
+        ["contextPanel", "accScenarios", "accMaintenance", "accMath"].forEach((id) => { const d = clone.querySelector("#" + id); if (d) d.removeAttribute("open"); });
+        const qv = clone.querySelector("#questionnaireView"), rv = clone.querySelector("#resultsView"), qb = clone.querySelector("#quickCalcBtn");
+        const cp = clone.querySelector("#completenessPill"), pf = clone.querySelector("#progressFill");
+        if (qv) qv.classList.remove("hidden");
+        if (rv) rv.classList.add("hidden");
+        if (qb) qb.classList.remove("hidden");
+        if (cp) cp.textContent = `0 / ${ALL_INPUT_KEYS.length} answered`;
+        if (pf) pf.removeAttribute("style");
+        ["mixStaticSeg", "mixLiveSeg"].forEach((id) => { const el = clone.querySelector("#" + id); if (el) el.removeAttribute("style"); });
+        return "<!DOCTYPE html>\n" + clone.outerHTML + "\n";
+      }
+
+      let prePrintStates = null;
+      window.addEventListener("beforeprint", () => {
+        prePrintStates = {};
+        ["accScenarios", "accMaintenance", "accMath"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) { prePrintStates[id] = el.open; el.open = true; }
+        });
+      });
+      window.addEventListener("afterprint", () => {
+        if (!prePrintStates) return;
+        Object.keys(prePrintStates).forEach((id) => { const el = document.getElementById(id); if (el) el.open = prePrintStates[id]; });
+        prePrintStates = null;
+      });
+
+      quickCalcBtn.addEventListener("click", runEvaluationAndShowResults);
+      document.getElementById("editAnswersBtn").addEventListener("click", () => {
+        resultsView.classList.add("hidden"); questionnaireView.classList.remove("hidden"); quickCalcBtn.classList.remove("hidden");
+        renderSection(); renderContextPanel(); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("startOverBtn").addEventListener("click", () => {
+        resetAnswers(); state.step = 0;
+        resultsView.classList.add("hidden"); questionnaireView.classList.remove("hidden"); quickCalcBtn.classList.remove("hidden");
+        renderSection(); renderContextPanel(); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("saveTxtBtn").addEventListener("click", () => {
+        if (!state.lastPlainReport) return;
+        triggerBlobDownload(state.lastPlainReport, "text/plain;charset=utf-8", "male_friendship_report.txt");
+        document.getElementById("saveFeedback").textContent = "Saved male_friendship_report.txt";
+      });
+      document.getElementById("downloadOfflineBtn").addEventListener("click", () => {
+        triggerBlobDownload(buildCleanOfflineHtmlSnapshot(), "text/html;charset=utf-8", "MaleFriendshipModel.html");
+        document.getElementById("saveFeedback").textContent = "Saved offline MaleFriendshipModel.html";
+      });
+      document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+      document.getElementById("loadBenchmarkBtn").addEventListener("click", () => document.getElementById("benchmarkFileInput").click());
+      document.getElementById("benchmarkFileInput").addEventListener("change", handleBenchmarkFileChange);
+
+      window.__friendshipModel = {
+        PARAMETERS, ALL_INPUT_KEYS, evaluateModel, evaluateBenchmarkHistory,
+        formatPlainReport, buildCleanOfflineHtmlSnapshot,
+        showForAnswers(customAnswers, opts = {}) {
+          resetAnswers();
+          if (opts.scoring) state.scoring = opts.scoring;
+          if (opts.decayMode) state.decayMode = opts.decayMode;
+          Object.keys(customAnswers || {}).forEach((k) => { if (k in state.answers) state.answers[k] = customAnswers[k]; });
+          if (opts.benchmarkRows) state.benchmarkSummary = evaluateBenchmarkHistory(opts.benchmarkRows, 5);
+          updateCompletenessPill();
+          runEvaluationAndShowResults();
+          return { results: state.lastResult, benchmark: state.benchmarkSummary };
+        }
+      };
+
+      renderSection();
+      renderContextPanel();
+    })();
+  </script>
+</body>
+</html>

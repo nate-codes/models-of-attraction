@@ -6,8 +6,13 @@ A free, zero-dependency, 100% local relationship assessment tool implementing th
 
 ## 1-Click Launch & Offline Download (No CLI or Python Required)
 
+**Romantic Attraction & Relationship Friction Model**
 - **Run Instantly (GitHub Pages — 100% Local in Browser):** [https://nate-codes.github.io/models-of-attraction/](https://nate-codes.github.io/models-of-attraction/)
 - **1-Click Offline Download (Windows / Mac / Linux):** [Download AttractionModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/AttractionModel.html) — Double-clicking the downloaded file opens the full app completely offline with zero OS security warnings, zero CDN calls, and exact numerical parity with the Python CLI.
+
+**Companion App: Male-Male Friendship Longevity & Satisfaction Model** *(on branch `feat/male-friendship-model` until merged)*
+- **Run Instantly (GitHub Pages once merged):** [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html)
+- **1-Click Offline Download (once tagged after merge):** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html) — Both web apps include a subtle topbar switcher link (`friendships.html` ↔ `index.html`) for seamless local and GitHub Pages navigation.
 
 ---
 
@@ -20,6 +25,7 @@ A free, zero-dependency, 100% local relationship assessment tool implementing th
 - [Where Quantitative Modeling Ends (Empirical Predictive Ceilings)](#where-quantitative-modeling-ends-empirical-predictive-ceilings)
 - [References and Citation Audit](#references-and-citation-audit)
 - [What Changed from v1](#what-changed-from-v1)
+- [Companion Model: Male-Male Friendship Longevity and Satisfaction Model](#companion-model-male-male-friendship-longevity-and-satisfaction-model)
 
 ---
 
@@ -392,3 +398,266 @@ To preserve scientific integrity, verified peer-reviewed studies and institution
 4. **Compounded Annual-Hazard Outlook & Bug Fixes:** Removed $R_{\text{comm}}$ double-counting in $P_0$ and $A_{\text{dyn}}$ overlap in $Q_0$; replaced flat $-22\%$ stacking with compounded Killewald annual hazards ($2.5\% \to 3.3\%/\text{yr} \implies \approx 6.1\text{ pp}$ over 10 years); gated $+177\%$ gray-divorce odds strictly behind `midlife_gray_divorce`; fixed Scenario C so it never silently drops the unemployment hazard when $E_j = 0$; replaced tight 15-pt bands with qualitative **Structural Friction Tiers** + wide 25-pt heuristic bands.
 5. **Parameter Provenance, Maintenance Check-In & Hardened Benchmarking:** Added central `PARAMETERS` registry (`--show-provenance` + 3-line report disclosure), 3 qualitative post-pairing sustainability check-ins (zero effect at $t = 0$), and `--benchmark` concurrent halo bias (`< 14` days) + small-sample ($5 \le N < 20$) warnings alongside `RMSE`.
 6. **Minimalist 3-Dial Results UI & Exact Parity Tests:** Redesigned `index.html` into a calm light/dark/monochrome-print summary interface with 3 rounded-cap SVG arc dials, At-a-Glance time-mix/pillar bars, collapsed `<details>` drawers, browser CSV/JSON benchmark loader, and automated Python $\leftrightarrow$ JS parity verification (`tests/verify_parity.py`) + `tests/test_model.py`.
+
+---
+
+## Companion Model: Male-Male Friendship Longevity and Satisfaction Model
+
+A companion **100% local, zero-dependency** assessment tool modeling **male-male friendship** durability, alliance friction, and satisfaction using the exact same architecture as the romantic attraction app: single-file offline web UI ([`friendships.html`](friendships.html)), matching pure Python 3.8+ standard-library CLI ([`male_friendship_model_cli.py`](male_friendship_model_cli.py)), central 3-tier `PARAMETERS` provenance registry (`94` constants), minimalist 3-dial SVG results screen, dark/print modes, and automated Python ↔ JS parity tests (`tests/test_friendship_model.py`, `tests/verify_friendship_parity.py`).
+
+> **Epistemic Scope:** Like the romantic model, this is an **evidence-informed heuristic calibration**, not a fitted individual forecasting engine. It combines published male-friendship and social-network anchors (Hall's cumulative hours, Mollenhorst's 7-year churn, Dunbar's clique constraints, Burton-Chellew & Dunbar's romance displacement) with transparent `translated_proxy` and `heuristic_prior` parameters audited below.
+
+### Quick Start and Friendship CLI Flags
+
+- **Browser (No Install):** Open `friendships.html` directly from disk, use the topbar `Male Friendship Model →` pill inside `index.html`, or (once `feat/male-friendship-model` is merged) launch [https://nate-codes.github.io/models-of-attraction/friendships.html](https://nate-codes.github.io/models-of-attraction/friendships.html).
+- **Offline Release Download (once tagged after merge):** [Download MaleFriendshipModel.html](https://github.com/nate-codes/models-of-attraction/releases/latest/download/MaleFriendshipModel.html)
+- **Python CLI (Python 3.8+, Zero Dependencies, Pure ASCII ≤ 80 Columns):**
+
+```bash
+python3 male_friendship_model_cli.py
+```
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `--decay-mode step\|smooth` | `step` | Selects the Hall cumulative-hours blend $\gamma(H)$: `step` follows milestone transitions at $0, 50, 90, 200\text{ hrs}$; `smooth` uses a continuous 90-hour half-life with no jump at $H = 0^+$. |
+| `--scoring euclidean\|linear-legacy` | `euclidean` | Runs the v2 Multi-Stage Euclidean friendship engine (`euclidean`) or the legacy additive baseline (`linear-legacy`) for comparison. |
+| `--show-provenance` | off | Prints the complete 94-constant `PARAMETERS` provenance registry grouped by tier (`published_estimate`, `translated_proxy`, `heuristic_prior`) and exits. |
+| `--benchmark <history.csv\|json>` | off | Computes multi-case `Skill_MAE`, `MAE`, and `RMSE` vs. constant mean on $N \ge 5$ logged rows (`baseline_timestamp`, `outcome_timestamp`, `pred_bond`, `actual_bond`, `pred_satisfaction`, `actual_satisfaction`), flagging concurrent halo bias (`< 14` days or missing timestamps) and small-sample error ($5 \le N < 20$). |
+| `--no-color` | off | Disables ANSI terminal escape codes for plain-text logs or legacy consoles. |
+| `-h`, `--help` | off | Prints CLI usage and flag summary. |
+
+### Mathematical Specification (Male-Male Friendship v2 Engine)
+
+Every equation below matches both `male_friendship_model_cli.py` and `friendships.html` 1:1 (verified to within $10^{-6}$ across 15 synthetic fixtures by `tests/verify_friendship_parity.py`).
+
+#### 1. Standardized Trait Mapping ($T = (L, A, H, V)$)
+
+Intuitive 1–10 subjective prompts map onto standardized coordinates in $[-3, +3]$ via:
+
+$$
+z(x) = \mathrm{clamp}\!\left(\frac{x - 5.5}{1.5}, \ -3.0, \ +3.0\right)
+$$
+
+- **Loyalty & Discretion ($L_i, L_j$):** Mapped from `user_loyalty` and `friend_loyalty`.
+- **Shared Agency / Activity Fit ($A_i, A_j$):** Mapped from `user_agency` and `friend_agency` (competence, reliability, shared-activity follow-through).
+- **Humor & Low-Ego Ease ($H_j$):** Mapped from `friend_humor` (banter, warmth, easy company).
+- **Values & Life-Stage Alignment ($V_i, V_j$):** Symmetric assortative coordinate with $V_i = 0$ and $V_j = -\mathrm{clamp}((10 - V_{\text{align}})/3, 0, 3)$ when `values_alignment` is answered (else $0$).
+- **Status Proxy ($S_i, S_j$, for rivalry gap only):** Mapped from 1–10 `user_status` / `friend_status` when entered; otherwise approximated from annual income via $\mathrm{clamp}(1.15 \log_2(I / 50{,}000), -2.5, +3.0)$.
+
+#### 2. Context-Specific Ideals and Auto-Normalized Weight Rows
+
+For context $c \in \{\text{CORE}, \text{ACTIVITY}\}$, ideals are:
+
+$$
+P_L = 1.40 + 0.20 L_i, \qquad P_H = 1.25, \qquad P_V = V_i, \qquad P_A = \begin{cases} 0.90 + 0.35 A_i, & c = \text{CORE} \\ 1.20 + 0.30 A_i, & c = \text{ACTIVITY} \end{cases}
+$$
+
+Every raw $(w_L, w_A, w_H, w_V)$ row is auto-normalized to sum to $1.00$:
+
+| Context & Stage | Raw $(L, A, H, V)$ | Raw Sum | Normalized $(w_L, w_A, w_H, w_V)$ |
+| :--- | :--- | :---: | :--- |
+| Situational / Hobby (`ACTIVITY`) | $(0.20, 0.42, 0.28, 0.10)$ | $1.00$ | $(0.200, 0.420, 0.280, 0.100)$ |
+| Inner Circle Early (`CORE`, $H_{\text{eff}} < 50\text{ h}$) | $(0.28, 0.30, 0.24, 0.18)$ | $1.00$ | $(0.280, 0.300, 0.240, 0.180)$ |
+| Inner Circle Established (`CORE`, $H_{\text{eff}} \ge 50\text{ h}$) | $(0.38, 0.24, 0.20, 0.18)$ | $1.00$ | $(0.380, 0.240, 0.200, 0.180)$ |
+
+#### 3. Euclidean Fit, Crucible Halo, and Continuous Alliance Friction ($\Psi_{\text{friction}}$)
+
+Directional shortfalls apply to $L, A, H$, while values $V$ applies symmetrically:
+
+$$
+d_E = \sqrt{w_L \max(0, P_L - L_j)^2 + w_A \max(0, P_A - A_j)^2 + w_H \max(0, P_H - H_j)^2 + w_V (P_V - V_j)^2}
+$$
+
+$$
+V_{\text{Euclid}} = \max(0, \ 10 - 2.50 \, d_E)
+$$
+
+$$
+H_{\text{halo}} = 0.40 \max\!\big(0, \max(L_j, A_j, H_j, V_j) - 1.0\big) \cdot \mathbb{I}(H_{\text{eff}} < 50) + 0.35 \cdot \mathbb{I}(\text{shared\_ordeal} \land H_{\text{eff}} < 90)
+$$
+
+Three continuous alliance-friction terms sum into $\Psi_{\text{friction}} = \Psi_{\text{trust}} + \Psi_{\text{asym}} + \Psi_{\text{envy}}$:
+
+- **Trust / Discretion Breach Floor:** $\Psi_{\text{trust}} = 2.10 \cdot (0.50\text{ if ACTIVITY else }1.0) \cdot \mathbb{I}(\text{betrayal\_flag} \lor L_j < -1.0)$.
+- **One-Way Initiation Asymmetry Kink:** $\Psi_{\text{asym}} = 3.20 \max(0, b_{\text{init}} - b_0)$, with $b_0 = 0.65$ in `CORE` and $b_0 = 0.75$ in `ACTIVITY`.
+- **Zero-Sum Status Rivalry Kink:** $0$ whenever $\rho_{\text{comp}} = 0$; otherwise $\Psi_{\text{envy}} = 0.90 \, \rho_{\text{comp}} \, m_{\text{bond}} \big(0.60 + \max(0, |S_j - S_i| - 0.50)\big)$, where $m_{\text{bond}} = 0.45$ if the bond predated the status gap ($B_0 = 1$) else $1.0$.
+
+$$
+C_{ij} = \mathrm{clamp}(V_{\text{Euclid}} + H_{\text{halo}} - \Psi_{\text{friction}}, \ 0, \ 10)
+$$
+
+#### 4. Pre-Crisis Safe Brotherhood ($B_{\text{core}}$), Hall Hours Blend ($\gamma(H)$), and Venue Dependency ($\lambda_{\text{ctx}}(H)$)
+
+Everyday camaraderie ($B_{\text{cam}}$) is separated from optional crisis-tested vulnerability ($B_{\text{vuln}}$):
+
+$$
+B_{\text{core}} = \begin{cases} 0.50 B_{\text{cam}} + 0.50 B_{\text{vuln}}, & \text{if both observed} \\ B_{\text{cam}}, & \text{if } B_{\text{vuln}} \text{ skipped (flags } \pm 0.9\text{ pt pre-crisis uncertainty)} \\ B_{\text{vuln}}, & \text{if only } B_{\text{vuln}} \text{ observed} \end{cases}
+$$
+
+Skipping both omits $B_{\text{core}}$ and smoothly re-normalizes remaining weights without penalizing scores downward. Live tested history $D_{ij}$ averages answered $(z(B_{\text{core}}), z(M_{\text{core}}), z(V_{\text{align}}))$ with weights $(0.45, 0.40, 0.15)$, mapped via $D_{\text{score}} = \mathrm{clamp}(5.0 + 2.2 \, D_{ij}, 0, 10)$.
+
+Over cumulative shared hours $H_{\text{eff}}$ (`shared_hours_total` directly, or `months_known * monthly_hours_together` capped at $2{,}400\text{ h}$):
+
+- **`step` mode (default):** $\gamma(0) = 0$; $0.25 + 0.15(H/50)$ for $0 < H < 50$; $0.45$ for $50 \le H < 90$; $0.60$ for $90 \le H < 200$; and $0.75 - 0.10 e^{-(H - 200)/200}$ for $H \ge 200$.
+- **`smooth` mode (`--decay-mode smooth`):** $w_{\text{init}}(H) = 0.25 + 0.75 \cdot 0.5^{H / 90}$ and $\gamma(H) = 1 - w_{\text{init}}(H)$.
+
+$$
+B_{ij}(H) = \mathrm{clamp}\big((1 - \gamma(H)) C_{ij} + \gamma(H) D_{\text{score}}, \ 0, \ 10\big)
+$$
+
+Separately, **venue/context dependency share** $\lambda_{\text{ctx}}(H) = 0.08 + (0.62 - 0.08) e^{-H/110}$ is displayed strictly as an informational diagnostic (reflecting how strongly the tie still relies on a shared workplace, school, or venue), not as the blend weight.
+
+#### 5. Orthogonal Base Satisfaction, Residuals, and Compounded Drift Hazards
+
+Orthogonal base satisfaction combines $(M_{\text{core}}, B_{\text{core}}, H_{\text{ease}}, V_{\text{align}}, C_{ij})$ with weights $(0.35, 0.25, 0.15, 0.15, 0.10)$ (re-normalized if $B_{\text{core}}$ is skipped), then applies structural drags for activity starvation (`talk_text_only` without ritual: $-0.65$), unbuffered long distance (`>50 mi` without visit/co-play cadence: $-0.45$), hostile romantic partner ($-0.90$), unbuffered young-kids/life-stage crunch ($-0.30$), one-way initiation fatigue ($-1.80 \max(0, b_{\text{init}} - 0.65)$), and money friction ($-0.55$), clamped to $[1.0, 9.8]$. Single-case residuals use $e_i = y_i - \hat{y}_i$ scaled by $\sigma_{\text{ref}} = 1.6$.
+
+7-year and 10-year survival projections compound annual drift hazards via $S(T) = (1 - h)^T$ anchored to Mollenhorst's 7-year churn context (`48%` kept $\approx 10.0\%/\text{yr}$ general network turnover; friend baseline $h_{\text{ref}} = 6.5\%/\text{yr}$ at neutral $5.5/10$ pillars):
+
+$$
+h_0 = \mathrm{clamp}\!\Big(0.065 \cdot \exp\big(-0.16(M_{\text{core}} - 5.5) - 0.09(V_{\text{align}} - 5.5) - 0.22 \cdot \mathbb{I}(H_{\text{eff}} \ge 200)\big), \ 0.008, \ 0.35\Big)
+$$
+
+- **Zero Double-Counting:** $M_{\text{core}}$ is the equal-weighted mean of `maint_reciprocity`, `maint_support`, and `maint_repair`.
+- **Scenario A (Current Trajectory):** Multiplies $h_0$ by active risk/buffer multipliers (activity starvation $1.38$, club/crew buffer $0.78$, unbuffered distance $1.30$, hostile partner $1.45$, initiation asymmetry $1 + 1.20 \max(0, b_{\text{init}} - 0.70)$, trust breach $1.65$, high rivalry $1.25$).
+- **Scenario B (Romance / Kids Squeeze Without Rituals):** Multiplies $h_0$ by dyadic-withdrawal ($1.20$), young-kids crunch ($1.18$ if active), missing-buffer load ($1 + 0.14 \times \text{missing}$), plus distance/partner/initiation/trust/rivalry multipliers.
+- **Scenario C (Ritual + Balanced Effort + Group/Partner Buffer):** Applies protective guardrail multiplier ($0.72$) and club buffer ($0.78$) **while strictly retaining `mult_trust = 1.65` and log-odds trust penalty `q0_logit_trust_breach = -0.95` whenever `trust_breach` is true.**
+- **Qualitative Output:** Leads with **Structural Drift Tier** (`Low`, `Moderate`, `Elevated`, `High`) alongside wide 25-point heuristic scenario bands and orthogonal high-satisfaction (`>=7.5/10`) log-odds projections ($Q_0$). Three optional post-formation check-ins (active shared doing vs. passive meme drift, psychological safety to drop the "all good" mask, mutual partner/crew goodwill) render purely qualitatively with **zero effect at $H = 0$**.
+
+### Friendship Parameter Provenance Table
+
+Generated directly from `male_friendship_model_cli.PARAMETERS` (mirrored 1:1 in `friendships.html` and inspectable via `python3 male_friendship_model_cli.py --show-provenance`).
+
+**Total Registered Constants:** 94 (`published_estimate`: 14, `translated_proxy`: 29, `heuristic_prior`: 51)
+
+#### Published Estimates (`published_estimate` — 14 constants)
+
+| Parameter | Value | Tier | Empirical Basis / Rationale |
+| :--- | :--- | :--- | :--- |
+| `hall_casual_friend_hours` | `50.0` | `published_estimate` | Hall (2018) JSPR — Approx. cumulative shared hours to move from acquaintance to casual friend. |
+| `hall_friend_hours` | `90.0` | `published_estimate` | Hall (2018) JSPR — Approx. cumulative shared hours to reach friend status. |
+| `hall_close_friend_hours` | `200.0` | `published_estimate` | Hall (2018) JSPR — Approx. cumulative shared hours to form a close/best friendship. |
+| `dunbar_support_clique_size` | `5.0` | `published_estimate` | Dunbar (2018) Trends Cogn. Sci. — Innermost crisis-support clique size (~5 alters including family/partner). |
+| `dunbar_sympathy_group_size` | `15.0` | `published_estimate` | Sutcliffe et al. (2012) / Dunbar (2018) — Close sympathy group circle size (~15 alters). |
+| `mollenhorst_7yr_network_retention` | `0.48` | `published_estimate` | Mollenhorst, Volker, & Flap (2014) Social Networks — Share of personal network members remaining in the network over 7 years (~52% turnover). |
+| `mollenhorst_7yr_same_role_retention` | `0.3` | `published_estimate` | Mollenhorst, Volker, & Flap (2014) Social Networks — Share of confidants/practical helpers holding the same role after 7 years. |
+| `mollenhorst_implied_annual_hazard` | `0.1` | `published_estimate` | Mollenhorst et al. (2014) implied rate — Implied annual tie-discontinuation hazard from 48% 7-yr retention: 1 - 0.48^(1/7) ~= 0.100/yr. |
+| `hall_2011_male_agency_d` | `-0.34` | `published_estimate` | Hall (2011) JSPR meta-analysis (N=8,825) — Medium effect favoring males on agency/activity/status friendship expectations. |
+| `hall_2011_communion_d` | `0.39` | `published_estimate` | Hall (2011) JSPR meta-analysis (N=8,825) — Medium effect favoring females on verbal communion/self-disclosure expectations. |
+| `hall_2011_solidarity_d` | `0.03` | `published_estimate` | Hall (2011) JSPR meta-analysis (N=8,825) — Near-zero sex difference in solidarity/mutual activities expectations. |
+| `hall_2011_reciprocity_d` | `0.17` | `published_estimate` | Hall (2011) JSPR meta-analysis (N=8,825) — Small effect favoring females on symmetrical reciprocity/loyalty expectations. |
+| `burton_chellew_romance_slot_loss` | `1.6` | `published_estimate` | Burton-Chellew & Dunbar (2015) Evol. Behav. Sci. — Under age 36, entering romance displaces ~1.6 non-partner alters (~1 relative + ~0.6 friend). |
+| `cox_2021_men_zero_close_friends` | `0.15` | `published_estimate` | Cox / Survey Center on American Life (2021) — 15% of U.S. men report zero close friends (up from 3% in 1990). |
+
+#### Translated Proxies (`translated_proxy` — 29 constants)
+
+| Parameter | Value | Tier | Empirical Basis / Rationale |
+| :--- | :--- | :--- | :--- |
+| `zscore_midpoint` | `5.5` | `translated_proxy` | 1-10 subjective UX scale mapping — Midpoint of 1-10 rating scale mapped to z = 0.0 (subjective proxy for peer mean). |
+| `zscore_scale` | `1.5` | `translated_proxy` | 1-10 subjective UX scale mapping — Divisor mapping 1-10 subjective ratings onto [-3, +3] z-score proxy: (x - 5.5)/1.5. |
+| `zscore_clip` | `3.0` | `translated_proxy` | 1-10 subjective UX scale mapping — Symmetric truncation bound [-3, +3] SD for standardized trait coordinates. |
+| `status_income_log2_slope` | `1.15` | `translated_proxy` | Income-ratio status proxy — Slope mapping log2(income / 50000) into approximate status z-score when 1-10 status is skipped. |
+| `gamma_smooth_floor` | `0.25` | `translated_proxy` | Continuous Hall-hours blend translation — Asymptotic initial-fit floor in smooth mode: w_init(H) = 0.25 + 0.75 * 0.5^(H/90). |
+| `gamma_step_acq_base` | `0.25` | `translated_proxy` | Hall (2018) stage-blend mapping — Starting tested-history weight immediately above H = 0 hrs in step mode. |
+| `gamma_step_acq_span` | `0.15` | `translated_proxy` | Hall (2018) stage-blend mapping — Linear ramp span from 0.25 to 0.40 across the acquaintance stage (0 < H < 50 hrs). |
+| `gamma_step_casual` | `0.45` | `translated_proxy` | Hall (2018) stage-blend mapping — Tested-history blend weight in step mode for casual friends (50 <= H < 90 hrs). |
+| `gamma_step_friend` | `0.6` | `translated_proxy` | Hall (2018) stage-blend mapping — Tested-history blend weight in step mode for friends (90 <= H < 200 hrs). |
+| `gamma_step_close_asymp` | `0.75` | `translated_proxy` | Hall (2018) stage-blend mapping — Asymptotic tested-history weight for close friendships (H >= 200 hrs). |
+| `gamma_step_close_amp` | `0.1` | `translated_proxy` | Hall (2018) stage-blend mapping — Exponential ramp amplitude from 0.65 at H = 200 hrs toward 0.75. |
+| `gamma_step_close_scale` | `200.0` | `translated_proxy` | Hall (2018) stage-blend mapping — Hours scale constant for the close-friend blend ramp above H = 200 hrs. |
+| `context_dep_t0` | `0.62` | `translated_proxy` | Mollenhorst et al. (2014) context proxy — Initial meeting-context dependency share lambda_ctx(0) = 62% (not attraction/blend weight). |
+| `context_dep_asymptote` | `0.08` | `translated_proxy` | Mollenhorst et al. (2014) context proxy — Asymptotic context-dependency share floor once a tie transcends its original venue. |
+| `context_dep_scale_hours` | `110.0` | `translated_proxy` | Mollenhorst et al. (2014) context proxy — Hours decay scale for lambda_ctx(H) = 0.08 + (0.62 - 0.08)*exp(-H/110). |
+| `base_annual_drift_hazard` | `0.065` | `translated_proxy` | Mollenhorst (2014) & Wrzus (2013) anchor — Baseline annual drift hazard (6.5%/yr) at neutral 5.5/10 pillars, below 10%/yr general network churn. |
+| `close_tier_hazard_log_bonus` | `-0.22` | `translated_proxy` | Wrzus et al. (2013) Psychol. Bull. — Log-hazard inertia bonus once cumulative hours clear >= 200 hrs (close ties resist churn). |
+| `activity_starvation_hazard_mult` | `1.38` | `translated_proxy` | Roberts & Dunbar (2011, 2015) — Annual drift multiplier when male ties drop to text/talk-only with no recurring ritual. |
+| `activity_starvation_sat_drag` | `-0.65` | `translated_proxy` | Roberts & Dunbar (2011, 2015) — Satisfaction drag when male friendships lack recurring shared shoulder-to-shoulder activity. |
+| `club_group_buffer_hazard_mult` | `0.78` | `translated_proxy` | David-Barrett et al. (2015) PLOS ONE — Protective drift multiplier when friendship sits inside a >=3-person crew, club, or team. |
+| `geo_distance_hazard_mult` | `1.3` | `translated_proxy` | Mollenhorst et al. (2014) Social Networks — Annual drift multiplier when >50 mi apart without scheduled in-person/online anchors. |
+| `geo_distance_sat_drag` | `-0.45` | `translated_proxy` | Mollenhorst et al. (2014) Social Networks — Satisfaction drag for long-distance (>50 mi) ties lacking reliable visit/co-play schedules. |
+| `dyadic_withdrawal_hazard_mult` | `1.2` | `translated_proxy` | Burton-Chellew & Dunbar (2015) / Wrzus (2013) — Annual drift multiplier in Scenario B when new romance/marriage squeezes hangout bandwidth. |
+| `young_kids_crunch_hazard_mult` | `1.18` | `translated_proxy` | Wrzus et al. (2013) Psychol. Bull. — Annual drift multiplier in Scenario B during early-parenthood bandwidth squeeze (kids < 6). |
+| `partner_veto_hazard_mult` | `1.45` | `translated_proxy` | Romantic-network interference proxy — Annual drift multiplier when a spouse or romantic partner actively resents/blocks the friendship. |
+| `partner_veto_sat_drag` | `-0.9` | `translated_proxy` | Romantic-network interference proxy — Satisfaction drag when a spouse or romantic partner is hostile toward the friendship. |
+| `partner_crunch_sat_drag` | `-0.3` | `translated_proxy` | Wrzus et al. (2013) bandwidth proxy — Modest satisfaction drag when life-stage divergence or young kids compress time without ritual. |
+| `money_friction_sat_drag` | `-0.55` | `translated_proxy` | Reciprocity norm tension proxy — Satisfaction drag from unpaid loans, freeloading, or awkward spending-bracket mismatches. |
+| `scenario_c_ritual_hazard_mult` | `0.72` | `translated_proxy` | Ritual + group buffer protective proxy — Scenario C annual hazard multiplier with ritual/balance/club guardrails (never erases trust breach). |
+
+#### Heuristic Priors (`heuristic_prior` — 51 constants)
+
+| Parameter | Value | Tier | Empirical Basis / Rationale |
+| :--- | :--- | :--- | :--- |
+| `weights_activity` | `(0.2, 0.42, 0.28, 0.1)` | `heuristic_prior` | Male friendship weight matrix (ACTIVITY) — Raw (L, A, H, V) weights for situational/hobby buddy ties (auto-normalized to 1.00). |
+| `weights_core_early` | `(0.28, 0.3, 0.24, 0.18)` | `heuristic_prior` | Male friendship weight matrix (CORE < 50h) — Raw (L, A, H, V) weights for early inner-circle ties under 50 hrs (auto-normalized). |
+| `weights_core_established` | `(0.38, 0.24, 0.2, 0.18)` | `heuristic_prior` | Male friendship weight matrix (CORE >= 50h) — Raw (L, A, H, V) weights for established inner-circle ties >= 50 hrs (auto-normalized). |
+| `ideal_pl_intercept` | `1.4` | `heuristic_prior` | Euclidean friendship specification — Loyalty/trustworthiness ideal intercept in P_L = 1.40 + 0.20*L_i. |
+| `ideal_pl_slope` | `0.2` | `heuristic_prior` | Euclidean friendship specification — Self-loyalty slope in P_L = 1.40 + 0.20*L_i. |
+| `ideal_pa_core_intercept` | `0.9` | `heuristic_prior` | Euclidean friendship specification — Core-context agency/activity ideal intercept in P_A = 0.90 + 0.35*A_i. |
+| `ideal_pa_core_slope` | `0.35` | `heuristic_prior` | Euclidean friendship specification — Core-context self-agency slope in P_A = 0.90 + 0.35*A_i. |
+| `ideal_pa_act_intercept` | `1.2` | `heuristic_prior` | Euclidean friendship specification — Activity-context agency ideal intercept in P_A = 1.20 + 0.30*A_i. |
+| `ideal_pa_act_slope` | `0.3` | `heuristic_prior` | Euclidean friendship specification — Activity-context self-agency slope in P_A = 1.20 + 0.30*A_i. |
+| `ideal_ph` | `1.25` | `heuristic_prior` | Euclidean friendship specification — Humor/banter/low-ego ease ideal P_H = 1.25. |
+| `euclidean_scale` | `2.5` | `heuristic_prior` | Euclidean friendship specification — Deficit slope in V_Euclid = max(0, 10 - 2.50*d_E). |
+| `early_halo_scale` | `0.4` | `heuristic_prior` | Euclidean friendship specification — Early standout halo slope for H_eff < 50 hrs above +1.0 SD. |
+| `early_halo_threshold` | `1.0` | `heuristic_prior` | Euclidean friendship specification — Standardized trait threshold (+1.0 SD) activating early standout halo. |
+| `early_halo_cutoff_hours` | `50.0` | `heuristic_prior` | Euclidean friendship specification — Cumulative hours cutoff (< 50 hrs) for standout trait halo. |
+| `shared_ordeal_halo_bonus` | `0.35` | `heuristic_prior` | Crucible bonding heuristic — Bonus pts in H_halo for shared ordeal/crucible when H_eff < 90 hrs. |
+| `psi_trust_floor_mult` | `2.1` | `heuristic_prior` | Alliance friction Psi_friction — Core trust/discretion breach floor penalty when betrayal_flag=True or L_j < -1.0. |
+| `psi_trust_l_cutoff` | `-1.0` | `heuristic_prior` | Alliance friction Psi_friction — Friend loyalty z-score threshold (L_j < -1.0) activating trust floor penalty. |
+| `psi_trust_activity_dampen` | `0.5` | `heuristic_prior` | Alliance friction Psi_friction — Context multiplier dampening trust breach penalty in casual ACTIVITY buddy ties. |
+| `psi_asym_slope` | `3.2` | `heuristic_prior` | Alliance friction Psi_friction — One-way initiation kink slope: 3.20 * max(0, b_init - b_0). |
+| `psi_asym_core_deadzone` | `0.65` | `heuristic_prior` | Alliance friction Psi_friction — Initiation-share deadzone (65%) in CORE friendships before asymmetry kink activates. |
+| `psi_asym_act_deadzone` | `0.75` | `heuristic_prior` | Alliance friction Psi_friction — Initiation-share deadzone (75%) in ACTIVITY buddy ties before asymmetry kink activates. |
+| `init_fatigue_sat_slope` | `-1.8` | `heuristic_prior` | One-way effort fatigue prior — Satisfaction drag per unit of initiation share above 0.65. |
+| `init_asym_hazard_slope` | `1.2` | `heuristic_prior` | One-way effort drift hazard prior — Annual hazard slope in 1 + 1.20 * max(0, b_init - 0.70). |
+| `init_asym_hazard_deadzone` | `0.7` | `heuristic_prior` | One-way effort drift hazard prior — Initiation share (70%) above which annual drift hazard rises continuously. |
+| `psi_envy_slope` | `0.9` | `heuristic_prior` | Alliance friction Psi_friction — Zero-sum rivalry kink slope: 0.90*rho_comp*m_bond*(0.60 + max(0, \|dS\| - 0.50)). |
+| `psi_envy_base` | `0.6` | `heuristic_prior` | Alliance friction Psi_friction — Baseline rivalry cost even at small status gaps when rho_comp > 0. |
+| `psi_envy_gap_deadzone` | `0.5` | `heuristic_prior` | Alliance friction Psi_friction — Status z-score gap (0.50 SD) above which rivalry tension amplifies linearly. |
+| `psi_pre_status_bond_mult` | `0.45` | `heuristic_prior` | Alliance friction Psi_friction — Dampening multiplier (55% reduction) on rivalry kink when bond predates status gap (B0=1). |
+| `trust_breach_hazard_mult` | `1.65` | `heuristic_prior` | Trust-breach hazard prior — Annual dissolution hazard multiplier for unresolved betrayal / L_j < -1.0 (retained in Scen C). |
+| `rivalry_high_hazard_mult` | `1.25` | `heuristic_prior` | Status-rivalry hazard prior — Annual drift hazard multiplier when psi_envy >= 0.60. |
+| `b_core_cam_weight` | `0.5` | `heuristic_prior` | Brotherhood chemistry composite prior — Weight of everyday camaraderie (B_cam) inside B_core when crisis depth is observed. |
+| `b_core_vuln_weight` | `0.5` | `heuristic_prior` | Brotherhood chemistry composite prior — Weight of crisis-tested vulnerability (B_vuln) inside B_core when observed. |
+| `pre_crisis_uncertainty_pts` | `0.9` | `heuristic_prior` | Pre-crisis uncertainty flag — Provisional +/- 0.9 pt uncertainty band flagged when B_vuln is skipped. |
+| `d_ij_weights` | `(0.45, 0.4, 0.15)` | `heuristic_prior` | Tested-history composite prior — Weights of (z(B_core), z(M_core), z(V_align)) inside live dyadic score D_ij. |
+| `d_score_intercept` | `5.0` | `heuristic_prior` | Tested-history D_score prior — Intercept in D_score = clamp(5.0 + 2.2*D_ij, 0, 10). |
+| `d_score_slope` | `2.2` | `heuristic_prior` | Tested-history D_score prior — Slope in D_score = clamp(5.0 + 2.2*D_ij, 0, 10). |
+| `s_base_weights` | `(0.35, 0.25, 0.15, 0.15, 0.1)` | `heuristic_prior` | Orthogonal satisfaction prior — Base satisfaction weights across (M_core, B_core, H_ease, V_align, C_ij); re-normalized if skipped. |
+| `sigma_ref` | `1.6` | `heuristic_prior` | 10-pt rating SD benchmark prior — Reference SD (1.6 pts on 1-10 scale) for N=1 diagnostic residuals (Actual - Pred)/1.6. |
+| `p0_mcore_log_hazard_slope` | `-0.16` | `heuristic_prior` | Compounded drift anchor prior — Log-hazard slope per point of equal-weighted M_core above 5.5 (no sub-item double-counting). |
+| `p0_valign_log_hazard_slope` | `-0.09` | `heuristic_prior` | Compounded drift anchor prior — Log-hazard slope per point of V_align above 5.5 in baseline annual drift hazard h_0. |
+| `q0_sat_logit_anchor` | `0.0` | `heuristic_prior` | High-satisfaction log-odds anchor Q_0 — Neutral log-odds intercept for 10-yr high-satisfaction (>=7.5/10) projection at 5.5/10 pillars. |
+| `q0_pillar_weights` | `(0.38, 0.24, 0.22, 0.14)` | `heuristic_prior` | Orthogonal Q_0 log-odds prior — Log-odds slopes per point above 5.5 across orthogonal (M_core, B_core, V_align, C_ij). |
+| `q0_logit_act_starve` | `-0.45` | `heuristic_prior` | Q_0 activity-starvation prior — Log-odds adjustment when male friendship lacks recurring shared activity. |
+| `q0_logit_geo_dist` | `-0.3` | `heuristic_prior` | Q_0 geographic distance prior — Log-odds adjustment for >50 mi distance without visit/co-play schedule. |
+| `q0_logit_partner_veto` | `-0.75` | `heuristic_prior` | Q_0 partner-interference prior — Log-odds adjustment when a spouse/partner resents or blocks the friendship. |
+| `q0_logit_trust_breach` | `-0.95` | `heuristic_prior` | Q_0 trust-breach prior — Log-odds adjustment for betrayal / L_j < -1.0 (strictly retained in Scenario C). |
+| `q0_logit_guard_missing` | `-0.35` | `heuristic_prior` | Q_0 guardrail prior — Log-odds penalty per missing maintenance anchor (ritual, balanced effort, club/partner). |
+| `q0_logit_scen_b_squeeze` | `-0.4` | `heuristic_prior` | Q_0 Scenario B bandwidth-squeeze prior — Log-odds adjustment in Scenario B under unbuffered romance/kids transition squeeze. |
+| `q0_logit_scen_c_lift` | `0.6` | `heuristic_prior` | Q_0 Scenario C protective prior — Log-odds lift when recurring ritual + balanced effort + club/partner guardrails hold. |
+| `legacy_half_life_hours` | `90.0` | `heuristic_prior` | Linear-legacy comparison mode — Legacy half-life hours preserved only when --scoring linear-legacy is requested. |
+| `legacy_static_floor` | `0.25` | `heuristic_prior` | Linear-legacy comparison mode — Legacy initial-fit floor preserved only when --scoring linear-legacy is requested. |
+
+### Male-Male Friendship References and Citation Audit
+
+Only primary peer-reviewed studies and institutional research surveys are cited below. Blogs, aggregators, and secondary calculator pages are excluded.
+
+#### Primary Peer-Reviewed Studies and Institutional Reports
+
+- **Hall, J. A. (2011).** Sex differences in friendship expectations: A meta-analysis. *Journal of Social and Personal Relationships*, 28(6), 723–747. (37 manuscripts, 36 samples, $N = 8{,}825$; agency $d = -0.34$, communion $d = 0.39$, solidarity $d = 0.03$, symmetrical reciprocity $d = 0.17$.)
+- **Hall, J. A. (2018 online / 2019 print).** How many hours does it take to make a friend? *Journal of Social and Personal Relationships*. (~50 hrs casual friend, ~90 hrs friend, >200 hrs close friend.) `[TODO: link primary journal vol/pp and DOI]`
+- **Krems, J. A., & Conroy-Beam, D. (2020).** First tests of Euclidean preference integration in friendship: Euclidean friend value and power asymmetries in friendships. *Evolution and Human Behavior*, 41(3), 188–198.
+- **Mollenhorst, G., Völker, B., & Flap, H. (2014).** Changes in personal relationships: How social contexts affect the emergence and discontinuation of relationships. *Social Networks*, 37, 65–80. (48% of personal network members retained over 7 years; 30% in the same role; meeting-opportunity loss drives discontinuation.)
+- **Burton-Chellew, M. N., & Dunbar, R. I. M. (2015).** Romance and reproduction are socially costly. *Evolutionary Behavioral Sciences*, 9, 229–241. (Under age 36, entering romance displaces ~1.6 non-partner alters from the ~5-person support clique.)
+- **David-Barrett, T., Rotkirch, A., Carney, J., Behncke Izquierdo, I., Krems, J. A., Townley, D., McDaniell, E., Byrne-Smith, A., & Dunbar, R. I. M. (2015).** Women favour dyadic relationships, but men prefer clubs: Cross-cultural evidence from social networking. *PLOS ONE*, 10(3), e0118329.
+- **Roberts, S. G. B., & Dunbar, R. I. M. (2011).** Communication in social networks: Effects of kinship, network size, and emotional closeness. *Personal Relationships*, 18(3), 439–452.
+- **Roberts, S. G. B., & Dunbar, R. I. M. (2015).** Managing relationship decay: Network, gender, and contextual effects. *Human Nature*, 26, 426–450.
+- **Oswald, D. L., Clark, E. M., & Kelly, C. M. (2004).** Friendship maintenance: An analysis of individual and dyad behaviors. *Journal of Social and Personal Relationships*. `[TODO: link primary journal vol/pp and DOI]`
+- **Wrzus, C., Hänel, M., Wagner, J., & Neyer, F. J. (2013).** Social network changes and life events across the life span: A meta-analysis. *Psychological Bulletin*, 139(1), 53–80.
+- **Dunbar, R. I. M. (2018).** The anatomy of friendship. *Trends in Cognitive Sciences*. `[TODO: link primary journal vol/pp and DOI]`
+- **Sutcliffe, A., Dunbar, R., Binder, J., & Arrow, H. (2012).** Relationships and the social brain: Integrating psychological and evolutionary perspectives. *British Journal of Psychology*. `[TODO: link primary journal vol/pp and DOI]`
+- **Cox, D. A. (2021).** *The State of American Friendship: Change, Challenges, and Loss* (*American Perspectives Survey*, Survey Center on American Life). (Men reporting zero close friends rose from 3% in 1990 to 15% in 2021; 6+ close friends fell from 55% to 27%.)
+
+#### Heuristic Calibration Priors Flagged for Future Longitudinal Fitting
+
+- The `(L, A, H, V)` weight matrix, `Psi_friction` slopes (`2.10`, `3.20`, `0.90`), `B_core` split (`0.50 / 0.50`), `gamma(H)` milestone blend, `lambda_ctx(H)` venue-dependency curve, and compounded hazard/log-odds multipliers are **translated proxies and heuristic priors**, not regression coefficients estimated from a single longitudinal male-friendship dataset. Users can log longitudinal follow-ups (`>= 14` days apart) and benchmark them with `--benchmark <file>`.
